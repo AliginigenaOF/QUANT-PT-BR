@@ -1,10 +1,11 @@
 <h1 align="center">QUANT</h1>
-<p align="center">83 Windows tools for game clips, live translation, media and more.</p>
+<p align="center">Record game clips, translate chat and connect your phone.<br><b>83 tools in one Windows app.</b></p>
 
 <p align="center">
   <a href="https://github.com/noqter/QUANT/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/noqter/QUANT?style=flat-square&amp;label=Release&amp;labelColor=19191d&amp;color=60e5a0"></a>
   <img alt="Windows 10 and 11 x64" src="https://img.shields.io/badge/Windows_10_%2F_11-x64-79b8ff?style=flat-square&amp;labelColor=19191d">
   <a href="https://github.com/noqter/QUANT/releases"><img alt="Total release downloads" src="https://img.shields.io/github/downloads/noqter/QUANT/total?style=flat-square&amp;label=Downloads&amp;labelColor=19191d&amp;color=79b8ff"></a>
+  <img alt="README visits since the counter was added" src="https://hits.sh/github.com/noqter/QUANT.svg?style=flat-square&amp;label=Visits&amp;color=60e5a0&amp;labelColor=19191d">
 </p>
 
 <p align="center">
@@ -31,28 +32,41 @@ Press <kbd>Ctrl</kbd> + <kbd>M</kbd> to switch at any time. Both layouts include
   </tr>
 </table>
 
-## What you can do
+## Inside QUANT
 
-- **Recording & Clipping** — Record a window or save the last few seconds of gameplay.
-- **Live OCR & Translator** — Select a chat area and translate messages as they appear.
-- **Phone tools** — Use your phone as a touchpad, microphone or camera over Wi-Fi.
-- **Display Colour** — Bring out shadow detail and save a profile for each game.
-- **Disk Map** — See which folders take up space and move unwanted files to the Recycle Bin.
+Select a screenshot for a closer look. These previews use demo data.
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><a href="docs/tools/clipping.png"><img width="100%" src="docs/tools/clipping.png" alt="QUANT Clipping window"></a><br><b>Clipping</b><br>Save the last seconds of gameplay with a hotkey.</td>
+    <td width="50%" valign="top"><a href="docs/tools/display.png"><img width="100%" src="docs/tools/display.png" alt="QUANT Display colour window"></a><br><b>Display colour</b><br>Bring out shadow detail and save a profile for each game.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="docs/tools/mixer.png"><img width="100%" src="docs/tools/mixer.png" alt="QUANT App mixer window"></a><br><b>App mixer</b><br>Balance voice chat, music and game audio separately.</td>
+    <td width="50%" valign="top"><a href="docs/tools/translate.png"><img width="100%" src="docs/tools/translate.png" alt="QUANT Live Translator window"></a><br><b>Live Translator</b><br>Translate chat on screen or write a reply in another language.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="docs/tools/disk.png"><img width="100%" src="docs/tools/disk.png" alt="QUANT Disk map window"></a><br><b>Disk map</b><br>Find large folders and see what takes up space.</td>
+    <td width="50%" valign="top"><a href="docs/tools/sorter.png"><img width="100%" src="docs/tools/sorter.png" alt="QUANT Auto Sorter window"></a><br><b>Auto Sorter</b><br>Preview where files will go before moving them.</td>
+  </tr>
+</table>
 
 <details>
-<summary><b>Browse all 83 tools by category</b></summary>
+<summary><b>Explore all 83 tools & screenshots</b></summary>
 
-| Category | Tools |
+Select any tool name to see its window.
+
+| Category | Screenshot links |
 | --- | --- |
-| **Recording & video** (14) | Recording · Clipping · Mega Converter · Video frame · Video to GIF · Mute video · Compress video · Video speed · Frame rate · Video size · Rotate video · Video crop · Loop video · Convert to MP4 |
-| **Audio & voice** (12) | Microphone · App mixer · AI Voice Changer · Audio volume · Extract audio · Normalize audio · Reduce noise · Mono audio · Audio speed · Bass boost · Fade in · Shorten pauses |
-| **Phone & sharing** (9) | Phone transfer · File link · Virtual Microphone · Virtual Camera · Remote Touchpad · Universal Clipboard · Virtual Display · Wi-Fi Speaker · Create QR code |
-| **Screen & colour** (9) | Display colour · Live OCR · Live Translator · Color Finder · Photo palette · Color contrast · Color shades · Gradient maker · Color picker |
-| **Photos & images** (13) | Image info · Rotate image · Remove background · Convert image · Resize image · Crop image · Photo filters · Blur image · JPEG compression · Pixelate · Sharpen · Round avatar · White border |
-| **Online media** (8) | YouTube → MP4 · YouTube → MP3 · TikTok → MP4 · TikTok → MP3 · Twitch → MP4 · Twitch → MP3 · Kick → MP4 · Kick → MP3 |
-| **Files & automation** (4) | Disk map · Uninstaller · Auto Sorter · Auto clicker |
-| **Text & developer tools** (9) | Word count · Letter case · Clean lines · JSON formatter · Base64 · URL encoding · Password maker · UUID generator · Unix time |
-| **Everyday utilities** (5) | Data size · Percentages · Stopwatch · Countdown · Random picker |
+| **Recording & video** (14) | [Recording](docs/tools/capture.png) · [Clipping](docs/tools/clipping.png) · [Mega Converter](docs/tools/mega.png) · [Video frame](docs/tools/frame.png) · [Video to GIF](docs/tools/gif.png) · [Mute video](docs/tools/mute.png) · [Compress video](docs/tools/compress.png) · [Video speed](docs/tools/speed.png) · [Frame rate](docs/tools/fps.png) · [Video size](docs/tools/vsize.png) · [Rotate video](docs/tools/turn.png) · [Video crop](docs/tools/vcrop.png) · [Loop video](docs/tools/repeat.png) · [Convert to MP4](docs/tools/mp4.png) |
+| **Audio & voice** (12) | [Microphone](docs/tools/microphone.png) · [App mixer](docs/tools/mixer.png) · [AI Voice Changer](docs/tools/voice.png) · [Audio volume](docs/tools/volume.png) · [Extract audio](docs/tools/extract.png) · [Normalize audio](docs/tools/normalize.png) · [Reduce noise](docs/tools/denoise.png) · [Mono audio](docs/tools/mono.png) · [Audio speed](docs/tools/tempo.png) · [Bass boost](docs/tools/bass.png) · [Fade in](docs/tools/fade.png) · [Shorten pauses](docs/tools/silence.png) |
+| **Phone & sharing** (9) | [Phone transfer](docs/tools/phone.png) · [File link](docs/tools/filelink.png) · [Virtual Microphone](docs/tools/wifimic.png) · [Virtual Camera](docs/tools/wificam.png) · [Remote Touchpad](docs/tools/touchpad.png) · [Universal Clipboard](docs/tools/clipboard.png) · [Virtual Display](docs/tools/second.png) · [Wi-Fi Speaker](docs/tools/speaker.png) · [Create QR code](docs/tools/qr.png) |
+| **Screen & colour** (9) | [Display colour](docs/tools/display.png) · [Live OCR](docs/tools/ocr.png) · [Live Translator](docs/tools/translate.png) · [Color Finder](docs/tools/finder.png) · [Photo palette](docs/tools/palette.png) · [Color contrast](docs/tools/contrast.png) · [Color shades](docs/tools/shades.png) · [Gradient maker](docs/tools/gradient.png) · [Color picker](docs/tools/color.png) |
+| **Photos & images** (13) | [Image info](docs/tools/imageinfo.png) · [Rotate image](docs/tools/rotate.png) · [Remove background](docs/tools/cutout.png) · [Convert image](docs/tools/convert.png) · [Resize image](docs/tools/resize.png) · [Crop image](docs/tools/crop.png) · [Photo filters](docs/tools/effects.png) · [Blur image](docs/tools/blur.png) · [JPEG compression](docs/tools/jpeg.png) · [Pixelate](docs/tools/pixel.png) · [Sharpen](docs/tools/sharpen.png) · [Round avatar](docs/tools/avatar.png) · [White border](docs/tools/border.png) |
+| **Online media** (8) | [YouTube → MP4](docs/tools/ytvideo.png) · [YouTube → MP3](docs/tools/ytaudio.png) · [TikTok → MP4](docs/tools/tiktokvideo.png) · [TikTok → MP3](docs/tools/tiktokaudio.png) · [Twitch → MP4](docs/tools/twitchvideo.png) · [Twitch → MP3](docs/tools/twitchaudio.png) · [Kick → MP4](docs/tools/kickvideo.png) · [Kick → MP3](docs/tools/kickaudio.png) |
+| **Files & automation** (4) | [Disk map](docs/tools/disk.png) · [Uninstaller](docs/tools/uninstall.png) · [Auto Sorter](docs/tools/sorter.png) · [Auto clicker](docs/tools/clicker.png) |
+| **Text & developer tools** (9) | [Word count](docs/tools/count.png) · [Letter case](docs/tools/case.png) · [Clean lines](docs/tools/lines.png) · [JSON formatter](docs/tools/json.png) · [Base64](docs/tools/b64.png) · [URL encoding](docs/tools/urlencode.png) · [Password maker](docs/tools/password.png) · [UUID generator](docs/tools/uuid.png) · [Unix time](docs/tools/epoch.png) |
+| **Everyday utilities** (5) | [Data size](docs/tools/units.png) · [Percentages](docs/tools/percent.png) · [Stopwatch](docs/tools/watch.png) · [Countdown](docs/tools/countdown.png) · [Random picker](docs/tools/draw.png) |
 
 </details>
 
@@ -69,3 +83,7 @@ Run **QUANT-Setup.exe**, then open **QUANT** from Start. Press <kbd>Ctrl</kbd> +
 Save any clips you want to keep, then select **Update now** when prompted. QUANT verifies the download and closes for installation. Reopen it from Start. You can also use **Settings → General → Check now**.
 
 </details>
+
+---
+
+<p align="center"><a href="https://github.com/topics/windows-tools">#windows-tools</a> &nbsp; <a href="https://github.com/topics/screen-recorder">#screen-recorder</a> &nbsp; <a href="https://github.com/topics/game-clips">#game-clips</a> &nbsp; <a href="https://github.com/topics/ocr">#ocr</a> &nbsp; <a href="https://github.com/topics/screen-translator">#screen-translator</a> &nbsp; <a href="https://github.com/topics/audio-mixer">#audio-mixer</a> &nbsp; <a href="https://github.com/topics/video-converter">#video-converter</a> &nbsp; <a href="https://github.com/topics/disk-space-analyzer">#disk-space-analyzer</a></p>
