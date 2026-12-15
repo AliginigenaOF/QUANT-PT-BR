@@ -2,14 +2,14 @@
 <p align="center">83 Windows tools for game clips, live translation, media and more.</p>
 
 <p align="center">
-  <a href="https://github.com/noqter/QUANT-Releases/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/noqter/QUANT-Releases?style=flat-square&amp;label=Release&amp;labelColor=19191d&amp;color=60e5a0"></a>
+  <a href="https://github.com/noqter/QUANT/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/noqter/QUANT?style=flat-square&amp;label=Release&amp;labelColor=19191d&amp;color=60e5a0"></a>
   <img alt="Windows 10 and 11 x64" src="https://img.shields.io/badge/Windows_10_%2F_11-x64-79b8ff?style=flat-square&amp;labelColor=19191d">
-  <a href="https://github.com/noqter/QUANT-Releases/releases"><img alt="Total release downloads" src="https://img.shields.io/github/downloads/noqter/QUANT-Releases/total?style=flat-square&amp;label=Downloads&amp;labelColor=19191d&amp;color=79b8ff"></a>
+  <a href="https://github.com/noqter/QUANT/releases"><img alt="Total release downloads" src="https://img.shields.io/github/downloads/noqter/QUANT/total?style=flat-square&amp;label=Downloads&amp;labelColor=19191d&amp;color=79b8ff"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/noqter/QUANT-Releases/releases/latest/download/QUANT-Setup.exe"><img alt="Download QUANT for Windows" src="https://img.shields.io/badge/Download_QUANT-60e5a0?style=for-the-badge&amp;logo=github&amp;logoColor=101014"></a><br>
-  <a href="https://github.com/noqter/QUANT-Releases/releases/latest/download/QUANT-Setup.msi">Offline installer</a> · <a href="https://github.com/noqter/QUANT-Releases/releases/latest">Release notes</a>
+  <a href="https://github.com/noqter/QUANT/releases/latest/download/QUANT-Setup.exe"><img alt="Download QUANT for Windows" src="https://img.shields.io/badge/Download_QUANT-60e5a0?style=for-the-badge&amp;logo=github&amp;logoColor=101014"></a><br>
+  <a href="https://github.com/noqter/QUANT/releases/latest/download/QUANT-Setup.msi">Offline installer</a> · <a href="https://github.com/noqter/QUANT/releases/latest">Release notes</a>
 </p>
 
 ## One app, two layouts
@@ -38,6 +38,23 @@ Press <kbd>Ctrl</kbd> + <kbd>M</kbd> to switch at any time. Both layouts include
 - **Phone tools** — Use your phone as a touchpad, microphone or camera over Wi-Fi.
 - **Display Colour** — Bring out shadow detail and save a profile for each game.
 - **Disk Map** — See which folders take up space and move unwanted files to the Recycle Bin.
+
+<details>
+<summary><b>Browse all 83 tools by category</b></summary>
+
+| Category | Tools |
+| --- | --- |
+| **Recording & video** (14) | Recording · Clipping · Mega Converter · Video frame · Video to GIF · Mute video · Compress video · Video speed · Frame rate · Video size · Rotate video · Video crop · Loop video · Convert to MP4 |
+| **Audio & voice** (12) | Microphone · App mixer · AI Voice Changer · Audio volume · Extract audio · Normalize audio · Reduce noise · Mono audio · Audio speed · Bass boost · Fade in · Shorten pauses |
+| **Phone & sharing** (9) | Phone transfer · File link · Virtual Microphone · Virtual Camera · Remote Touchpad · Universal Clipboard · Virtual Display · Wi-Fi Speaker · Create QR code |
+| **Screen & colour** (9) | Display colour · Live OCR · Live Translator · Color Finder · Photo palette · Color contrast · Color shades · Gradient maker · Color picker |
+| **Photos & images** (13) | Image info · Rotate image · Remove background · Convert image · Resize image · Crop image · Photo filters · Blur image · JPEG compression · Pixelate · Sharpen · Round avatar · White border |
+| **Online media** (8) | YouTube → MP4 · YouTube → MP3 · TikTok → MP4 · TikTok → MP3 · Twitch → MP4 · Twitch → MP3 · Kick → MP4 · Kick → MP3 |
+| **Files & automation** (4) | Disk map · Uninstaller · Auto Sorter · Auto clicker |
+| **Text & developer tools** (9) | Word count · Letter case · Clean lines · JSON formatter · Base64 · URL encoding · Password maker · UUID generator · Unix time |
+| **Everyday utilities** (5) | Data size · Percentages · Stopwatch · Countdown · Random picker |
+
+</details>
 
 ## First launch
 
