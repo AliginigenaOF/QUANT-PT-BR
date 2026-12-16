@@ -1,0 +1,20 @@
+name: Route QUANT tool reports
+on:
+  issues:
+    types: [opened]
+permissions:
+  issues: write
+jobs:
+  triage:
+    if: github.repository == 'noqter/QUANT' && startsWith(github.event.issue.title, '[QUANT]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Assign the report and mark it as a bug
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh api --method POST "repos/noqter/QUANT/issues/$ISSUE_NUMBER/assignees" -f 'assignees[]=noqter' --silent
+          gh api --method POST "repos/noqter/QUANT/issues/$ISSUE_NUMBER/labels" -f 'labels[]=bug' --silent
+
