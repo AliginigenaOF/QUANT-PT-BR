@@ -1,0 +1,22 @@
+name: Windows
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check Windows sources
+        run: cargo check --locked --all-targets
+      - name: Test capture recovery
+        run: cargo test --locked --bin QUANT desktop_access_returns_after_unlock
+      - name: Test map layout
+        run: cargo test --locked --bin QUANT storage::layout_ratios
+      - name: Test update prompts
+        run: cargo test --locked --bin QUANT "updates::"
+      - name: Test display profiles and map changes
+        run: cargo test --locked --bin QUANT -- profile_updates_and_visibility recycle_updates_map_without_touching_disk
