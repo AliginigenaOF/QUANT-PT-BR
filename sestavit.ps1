@@ -16,17 +16,32 @@ if ($vc -and $ver) {
 }
 # cargo writes progress to stderr. Windows PowerShell 5.1 would treat that as a fatal error.
 $ErrorActionPreference = 'Continue'
-if ($Test -or $Online) {
-    if ($Online) { cargo test --release --locked -- --include-ignored }
-    else { cargo test --release --locked }
-    if ($LASTEXITCODE -ne 0) { throw 'Testy selhaly.' }
-} else {
-    cargo build --release --locked
-    if ($LASTEXITCODE -ne 0) { throw 'Sestaveni selhalo.' }
-    if (Get-Process -Name QUANT -ErrorAction SilentlyContinue | Where-Object Path -eq "$PSScriptRoot\QUANT.exe") {
-        throw 'Ukonci QUANT pres ikonu vedle hodin a spust skript znovu.'
+# Hide local source paths embedded in Rust panic locations and debug data.
+# Cargo uses ASCII unit separators here, so paths containing spaces stay intact.
+$previousFlags = $env:CARGO_ENCODED_RUSTFLAGS
+$flags = @()
+if ($previousFlags) { $flags += $previousFlags }
+elseif ($env:RUSTFLAGS) { $flags += $env:RUSTFLAGS -split ' ' | Where-Object { $_ } }
+foreach ($prefix in @($env:USERPROFILE, $env:CARGO_HOME, $env:RUSTUP_HOME, $PSScriptRoot)) {
+    if ($prefix) {
+        $flags += "--remap-path-prefix=$prefix=/build"
+        $flags += "--remap-path-prefix=$($prefix.Replace('\','/'))=/build"
     }
-    Copy-Item 'target\release\QUANT.exe' 'QUANT.exe' -Force
 }
-
-
+try {
+    $env:CARGO_ENCODED_RUSTFLAGS = $flags -join [char]31
+    if ($Test -or $Online) {
+        if ($Online) { cargo test --release --locked -- --include-ignored }
+        else { cargo test --release --locked }
+        if ($LASTEXITCODE -ne 0) { throw 'Testy selhaly.' }
+    } else {
+        cargo build --release --locked
+        if ($LASTEXITCODE -ne 0) { throw 'Sestaveni selhalo.' }
+        if (Get-Process -Name QUANT -ErrorAction SilentlyContinue | Where-Object Path -eq "$PSScriptRoot\QUANT.exe") {
+            throw 'Ukonci QUANT pres ikonu vedle hodin a spust skript znovu.'
+        }
+        Copy-Item 'target\release\QUANT.exe' 'QUANT.exe' -Force
+    }
+} finally {
+    $env:CARGO_ENCODED_RUSTFLAGS = $previousFlags
+}

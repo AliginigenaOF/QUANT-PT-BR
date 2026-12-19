@@ -4,6 +4,17 @@ $ErrorActionPreference = 'Stop'
 $exe = Join-Path $PSScriptRoot 'target\release\QUANT.exe'
 $version = (Get-Item -LiteralPath $exe).VersionInfo.ProductVersion
 if (!$version) { throw 'Build a release first.' }
+# Stop before writing an archive if the compiler embedded the build account path.
+$bytes = [IO.File]::ReadAllBytes($exe)
+$paths = [Text.Encoding]::UTF8.GetString($bytes).Replace('/', '\')
+$wide = [Text.Encoding]::Unicode.GetString($bytes).Replace('/', '\')
+$odd = [Text.Encoding]::Unicode.GetString($bytes, 1, $bytes.Length - 1).Replace('/', '\')
+foreach ($text in @($paths, $wide, $odd)) {
+    if ($text -match '(?i)[a-z]:\\Users\\[^\\\x00]+\\' -or
+        ($env:USERPROFILE -and $text.IndexOf($env:USERPROFILE, [StringComparison]::OrdinalIgnoreCase) -ge 0)) {
+        throw 'Local profile path found in QUANT.exe. Rebuild with sestavit.ps1 before packaging.'
+    }
+}
 $runtime = Get-ChildItem "$env:ProgramFiles\Microsoft Visual Studio\*\*\VC\Redist\MSVC\*\x64\Microsoft.VC*.CRT" -Directory -ErrorAction SilentlyContinue |
     Sort-Object -Descending -Property FullName | Select-Object -First 1 -ExpandProperty FullName
 if (!$runtime) {throw 'MSVC x64 redistributable DLLs not found.'}

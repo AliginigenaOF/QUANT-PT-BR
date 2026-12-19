@@ -17,8 +17,8 @@ pub struct Panel {
 }
 /// What changed in this version, shown once after the update.
 const NEWS: [(&str, &str); 2] = [
-    ("QUANT je open source. Zdrojový kód verze 1.19.1 najdeš na GitHubu v repozitáři noqter/QUANT.", "QUANT is open source. Browse the source for 1.19.1 on GitHub in noqter/QUANT."),
-    ("Součástí jsou postup sestavení, testy a licence MIT. Aktualizace fungují jako dosud.", "The repository includes build instructions, tests and the MIT license. Updates work as before."),
+    ("Při sestavení QUANTu se teď skryjí místní cesty k uživatelskému profilu.", "QUANT builds now hide local user profile paths."),
+    ("Před vytvořením balíčku se kontroluje, zda v aplikaci nezůstala osobní cesta.", "Packaging checks for any remaining local profile paths in the executable."),
 ];
 fn version(s: &str) -> Option<[u32; 3]> {
     let v = s.strip_prefix('v').unwrap_or(s);
