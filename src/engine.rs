@@ -568,7 +568,13 @@ mod link_tests {
         }
     }
 }
+mod download;
+#[cfg(test)]
 fn yt(job: &Job, dir: &Path) -> Result<Command> {
+    yt_command(job, dir, download::Mode::Preferred)
+}
+
+fn yt_command(job: &Job, dir: &Path, mode: download::Mode) -> Result<Command> {
     let mut cmd = Command::new(tools().join("yt-dlp.exe"));
     cmd.current_dir(dir).args([
         "--ignore-config",
@@ -585,6 +591,9 @@ fn yt(job: &Job, dir: &Path) -> Result<Command> {
         "20",
         "--retries",
         "2",
+        "--fragment-retries", "2",
+        "--extractor-retries", "1",
+        "--abort-on-unavailable-fragments",
         "--match-filter",
         "!is_live",
         "-o",
@@ -600,47 +609,7 @@ fn yt(job: &Job, dir: &Path) -> Result<Command> {
     } else {
         "node".into()
     });
-    match job.kind.as_str() {
-        "tiktokvideo" if job.option == "clean" => {
-            cmd.args([
-                "-t",
-                "mp4",
-                "-f",
-                "bv*[format_note!*=?watermarked]+ba/b[format_note!*=?watermarked]",
-            ]);
-        }
-        "tiktokvideo" | "instagramvideo" => {
-            cmd.args(["-t", "mp4", "-f", "bv*+ba/b"]);
-        }
-        kind if RESIZABLE.contains(&kind)
-            && ["360", "720", "1080", "2160"].contains(&job.option.as_str()) =>
-        {
-            cmd.args([
-                "-t",
-                "mp4",
-                "-f",
-                &format!(
-                    "bv*[height<={}]+ba/b[height<={}]/b/bv*+ba",
-                    job.option, job.option
-                ),
-            ]);
-        }
-        kind if ONLINE.contains(&kind)
-            && kind.ends_with("audio")
-            && ["128", "192", "320"].contains(&job.option.as_str()) =>
-        {
-            cmd.args([
-                "-f",
-                "ba/b",
-                "-x",
-                "--audio-format",
-                "mp3",
-                "--audio-quality",
-                &format!("{}K", job.option),
-            ]);
-        }
-        _ => return Err("Neplatná kvalita.".into()),
-    }
+    download::configure(&mut cmd, job, mode)?;
     if job.kind.starts_with("instagram") || job.kind.starts_with("twitter") {
         cmd.args(["--playlist-items", "1"]);
     }
@@ -992,31 +961,7 @@ pub fn process(job: Job, output: &Path, cancel: &AtomicBool) -> Result<PathBuf> 
     let path = match kind {
         "fit" | "reframe" => crate::workshop::video(&job, dir, &stem, cancel)?,
         "mega" => crate::mega::convert(&job, dir, &stem, cancel)?,
-        k if ONLINE.contains(&k) => {
-            let ext = if kind.ends_with("video") {
-                "mp4"
-            } else {
-                "mp3"
-            };
-            run(yt(&job, dir)?, dir, cancel).map_err(|error| {
-                if kind == "tiktokvideo"
-                    && opt == "clean"
-                    && error.contains("Requested format is not available")
-                {
-                    "clean-unavailable".to_owned()
-                } else {
-                    error
-                }
-            })?;
-            let file=fs::read_dir(dir).map_err(err)?.flatten().map(|e|e.path())
-                .find(|p|p.extension().and_then(|e|e.to_str())==Some(ext))
-                .ok_or("Soubor se nepodařilo získat. Zkontroluj, zda je video veřejné a nejde o živý přenos.")?;
-            if RESIZABLE.contains(&kind) {
-                cap_video(file, opt, dir, cancel)?
-            } else {
-                file
-            }
-        }
+        k if ONLINE.contains(&k) => download::fetch(&job, dir, cancel)?,
         k if extras::VIDEO.contains(&k) || extras::AUDIO.contains(&k) => {
             let ext = if extras::AUDIO.contains(&k) {
                 "mp3"

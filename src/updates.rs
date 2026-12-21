@@ -17,8 +17,8 @@ pub struct Panel {
 }
 /// What changed in this version, shown once after the update.
 const NEWS: [(&str, &str); 2] = [
-    ("Při sestavení QUANTu se teď skryjí místní cesty k uživatelskému profilu.", "QUANT builds now hide local user profile paths."),
-    ("Před vytvořením balíčku se kontroluje, zda v aplikaci nezůstala osobní cesta.", "Packaging checks for any remaining local profile paths in the executable."),
+    ("Když stahování selže, QUANT zkusí jiný formát a ověří dostupnost streamů.", "If a download fails, QUANT can try another format and check which streams are available."),
+    ("Před uložením QUANT zkontroluje, zda má MP4 obraz a MP3 zvuk.", "Before saving, QUANT checks MP4 files for video and MP3 files for audio."),
 ];
 fn version(s: &str) -> Option<[u32; 3]> {
     let v = s.strip_prefix('v').unwrap_or(s);

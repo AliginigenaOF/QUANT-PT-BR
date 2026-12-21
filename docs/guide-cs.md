@@ -1,4 +1,4 @@
-# QUANT 1.19.2
+# QUANT 1.19.3
 
 QUANT je sada 98 nástrojů pro Windows x64. Spusť **QUANT.exe** vedle složky **tools**.
 
@@ -49,6 +49,8 @@ Omezení se týká příchozích dat TCP a UDP včetně přenosů v místní sí
 Vyber jednu z osmi služeb a potom formát **MP4** pro video nebo **MP3** pro zvuk. U Streamable vlož odkaz na klip, u Dailymotion odkaz na video nebo zkrácený odkaz dai.ly. U X (Twitteru) použij odkaz na veřejný příspěvek s videem na x.com nebo twitter.com. Pokud obsahuje více videí, stáhne se první. Kvalita a dostupnost závisí na zdroji.
 
 V kategorii Online vyber Instagram a vlož veřejný odkaz na Reel nebo videopříspěvek. MP4 uloží video, MP3 jen zvuk ve zvoleném datovém toku. U příspěvku s více videi se uloží první video.
+
+Když přenos selže, QUANT může zkusit jiný formát a ověřit dostupnost streamů. Před uložením zkontroluje, jestli soubor obsahuje požadovanou obrazovou nebo zvukovou stopu. Soukromá videa a obsah vyžadující přihlášení nemusí být dostupné.
 
 U TikTok → MP4 vyber **Bez vodoznaku**, pokud chceš vynechat verze označené zdrojem jako opatřené vodoznakem. Pokud zbyde jen označená verze, můžeš zvolit **Nejlepší dostupné**. Logo vložené přímo do obrazu zůstane. Stahuj jen obsah, který smíš uložit. Soukromá videa a odkazy vyžadující přihlášení nemusí fungovat.
 
@@ -225,7 +227,7 @@ Pokud Windows při zamknutí nebo přepnutí relace dočasně odmítne přístup
 
 ## Vývoj
 
-Po klonování repozitáře a instalaci [QUANT 1.19.2](https://github.com/noqter/QUANT/releases/tag/v1.19.2) spusť v kořeni projektu následující příkazy. Skript převezme jen potřebné nástroje z instalace a ověří každý soubor podle **tools.sha256**. Máš-li přenosný ZIP, můžeš místo přepínače **-Installed** použít **-Archive** s cestou k ZIPu.
+Po klonování repozitáře a instalaci [QUANT 1.19.3](https://github.com/noqter/QUANT/releases/tag/v1.19.3) spusť v kořeni projektu následující příkazy. Skript převezme jen potřebné nástroje z instalace a ověří každý soubor podle **tools.sha256**. Máš-li přenosný ZIP, můžeš místo přepínače **-Installed** použít **-Archive** s cestou k ZIPu.
 
 ```powershell
 .\restore-tools.ps1 -Installed
