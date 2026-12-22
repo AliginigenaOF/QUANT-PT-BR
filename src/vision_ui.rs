@@ -202,11 +202,11 @@ impl Panel {
                     &self.message
                 },
                 controls::font(13., true),
-                GREEN,
+                green(),
                 stop.left() - r.left() - 5.,
             );
             ui.painter()
-                .galley(r.left_center() - vec2(0., info.size().y * 0.5), info, GREEN);
+                .galley(r.left_center() - vec2(0., info.size().y * 0.5), info, green());
         }
         let selected = if file_mode {
             self.file.is_some()
@@ -500,7 +500,7 @@ impl Panel {
             scaled_preview(ui, tex)
         }
         if !self.live() && !self.message.is_empty() {
-            ui.colored_label(if self.failed { RED } else { GREEN }, &self.message);
+            ui.colored_label(if self.failed { RED } else { green() }, &self.message);
         }
         let output = if translate {
             &self.result

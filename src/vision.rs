@@ -1,5 +1,5 @@
 use super::*;
-use layout::{GREEN, MUTED, RED, tr};
+use layout::{green, MUTED, RED, tr};
 use std::ptr::null_mut;
 use windows_sys::Win32::Graphics::Gdi::*;
 

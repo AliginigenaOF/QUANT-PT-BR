@@ -1,5 +1,5 @@
 use super::*;
-use layout::{BG, FIELD, GREEN, LINE, MUTED, TEXT, tr};
+use layout::{BG, FIELD, green, LINE, MUTED, TEXT, tr};
 
 const WORDS: [&str; 10] = [
     "Vítej",
@@ -135,7 +135,7 @@ impl App {
                 for (i,(icon,name,hint)) in rows.into_iter().enumerate(){
                     let rect=Rect::from_min_size(pos2(area.left(),top+(h+gap)*i as f32),vec2(body_w,h));
                     p.rect(rect,12,FIELD,Stroke::new(1.0_f32,LINE),StrokeKind::Inside);
-                    self.icon(&p,icon,rect.left_center()+vec2(26.,0.),22.,GREEN);
+                    self.icon(&p,icon,rect.left_center()+vec2(26.,0.),22.,green());
                     let x=rect.left()+50.;
                     let note=p.layout(hint.into(),controls::font(if small{12.5}else{15.},false),MUTED,body_w-60.);
                     let y=rect.center().y-(note.size().y+21.)/2.;
@@ -160,7 +160,7 @@ impl App {
             }
             for i in 0..4{
                 let c=foot.center()+vec2((i as f32-1.5)*22.,0.);
-                p.rect_filled(Rect::from_center_size(c,vec2(if i==step{17.}else{7.},7.)),4,if i==step{GREEN}else{Color32::from_gray(76)});
+                p.rect_filled(Rect::from_center_size(c,vec2(if i==step{17.}else{7.},7.)),4,if i==step{green()}else{Color32::from_gray(76)});
                 if ui.interact(Rect::from_center_size(c,vec2(21.,30.)),ui.id().with(("step",i)),Sense::click()).on_hover_cursor(CursorIcon::PointingHand).clicked(){self.guide.step=i;}
             }
         });
@@ -168,7 +168,7 @@ impl App {
 }
 fn greeting_art(p: &Painter, at: Pos2, age: f64, en: bool, small: bool) {
     let word = greeting(age, en, 0);
-    let accent = GREEN.lerp_to_gamma(
+    let accent = green().lerp_to_gamma(
         Color32::from_rgb(125, 194, 255),
         ((age * 1.1).sin() as f32 + 1.) * 0.5,
     );

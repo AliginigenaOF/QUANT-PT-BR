@@ -7,6 +7,7 @@ mod cues;
 mod deck;
 mod display;
 mod layout;
+mod look;
 mod limiter;
 mod media;
 mod mixer;
@@ -18,6 +19,7 @@ mod popup;
 mod record;
 mod rescue;
 mod share;
+mod shot;
 mod sorter;
 mod sound;
 mod storage;
@@ -214,18 +216,19 @@ impl Keys {
 }
 fn tray_menu(en: bool) -> Result<Menu> {
     let labels = if en {
-        ["Open", "Save clip", "Switch size", "Output", "Quit"]
+        ["Open", "Save clip", "Screenshot", "Switch size", "Output", "Quit"]
     } else {
         [
             "Otevřít",
             "Uložit klip",
+            "Snímek obrazovky",
             "Přepnout velikost",
             "Výsledky",
             "Ukončit",
         ]
     };
     let menu = Menu::new();
-    for (key, label) in ["show", "clip", "mode", "folder", "quit"]
+    for (key, label) in ["show", "clip", "shot", "mode", "folder", "quit"]
         .into_iter()
         .zip(labels)
     {
@@ -244,6 +247,7 @@ fn tray(a: &AppHandle, en: bool) -> Result<tray_icon::TrayIcon> {
                 app.visible(true);
             }
         }
+        "shot" => shot::start(&app, shot::Mode::Pick, false),
         "folder" => {
             if let Ok(p) = folder(app.clone()) {
                 if let Err(e) = system::explore(&p, false) {
@@ -326,6 +330,8 @@ struct Prefs {
     mic_extra: HashMap<String, f32>,
     narration: narration::Settings,
     limit: limiter::Settings,
+    look: look::Settings,
+    shot: shot::Settings,
     /// The version that last ran, to say once that QUANT was updated.
     seen: String,
 }
@@ -376,6 +382,8 @@ impl Default for Prefs {
             mic_extra: Default::default(),
             narration: Default::default(),
             limit: Default::default(),
+            look: Default::default(),
+            shot: Default::default(),
             seen: String::new(),
         }
     }
@@ -430,12 +438,13 @@ struct App {
     suite: suite::Panel,
     vision: vision::Panel,
     storage: storage::Panel,
-    indicators: Arc<Mutex<(bool, bool, bool, u32)>>,
+    indicators: Arc<Mutex<overlay::Badge>>,
     voice: voice::Panel,
     narration: narration::Panel,
     connect: connect::Panel,
     sorter: sorter::Panel,
     share: share::Panel,
+    shot: shot::Panel,
     animate: Option<(Instant, Vec2, Vec2)>,
 }
 impl App {
@@ -484,6 +493,7 @@ impl App {
         } else {
             layout::theme(&a.ctx)
         };
+        look::apply(&a.ctx, &p.look);
         let tray = tray(&a, p.en).ok();
         let h = a.clone();
         GlobalHotKeyEvent::set_event_handler(Some(move |ev| capture::shortcut(&h, ev)));
@@ -498,7 +508,7 @@ impl App {
             tray,
             icons,
             selected: 0,
-            page: "tools".into(),
+            page: String::new(),
             search: String::new(),
             searching: false,
             notice: String::new(),
@@ -534,8 +544,14 @@ impl App {
             connect: Default::default(),
             sorter: Default::default(),
             share: Default::default(),
+            shot: Default::default(),
             animate: None,
         };
+        app.page = "tools".into();
+        if app.p.look.start != "tools" && ["favorites", "library", "clipping", "capture"].contains(&app.p.look.start.as_str()) {
+            let start = app.p.look.start.clone();
+            app.go(&start);
+        }
         app.a.hub.set_mic_extra(&app.p.mic_extra);
         app.suite.init(&app.p.suite);
         app.suite.sync(&app.a, &mut app.p, String::new(), None);
@@ -571,6 +587,7 @@ impl App {
                 "mode" if self.preview.is_none() => self.toggle(),
                 "suite" => self.suite_event(v.as_str().unwrap_or_default()),
                 "suite-error" => self.notice = v.as_str().unwrap_or_default().into(),
+                "shot" => self.shot_event(v),
                 "deck-pulse" => self.suite.snapshot(),
                 "click-point" => self.p.plan.points.push(clicker::Point {
                     x: v[0].as_i64().unwrap() as _,
@@ -658,7 +675,10 @@ impl App {
             self.p.show_clips,
             self.p.en,
             self.p.record.monitor,
+            self.p.look.corner,
+            self.p.look.badge_alpha(),
         );
+        shot::configure(&self.p.shot, self.p.record.sounds);
     }
     fn persist(&mut self) {
         self.suite.persist_paths(&mut self.p.suite);
@@ -679,6 +699,7 @@ impl App {
 }
 impl eframe::App for App {
     fn update(&mut self, ctx: &Context, _: &mut eframe::Frame) {
+        eframe::SMOOTH.store(false, SeqCst);
         self.events();
         self.share.poll(ctx);
         self.sorter.poll(ctx);
@@ -740,6 +761,7 @@ impl eframe::App for App {
         }
         if self.icons.is_empty() {
             self.icons = layout::theme(ctx);
+            look::apply(ctx, &self.p.look);
             ctx.request_repaint();
             return;
         }

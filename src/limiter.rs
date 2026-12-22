@@ -1,7 +1,7 @@
 use super::*;
 mod graph;
 mod picker;
-use layout::{GREEN, LINE, MUTED, RED, TEXT, tr};
+use layout::{green, LINE, MUTED, RED, TEXT, tr};
 use sha2::{Digest, Sha256};
 use std::{collections::VecDeque, os::windows::process::CommandExt, process::Command};
 

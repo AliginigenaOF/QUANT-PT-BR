@@ -1,6 +1,6 @@
 //! Record Voice: tune a microphone, then record narration to WAV for video editing.
 use super::*;
-use layout::{GREEN, LINE, MUTED, RED, tr};
+use layout::{green, LINE, MUTED, RED, tr};
 use std::{
     collections::VecDeque,
     io::{BufWriter, Seek, SeekFrom, Write as _},
@@ -400,7 +400,7 @@ impl Panel {
             }
         }
         if !self.message.is_empty() {
-            ui.colored_label(if self.message.contains("dB") || self.message.contains("koš") || self.message.contains("Recycle") { GREEN } else { RED }, &self.message);
+            ui.colored_label(if self.message.contains("dB") || self.message.contains("koš") || self.message.contains("Recycle") { green() } else { RED }, &self.message);
         }
         if let Some(path) = self.last.clone() {
             ui.horizontal_wrapped(|ui| {
@@ -452,7 +452,7 @@ fn meter(ui: &mut Ui, level: f32, clipped: bool, en: bool) {
     } else if d > -6. {
         Color32::from_rgb(230, 190, 70)
     } else {
-        GREEN
+        green()
     };
     p.rect_filled(Rect::from_x_y_ranges(r.left()..=x(d), r.y_range()), 5, color);
     p.rect_stroke(r, 5, Stroke::new(1_f32, LINE), StrokeKind::Inside);

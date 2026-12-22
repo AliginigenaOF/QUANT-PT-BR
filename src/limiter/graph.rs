@@ -132,7 +132,7 @@ impl Panel {
         let ink = if live && self.status != 1 {
             MUTED
         } else {
-            GREEN
+            green()
         };
         p.rect(
             r,

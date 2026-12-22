@@ -1,5 +1,5 @@
 use super::*;
-use layout::{GREEN, tr};
+use layout::{green, tr};
 use suite::button;
 
 const ACTIONS: [(&str, &str, &str, &str); 13] = [
@@ -147,7 +147,7 @@ impl Editor {
                         "mic" | "more" | "less" | "app+" | "app-" => {
                             Color32::from_rgb(167, 177, 255)
                         }
-                        _ => GREEN,
+                        _ => green(),
                     };
                     p.rect_filled(
                         r,
@@ -269,7 +269,7 @@ impl Editor {
             self.page = 0;
         }
         ui.colored_label(
-            GREEN,
+            green(),
             t(
                 "Rozložení se uloží na tomto PC.",
                 "Layout saved on this PC.",

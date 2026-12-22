@@ -1,6 +1,6 @@
 use super::*;
 use controls::{button, choice, font};
-use layout::{GREEN, MUTED, RED, TEXT, tr};
+use layout::{green, MUTED, RED, TEXT, tr};
 use std::io::{BufRead, BufReader};
 use std::process::{Child, Command, Stdio};
 const PROGRAM: &str = concat!(
@@ -147,7 +147,7 @@ impl App {
                 Stroke::new(
                     1_f32,
                     if drag || hover.hovered() {
-                        GREEN
+                        green()
                     } else {
                         layout::LINE
                     },
@@ -184,7 +184,7 @@ impl App {
                 Align2::CENTER_CENTER,
                 detail,
                 font(13., false),
-                GREEN,
+                green(),
             );
             if let Some((file, _)) = &p.file {
                 controls::tooltip(&hover, &file.display().to_string());
@@ -253,7 +253,7 @@ impl App {
                     if p.status.starts_with("error") {
                         RED
                     } else {
-                        GREEN
+                        green()
                     },
                     status,
                 );
@@ -274,7 +274,7 @@ impl App {
                 .truncate(),
             );
             ui.colored_label(
-                GREEN,
+                green(),
                 if u.sending {
                     t("Odesílám", "Sending")
                 } else if u.ready {
@@ -306,7 +306,7 @@ impl App {
             } else if u.sending {
                 ui.add(
                     ProgressBar::new((u.bytes as f64 / *len as f64) as f32)
-                        .fill(GREEN)
+                        .fill(green())
                         .text(format!("{} / {}", bytes(u.bytes), bytes(*len))),
                 );
             }

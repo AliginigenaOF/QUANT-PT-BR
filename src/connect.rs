@@ -1,6 +1,6 @@
 use super::*;
 use base64::{Engine as _, engine::general_purpose::STANDARD as B64};
-use layout::{GREEN, MUTED, RED, tr};
+use layout::{green, MUTED, RED, tr};
 use std::{
     io::{BufRead, BufReader, Write},
     process::{Child, Command, Stdio},
@@ -455,7 +455,7 @@ fn pairing(ui: &mut Ui, en: bool, qr: &qrcode::QrCode, url: &str, fingerprint: &
         "Na stejné Wi-Fi načti QR a ověř kód.",
         "Scan on the same Wi-Fi and match the code.",
     ));
-    notes.colored_label(GREEN, url.split('/').nth(2).unwrap_or_default());
+    notes.colored_label(green(), url.split('/').nth(2).unwrap_or_default());
     if notes
         .add_sized(
             [col.width(), 30.],
@@ -520,7 +520,7 @@ impl Panel {
                 Align2::LEFT_CENTER,
                 t("Párování", "Pairing"),
                 controls::font(13., true),
-                GREEN,
+                green(),
             );
             pairing(ui, en, &qrcode::QrCode::new(url).unwrap(), url, "TEST");
             return;
@@ -593,13 +593,13 @@ impl Panel {
                     t("Párování", "Pairing").to_owned()
                 },
                 controls::font(13., true),
-                GREEN,
+                green(),
             );
             if !link.ready && !link.code.is_empty() {
                 ui.heading(format!("{}   ·   {}", link.code, link.peer));
                 if !link.browser.is_empty() && settings.browser == link.browser {
                     ui.colored_label(
-                        GREEN,
+                        green(),
                         t("Dříve použitý prohlížeč", "Previously used browser"),
                     );
                 }
@@ -625,7 +625,7 @@ impl Panel {
             } else if let Some(qr) = &link.qr {
                 if !settings.bookmark.is_empty() {
                     ui.colored_label(
-                        GREEN,
+                        green(),
                         t(
                             "Otevři uloženou záložku nebo načti QR.",
                             "Open your bookmark or scan the QR.",
@@ -649,7 +649,7 @@ impl Panel {
                     }
                     if let Some(tex) = &link.preview {
                         if link.fps > 0 {
-                            ui.colored_label(GREEN, format!("{} FPS", link.fps));
+                            ui.colored_label(green(), format!("{} FPS", link.fps));
                         }
                         let sz = tex.size_vec2();
                         ui.image((tex.id(), sz * (width / sz.x).min(1.)));
@@ -855,7 +855,7 @@ impl Panel {
                 ),
             ] {
                 ui.horizontal(|ui| {
-                    ui.colored_label(GREEN, step);
+                    ui.colored_label(green(), step);
                     ui.strong(heading);
                 });
                 ui.colored_label(MUTED, hint);

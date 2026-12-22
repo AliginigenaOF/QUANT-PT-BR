@@ -359,13 +359,18 @@ impl App {
                 return;
             }
             ui.ctx().request_repaint_after(left);
-            (msg.as_str(), GREEN)
+            (msg.as_str(), green())
         } else {
             return;
         };
         let small = controls::compact(ui);
+        // The notice slides open and pushes the page down.
+        let shown = controls::enter(ui.ctx(), Id::new("feedback"), Id::new(msg).value());
         let r = ui
-            .allocate_space(vec2(ui.available_width(), if small { 34. } else { 40. }))
+            .allocate_space(vec2(
+                ui.available_width(),
+                if small { 34. } else { 40. } * (0.4 + 0.6 * shown),
+            ))
             .1;
         ui.painter().rect(
             r,
@@ -391,7 +396,7 @@ impl App {
                 color,
             );
         } else {
-            self.icon(ui.painter(), "check", pos, 16., GREEN)
+            self.icon(ui.painter(), "check", pos, 16., green())
         }
         let right = if self.busy { 86. } else { 38. };
         let g = controls::single_line(
@@ -653,7 +658,7 @@ impl App {
                 key,
                 hint,
                 if i == 2 && self.files.searching {
-                    GREEN
+                    green()
                 } else {
                     TEXT
                 },
@@ -778,7 +783,7 @@ impl App {
                 }
                 // Kind label in the top left corner, coloured like the rest of QUANT.
                 let (kind, dot) = match e.kind {
-                    "clip" => (t("Klip", "Clip"), GREEN),
+                    "clip" => (t("Klip", "Clip"), green()),
                     "recording" => (t("Záznam", "Recording"), Color32::from_rgb(255, 92, 108)),
                     "voice" => (t("Hlas", "Voice"), Color32::from_rgb(196, 140, 255)),
                     "video" => (t("Video", "Video"), Color32::from_rgb(125, 194, 255)),
@@ -953,7 +958,7 @@ impl App {
         } else if let Some((s, t)) = &self.files.feedback {
             let left = Duration::from_secs(3).saturating_sub(t.elapsed());
             if !left.is_zero() {
-                message = Some((s.as_str(), GREEN));
+                message = Some((s.as_str(), green()));
                 ui.ctx().request_repaint_after(left);
             }
         }

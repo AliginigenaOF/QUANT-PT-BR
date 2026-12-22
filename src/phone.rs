@@ -1,6 +1,6 @@
 use super::*;
 use controls::{button, choice, font};
-use layout::{GREEN, MUTED, RED, TEXT, tr};
+use layout::{green, MUTED, RED, TEXT, tr};
 use percent_encoding::{NON_ALPHANUMERIC, percent_decode_str, utf8_percent_encode};
 use std::{
     io::{self, BufRead, BufReader, Read, Write},
@@ -544,7 +544,7 @@ impl Panel {
             ),
         );
         if let Some(s) = &self.share {
-            ui.colored_label(GREEN, self.activity(en));
+            ui.colored_label(green(), self.activity(en));
             if suite::button(
                 ui,
                 t("Otevřít přijaté soubory", "Open received files"),
@@ -639,7 +639,7 @@ impl Panel {
                 tr(en, "Pro telefon", "For phone"),
                 self.files.len()
             ),
-            GREEN,
+            green(),
             true,
         );
         let clear = choice(
@@ -802,7 +802,7 @@ impl App {
                     secs / 60,
                     secs % 60
                 ),
-                GREEN,
+                green(),
                 true,
             );
             if choice(ui, row(1.), t("Kopírovat odkaz", "Copy link"), false).clicked() {
@@ -838,7 +838,7 @@ impl App {
                         },
                         a.last
                     ),
-                    if a.failed { RED } else { GREEN },
+                    if a.failed { RED } else { green() },
                     false,
                 );
             }
@@ -980,7 +980,7 @@ impl App {
             }
         }
         if !p.message.is_empty() {
-            ui.colored_label(GREEN, &p.message);
+            ui.colored_label(green(), &p.message);
         }
     }
 }

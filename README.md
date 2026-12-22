@@ -1,5 +1,5 @@
 <h1 align="center">QUANT</h1>
-<p align="center">Record game clips, translate chat and connect your phone.<br><b>98 tools in one Windows app.</b></p>
+<p align="center">Record game clips, translate chat and connect your phone.<br><b>99 tools in one Windows app.</b></p>
 
 <p align="center">
   <a href="https://github.com/noqter/QUANT/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/noqter/QUANT?style=flat-square&amp;label=Release&amp;labelColor=19191d&amp;color=60e5a0"></a>
@@ -16,7 +16,7 @@
 
 ## One app, two layouts
 
-Press <kbd>Ctrl</kbd> + <kbd>M</kbd> to switch at any time. Both layouts include all 98 tools.
+Press <kbd>Ctrl</kbd> + <kbd>M</kbd> to switch at any time. Both layouts include all 99 tools.
 
 <table>
   <tr>
@@ -53,7 +53,7 @@ Select a screenshot for a closer look. These previews use demo data.
 </table>
 
 <details>
-<summary><b>Explore all 98 tools & screenshots</b></summary>
+<summary><b>Explore all 99 tools & screenshots</b></summary>
 
 Select any tool name to see its window.
 
@@ -62,7 +62,7 @@ Select any tool name to see its window.
 | **Recording & video** (16) | Fit · Reframe · [Recording](docs/tools/capture.png) · [Clipping](docs/tools/clipping.png) · [Mega Converter](docs/tools/mega.png) · [Video frame](docs/tools/frame.png) · [Video to GIF](docs/tools/gif.png) · [Mute video](docs/tools/mute.png) · [Compress video](docs/tools/compress.png) · [Video speed](docs/tools/speed.png) · [Frame rate](docs/tools/fps.png) · [Video size](docs/tools/vsize.png) · [Rotate video](docs/tools/turn.png) · [Video crop](docs/tools/vcrop.png) · [Loop video](docs/tools/repeat.png) · [Convert to MP4](docs/tools/mp4.png) |
 | **Audio & voice** (14) | Voice Split · Record Voice · [Microphone](docs/tools/microphone.png) · [App mixer](docs/tools/mixer.png) · [AI Voice Changer](docs/tools/voice.png) · [Audio volume](docs/tools/volume.png) · [Extract audio](docs/tools/extract.png) · [Normalize audio](docs/tools/normalize.png) · [Reduce noise](docs/tools/denoise.png) · [Mono audio](docs/tools/mono.png) · [Audio speed](docs/tools/tempo.png) · [Bass boost](docs/tools/bass.png) · [Fade in](docs/tools/fade.png) · [Shorten pauses](docs/tools/silence.png) |
 | **Phone & sharing** (9) | [Phone transfer](docs/tools/phone.png) · [File link](docs/tools/filelink.png) · [Virtual Microphone](docs/tools/wifimic.png) · [Virtual Camera](docs/tools/wificam.png) · [Remote Touchpad](docs/tools/touchpad.png) · [Universal Clipboard](docs/tools/clipboard.png) · [Virtual Display](docs/tools/second.png) · [Wi-Fi Speaker](docs/tools/speaker.png) · [Create QR code](docs/tools/qr.png) |
-| **Screen & colour** (9) | [Display colour](docs/tools/display.png) · [Live OCR](docs/tools/ocr.png) · [Live Translator](docs/tools/translate.png) · [Color Finder](docs/tools/finder.png) · [Photo palette](docs/tools/palette.png) · [Color contrast](docs/tools/contrast.png) · [Color shades](docs/tools/shades.png) · [Gradient maker](docs/tools/gradient.png) · [Color picker](docs/tools/color.png) |
+| **Screen & colour** (10) | Screenshot · [Display colour](docs/tools/display.png) · [Live OCR](docs/tools/ocr.png) · [Live Translator](docs/tools/translate.png) · [Color Finder](docs/tools/finder.png) · [Photo palette](docs/tools/palette.png) · [Color contrast](docs/tools/contrast.png) · [Color shades](docs/tools/shades.png) · [Gradient maker](docs/tools/gradient.png) · [Color picker](docs/tools/color.png) |
 | **Photos & images** (13) | [Image info](docs/tools/imageinfo.png) · [Rotate image](docs/tools/rotate.png) · [Remove background](docs/tools/cutout.png) · [Convert image](docs/tools/convert.png) · [Resize image](docs/tools/resize.png) · [Crop image](docs/tools/crop.png) · [Photo filters](docs/tools/effects.png) · [Blur image](docs/tools/blur.png) · [JPEG compression](docs/tools/jpeg.png) · [Pixelate](docs/tools/pixel.png) · [Sharpen](docs/tools/sharpen.png) · [Round avatar](docs/tools/avatar.png) · [White border](docs/tools/border.png) |
 | **Online media** (16) | Streamable → MP4 / MP3 · Dailymotion → MP4 / MP3 · X (Twitter) → MP4 / MP3 · Instagram → MP4 · Instagram → MP3 · [YouTube → MP4](docs/tools/ytvideo.png) · [YouTube → MP3](docs/tools/ytaudio.png) · [TikTok → MP4](docs/tools/tiktokvideo.png) · [TikTok → MP3](docs/tools/tiktokaudio.png) · [Twitch → MP4](docs/tools/twitchvideo.png) · [Twitch → MP3](docs/tools/twitchaudio.png) · [Kick → MP4](docs/tools/kickvideo.png) · [Kick → MP3](docs/tools/kickaudio.png) |
 | **Files & automation** (7) | Limiter · Duplicate · Restore · [Disk map](docs/tools/disk.png) · [Uninstaller](docs/tools/uninstall.png) · [Auto Sorter](docs/tools/sorter.png) · [Auto clicker](docs/tools/clicker.png) |

@@ -1,6 +1,6 @@
-# QUANT 1.19.3
+# QUANT 1.20.0
 
-QUANT je sada 98 nástrojů pro Windows x64. Spusť **QUANT.exe** vedle složky **tools**.
+QUANT je sada 99 nástrojů pro Windows x64. Spusť **QUANT.exe** vedle složky **tools**.
 
 ## Stažení
 
@@ -215,6 +215,16 @@ Kliknutím na náhled nebo název otevřeš přehrávač. Mezerník přepíná p
 
 Zkratka pro klip funguje i s přidrženým Shiftem nebo Ctrl. Při změně režimu monitoru se snímání obnoví a historie se začne plnit znovu. Chráněný obsah a některé hry v exkluzivním režimu nemusí Windows zpřístupnit. V takovém případě zkus hru v bezrámečkovém okně.
 
+## Snímek obrazovky
+
+**Snímek obrazovky** zmrazí plochu a nechá tě vybrat. Tažením označíš oblast, kliknutím vezmeš okno pod kurzorem a Enter uloží celou obrazovku. Šipky posouvají kurzor po jednom pixelu. **C** zkopíruje barvu pod kurzorem jako HEX, Esc nebo pravé tlačítko výběr zruší. Snímek se zkopíruje do schránky a uloží jako PNG do složky Images. Obojí jde vypnout. Zkratku nastavíš přímo v nástroji nebo v **Nastavení → Zkratky**. Výchozí je prázdná.
+
+## Vzhled a chování
+
+V **Nastavení → Vzhled** změníš barvu, rychlost animací, stránku po otevření, pořadí nástrojů a roh i krytí ukazatele záznamu. Tlačítko **Výchozí vzhled** vrátí původní stav. Nástroj skryješ pravým tlačítkem v nabídce, hledání ho najde i potom.
+
+V **Klipování → Paměť** můžeš nastavit **FPS mimo hru**. Mimo hru a celou obrazovku pak QUANT ukládá méně snímků a šetří grafiku. Nahrávání se to netýká. **Název hry v názvu souboru** přidá ke klipům a záznamům jméno aplikace v popředí.
+
 ## Nastavení a soubory
 
 V **Nastavení** lze změnit spouštění po přihlášení do Windows. Při tomto startu se QUANT otevře v oznamovací oblasti. Ctrl+K hledá nástroje, Ctrl+M přepíná malé a velké okno.
@@ -227,7 +237,7 @@ Pokud Windows při zamknutí nebo přepnutí relace dočasně odmítne přístup
 
 ## Vývoj
 
-Po klonování repozitáře a instalaci [QUANT 1.19.3](https://github.com/noqter/QUANT/releases/tag/v1.19.3) spusť v kořeni projektu následující příkazy. Skript převezme jen potřebné nástroje z instalace a ověří každý soubor podle **tools.sha256**. Máš-li přenosný ZIP, můžeš místo přepínače **-Installed** použít **-Archive** s cestou k ZIPu.
+Po klonování repozitáře a instalaci [QUANT 1.20.0](https://github.com/noqter/QUANT/releases/tag/v1.20.0) spusť v kořeni projektu následující příkazy. Skript převezme jen potřebné nástroje z instalace a ověří každý soubor podle **tools.sha256**. Máš-li přenosný ZIP, můžeš místo přepínače **-Installed** použít **-Archive** s cestou k ZIPu.
 
 ```powershell
 .\restore-tools.ps1 -Installed

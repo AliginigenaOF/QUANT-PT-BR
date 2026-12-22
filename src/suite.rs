@@ -1,5 +1,5 @@
 use super::*;
-use layout::{FIELD, GREEN, MUTED, TEXT, tr};
+use layout::{FIELD, green, MUTED, TEXT, tr};
 use std::{collections::VecDeque, ffi::c_void, thread};
 #[derive(Clone, PartialEq, Default, Serialize, Deserialize)]
 #[serde(default)]
@@ -505,7 +505,7 @@ pub fn toggle(ui: &mut Ui, value: &mut bool, name: &str) {
     p.rect_filled(
         Rect::from_center_size(c, vec2(36., 20.)),
         10,
-        Color32::from_gray(67).lerp_to_gamma(GREEN, t),
+        Color32::from_gray(67).lerp_to_gamma(green(), t),
     );
     p.circle_filled(
         c + vec2(-8. + t * 16., 0.),
@@ -518,7 +518,7 @@ pub fn button(ui: &mut Ui, name: &str, on: bool) -> bool {
     let (r, res) = ui.allocate_exact_size(vec2(ui.available_width(), 34.), Sense::click());
     let p = ui.painter();
     let fill = if on {
-        GREEN
+        green()
     } else if res.hovered() {
         Color32::from_rgb(53, 56, 66)
     } else {
@@ -535,7 +535,7 @@ pub fn button(ui: &mut Ui, name: &str, on: bool) -> bool {
 }
 pub fn heading(ui: &mut Ui, name: &str, detail: &str) {
     ui.horizontal(|ui| {
-        ui.colored_label(GREEN, RichText::new("●").size(12.));
+        ui.colored_label(green(), RichText::new("●").size(12.));
         ui.strong(name);
     });
     controls::hint(ui, detail);
@@ -600,7 +600,7 @@ impl Panel {
             return;
         };
         let colors = [
-            GREEN,
+            green(),
             Color32::from_rgb(157, 171, 255),
             Color32::from_rgb(255, 199, 112),
             Color32::from_rgb(243, 138, 169),
@@ -1024,7 +1024,7 @@ impl App {
                 s.files.len()
             ),
             controls::font(14., true),
-            GREEN,
+            green(),
         );
         if ui
             .interact(r, ui.id().with("drag-all"), Sense::drag())

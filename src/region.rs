@@ -233,14 +233,14 @@ impl Still {
                     p.rect_filled(part, 0, mask);
                 }
             }
-            p.rect_stroke(s, 1, Stroke::new(1.5_f32, GREEN), StrokeKind::Inside);
+            p.rect_stroke(s, 1, Stroke::new(1.5_f32, green()), StrokeKind::Inside);
             for c in [
                 s.left_top(),
                 s.right_top(),
                 s.left_bottom(),
                 s.right_bottom(),
             ] {
-                p.circle(c, 3.5, GREEN, Stroke::new(1.0_f32, layout::BG));
+                p.circle(c, 3.5, green(), Stroke::new(1.0_f32, layout::BG));
             }
         }
         open

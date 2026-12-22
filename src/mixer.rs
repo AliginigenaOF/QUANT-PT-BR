@@ -10,7 +10,7 @@ use windows::{
 type Res<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 
 use controls::{font, place, tooltip};
-use layout::{GREEN, MUTED, RED, TEXT, tr};
+use layout::{green, MUTED, RED, TEXT, tr};
 use std::sync::atomic::AtomicU32;
 use std::thread;
 const MAX_DB: f32 = 999_999.;
@@ -1063,7 +1063,7 @@ fn volume_row(
     draw(
         0,
         (*level).min(100),
-        if mute == Some(true) { MUTED } else { GREEN },
+        if mute == Some(true) { MUTED } else { green() },
     );
     if *level > 100 {
         draw(100, *level, GOLD);
@@ -1226,7 +1226,7 @@ impl App {
         } else {
             ui.horizontal(|ui| {
                 ui.spacing_mut().item_spacing.x = 18.;
-                ui.colored_label(GREEN, "Windows  0–100 %");
+                ui.colored_label(green(), "Windows  0–100 %");
                 ui.colored_label(GOLD, t("Zesílení  101–200 %", "Boost  101–200 %"));
             });
             controls::switch(
@@ -1522,7 +1522,7 @@ impl Playback {
                 } else if i > 28 {
                     GOLD
                 } else {
-                    GREEN
+                    green()
                 };
                 ui.painter().rect_filled(rect, 2, ink);
             }
@@ -1824,7 +1824,7 @@ fn boost_ui(
         ),
         Some(p) if current.extra > 0. => (
             format!("Windows  {} dB   ·   QUANT  0 dB", db_text(p.gain())),
-            GREEN,
+            green(),
         ),
         Some(p)
             if p.changed() || p.windows != p.base || (want.unwrap() - p.gain()).abs() > 0.005 =>

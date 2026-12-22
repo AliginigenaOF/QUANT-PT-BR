@@ -293,7 +293,7 @@ impl Panel {
                 Align2::LEFT_CENTER,
                 tr(en, "Limit je zapnutý", "Limit active"),
                 controls::font(12., true),
-                GREEN,
+                green(),
             );
         }
         let right = r.with_min_x(all.right() + ui.spacing().item_spacing.x);
@@ -318,7 +318,7 @@ impl Panel {
                     tr(en, "Měřím…", "Measuring…")
                 },
                 controls::font(12., true),
-                GREEN,
+                green(),
             );
         }
         let rows = list(&p.rows, p.tab == 1, &p.search);
@@ -398,7 +398,7 @@ impl Panel {
                             Align2::RIGHT_CENTER,
                             speed(row.speed, s),
                             controls::font(if small { 11. } else { 13. }, true),
-                            if row.speed > 0 { GREEN } else { MUTED },
+                            if row.speed > 0 { green() } else { MUTED },
                         );
                     }
                     let tip = if row.parent.is_empty() {

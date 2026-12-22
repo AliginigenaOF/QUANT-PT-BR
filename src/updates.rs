@@ -1,5 +1,5 @@
 use super::*;
-use layout::{GREEN, PANEL, tr};
+use layout::{green, PANEL, tr};
 const VERSION: &str = env!("CARGO_PKG_VERSION");
 #[derive(Default)]
 pub struct Panel {
@@ -16,9 +16,11 @@ pub struct Panel {
     pub updated: bool,
 }
 /// What changed in this version, shown once after the update.
-const NEWS: [(&str, &str); 2] = [
-    ("Když stahování selže, QUANT zkusí jiný formát a ověří dostupnost streamů.", "If a download fails, QUANT can try another format and check which streams are available."),
-    ("Před uložením QUANT zkontroluje, zda má MP4 obraz a MP3 zvuk.", "Before saving, QUANT checks MP4 files for video and MP3 files for audio."),
+const NEWS: [(&str, &str); 4] = [
+    ("Klipování zatěžuje video enkodér grafiky NVIDIA asi o třetinu méně. FPS mimo hru ho sníží ještě víc.", "Clipping puts about a third less load on the NVIDIA video encoder. FPS outside games lowers it further."),
+    ("Nový nástroj Snímek obrazovky: oblast, okno, celá obrazovka nebo barva pixelu.", "New Screenshot tool: an area, a window, the whole screen or a pixel colour."),
+    ("Plynulejší animace. V Nastavení → Vzhled změníš jejich rychlost, barvu, pořadí nástrojů i úvodní stránku.", "Smoother animations. Settings → Look changes their speed, the colour, the tool order and the start page."),
+    ("Pravým tlačítkem skryješ nástroje, které nepoužíváš.", "Right-click a tool to hide it."),
 ];
 fn version(s: &str) -> Option<[u32; 3]> {
     let v = s.strip_prefix('v').unwrap_or(s);
@@ -137,7 +139,7 @@ impl Panel {
                     let screen = ui.ctx().screen_rect().size();
                     ui.set_width(320_f32.min(screen.x - 70.));
                     ui.horizontal(|ui| {
-                        ui.label(RichText::new("✔").color(GREEN).size(20.));
+                        ui.label(RichText::new("✔").color(green()).size(20.));
                         ui.heading(format!("{} {VERSION}", t("Aktualizováno na", "Updated to")));
                     });
                     ui.add_space(4.);
@@ -146,13 +148,13 @@ impl Panel {
                     ScrollArea::vertical().max_height(screen.y - 170.).show(ui, |ui| {
                         for (cs, en_) in NEWS {
                             ui.horizontal_wrapped(|ui| {
-                                ui.label(RichText::new("•").color(GREEN));
+                                ui.label(RichText::new("•").color(green()));
                                 ui.label(if en { en_ } else { cs });
                             });
                         }
                     });
                     ui.add_space(10.);
-                    ui.add(Button::new(RichText::new(t("Super", "Great")).color(Color32::BLACK)).fill(GREEN))
+                    ui.add(Button::new(RichText::new(t("Super", "Great")).color(Color32::BLACK)).fill(green()))
                         .clicked()
                 });
             if modal.inner || modal.should_close() {
@@ -256,7 +258,7 @@ impl Panel {
                                 Button::new(
                                     RichText::new(t("Aktualizovat", "Update now")).color(Color32::BLACK),
                                 )
-                                .fill(GREEN),
+                                .fill(green()),
                             )
                             .clicked()
                     {

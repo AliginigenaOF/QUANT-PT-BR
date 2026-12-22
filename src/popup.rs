@@ -4,7 +4,7 @@ use controls::{font, place, single_line, tooltip};
 use eframe::egui::ecolor::{
     gamma_u8_from_linear_f32, hsv_from_rgb, linear_f32_from_gamma_u8, rgb_from_hsv,
 };
-use layout::{BG, FIELD, GREEN, LINE, MUTED, PANEL, TEXT, fold, tr};
+use layout::{BG, FIELD, green, LINE, MUTED, PANEL, TEXT, fold, tr};
 
 fn language_key() -> Id {
     Id::new("popup-language")
@@ -40,7 +40,7 @@ fn dialog(ctx: &Context, id: Id, small: bool, width: f32, content: impl FnOnce(&
     let response = Modal::new(id)
         .area(
             Modal::default_area(id)
-                .fade_in(false)
+                .fade_in(ctx.style().animation_time > 0.)
                 .constrain_to(ctx.screen_rect()),
         )
         .backdrop_color(Color32::from_black_alpha(174))
@@ -120,7 +120,7 @@ pub fn combo(
     let open = ui.memory(|m| m.is_popup_open(modal));
     let focus = open || response.has_focus();
     let border = if focus {
-        GREEN
+        green()
     } else if response.hovered() {
         MUTED
     } else {
@@ -310,7 +310,7 @@ pub fn combo(
                         .on_hover_cursor(CursorIcon::PointingHand);
                     let over = option.hovered() || option.has_focus() || state.cursor == Some(i);
                     let (bg, ink) = if active {
-                        (GREEN, BG)
+                        (green(), BG)
                     } else if over {
                         (Color32::from_rgb(52, 54, 64), TEXT)
                     } else if grid {
@@ -576,7 +576,7 @@ pub fn color_button(ui: &mut Ui, key: impl std::hash::Hash, rgb: &mut [u8; 3]) -
         let mut edited = false;
         for (i, (ch, col)) in [
             ("R", Color32::from_rgb(255, 136, 145)),
-            ("G", GREEN),
+            ("G", green()),
             ("B", Color32::from_rgb(127, 186, 255)),
         ]
         .into_iter()

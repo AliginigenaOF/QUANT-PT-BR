@@ -895,7 +895,7 @@ impl App {
                     }
                 }
                 if !d.feedback.is_empty() && d.error.is_empty() {
-                    ui.colored_label(GREEN, &d.feedback);
+                    ui.colored_label(green(), &d.feedback);
                 }
             }
         }

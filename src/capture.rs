@@ -33,6 +33,11 @@ use windows_sys::Win32::{
 pub struct Options {
     pub native_replay: bool,
     pub eco_replay: bool,
+    /// Clip frame rate while no game or fullscreen app is in front. 0 = same.
+    pub idle_fps: u32,
+    /// Adds the name of the app in front to clip and recording file names.
+    pub name_app: bool,
+    pub cue_volume: u8,
     pub fullscreen_only: bool,
     pub games_only: bool,
     pub limit_minutes: u32,
@@ -65,11 +70,14 @@ pub struct Options {
     pub audio_rate: u16,
     pub hide: bool,
     pub sounds: bool,
-    // Recording, replay, save clip, open QUANT. Older settings have three.
-    #[serde(deserialize_with = "four_keys")]
-    pub keys: [String; 4],
+    // Recording, replay, save clip, open QUANT, screenshot. Older settings have fewer.
+    #[serde(deserialize_with = "saved_keys")]
+    pub keys: [String; KEYS],
 }
-fn four_keys<'de, D: serde::Deserializer<'de>>(d: D) -> std::result::Result<[String; 4], D::Error> {
+pub const KEYS: usize = 5;
+fn saved_keys<'de, D: serde::Deserializer<'de>>(
+    d: D,
+) -> std::result::Result<[String; KEYS], D::Error> {
     let mut keys = Options::default().keys;
     for (key, saved) in keys.iter_mut().zip(Vec::<String>::deserialize(d)?) {
         *key = saved;
@@ -81,6 +89,9 @@ impl Default for Options {
         Self {
             native_replay: true,
             eco_replay: true,
+            idle_fps: 0,
+            name_app: false,
+            cue_volume: 100,
             fullscreen_only: false,
             games_only: false,
             limit_minutes: 0,
@@ -116,6 +127,7 @@ impl Default for Options {
                 "Ctrl+Alt+F8".into(),
                 "Ctrl+Alt+F10".into(),
                 String::new(),
+                String::new(),
             ],
         }
     }
@@ -133,6 +145,8 @@ impl Options {
         if self.limit_minutes > 720
             || !(10..=240).contains(&self.fps)
             || !(10..=240).contains(&self.clip_fps)
+            || !(self.idle_fps == 0 || (5..=240).contains(&self.idle_fps))
+            || self.cue_volume > 100
             || ![0, 360, 480, 720, 900, 1080, 1440, 2160].contains(&self.height)
             || ![0, 360, 480, 720, 900, 1080, 1440, 2160].contains(&self.clip_height)
             || !(1..=150).contains(&self.bitrate)
@@ -169,6 +183,8 @@ struct Inner {
     recording: bool,
     pending_start: bool,
     native_buffer: Option<(usize, usize)>,
+    // Nothing worth the full clip frame rate is in front.
+    calm: bool,
     // The encoder runs below the recording quality (replay or eco settings).
     reduced: bool,
     stopping: bool,
@@ -353,7 +369,7 @@ impl Hub {
         s.since = None;
     }
 }
-fn stamp() -> String {
+pub(super) fn stamp() -> String {
     let mut t: SYSTEMTIME = unsafe { std::mem::zeroed() };
     unsafe { GetLocalTime(&mut t) };
     format!(
@@ -510,6 +526,9 @@ fn game_path(path: &str, names: &std::collections::HashSet<String>) -> bool {
             .any(|dir| path.contains(dir)))
 }
 pub(super) fn image(pid: u32) -> Option<String> {
+    image_path(pid).map(|p| p.to_lowercase())
+}
+fn image_path(pid: u32) -> Option<String> {
     use windows_sys::Win32::{Foundation::CloseHandle, System::Threading::*};
     unsafe {
         let h = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, 0, pid);
@@ -520,7 +539,36 @@ pub(super) fn image(pid: u32) -> Option<String> {
         let mut len = buf.len() as u32;
         let ok = QueryFullProcessImageNameW(h, PROCESS_NAME_WIN32, buf.as_mut_ptr(), &mut len);
         CloseHandle(h);
-        (ok != 0).then(|| String::from_utf16_lossy(&buf[..len as usize]).to_lowercase())
+        (ok != 0).then(|| String::from_utf16_lossy(&buf[..len as usize]))
+    }
+}
+/// "Game " for the app in front, ready to go into a file name. Empty for the
+/// desktop and for QUANT itself.
+fn front_app() -> String {
+    let pid = owner(unsafe { GetForegroundWindow() } as usize);
+    if pid == 0 || pid == std::process::id() {
+        return String::new();
+    }
+    image_path(pid).map_or(String::new(), |p| app_label(&p))
+}
+fn app_label(path: &str) -> String {
+    let file = path.rsplit('\\').next().unwrap_or(path);
+    let stem = file.rsplit_once('.').map_or(file, |(stem, _)| stem);
+    if stem.eq_ignore_ascii_case("explorer") {
+        return String::new();
+    }
+    let stem = stem
+        .trim_end_matches("-Win64-Shipping")
+        .trim_end_matches("PlayerBeta");
+    let mut name: String = stem.chars().take(40).collect();
+    if let Some(first) = name.get(..1) {
+        name = first.to_uppercase() + &name[1..];
+    }
+    let name = name.trim();
+    if name.is_empty() {
+        String::new()
+    } else {
+        format!("{name} ")
     }
 }
 /// A game is running while any visible window belongs to a process that the
@@ -533,7 +581,7 @@ struct Games {
     seen: std::collections::HashMap<u32, bool>,
 }
 impl Games {
-    fn running(&mut self) -> bool {
+    fn load(&mut self) {
         if self
             .loaded
             .is_none_or(|t| t.elapsed() >= Duration::from_secs(60))
@@ -543,7 +591,22 @@ impl Games {
                 .map(|p| p.rsplit('\\').next().unwrap_or(p).to_owned())
                 .collect();
             self.loaded = Some(Instant::now());
+            self.seen.clear();
         }
+    }
+    /// The window in front belongs to a game.
+    fn front(&mut self) -> bool {
+        self.load();
+        let pid = owner(unsafe { GetForegroundWindow() } as usize);
+        let names = &self.names;
+        pid != 0
+            && *self
+                .seen
+                .entry(pid)
+                .or_insert_with(|| image(pid).is_some_and(|p| game_path(&p, names)))
+    }
+    fn running(&mut self) -> bool {
+        self.load();
         unsafe extern "system" fn collect(
             hwnd: windows_sys::Win32::Foundation::HWND,
             ptr: LPARAM,
@@ -573,17 +636,24 @@ fn session(h: &Hub, app: &AppHandle) -> Result<()> {
     let mut last_fg = std::ptr::null_mut();
     let mut last_check = None::<Instant>;
     let mut fullscreen = false;
+    let mut calm = false;
     let mut games = Games::default();
     let mut last_game = None::<Instant>;
     let mut game = false;
     let mut desired = || {
-        let (window, monitor, gate, game_gate) = {
+        // The limit may be set while clips already run, so it is checked here.
+        if h.expire(Instant::now()) {
+            super::save_intent(app, "record", false);
+            notify(app);
+        }
+        let (window, monitor, gate, game_gate, slow) = {
             let s = h.0.lock().unwrap();
             (
                 s.cfg.window,
                 s.cfg.monitor,
                 s.cfg.fullscreen_only && !s.recording,
                 s.cfg.games_only && !s.recording,
+                s.cfg.idle_fps > 0 && !s.recording,
             )
         };
         if game_gate {
@@ -594,18 +664,21 @@ fn session(h: &Hub, app: &AppHandle) -> Result<()> {
         } else {
             last_game = None;
         }
-        if gate {
+        if gate || slow {
             let fg = unsafe { GetForegroundWindow() };
             if fg != last_fg || last_check.is_none_or(|t| t.elapsed() >= Duration::from_millis(500))
             {
                 fullscreen = foreground_fullscreen(window, monitor, app);
+                calm = slow && !fullscreen && !games.front();
                 last_check = Some(Instant::now());
                 last_fg = fg;
             }
         } else {
             last_check = None;
+            calm = false;
         }
-        let s = h.0.lock().unwrap();
+        let mut s = h.0.lock().unwrap();
+        s.calm = calm;
         profile(&s.cfg, s.recording, fullscreen, game)
     };
     cycle(h, &mut desired, || notify(app), 0)
@@ -772,28 +845,11 @@ pub fn dispatch(app: &AppHandle, action: &str) -> Result<()> {
         cues::play(cue)
     }
     if start {
-        let (end_timer, stop_timer) = mpsc::channel::<()>();
-        if h.0.lock().unwrap().cfg.limit_minutes > 0 {
-            let timed = h.clone();
-            let a = app.clone();
-            thread::spawn(move || {
-                while matches!(
-                    stop_timer.recv_timeout(Duration::from_millis(200)),
-                    Err(mpsc::RecvTimeoutError::Timeout)
-                ) {
-                    if timed.expire(Instant::now()) {
-                        super::save_intent(&a, "record", false);
-                        notify(&a);
-                    }
-                }
-            });
-        }
         let a = app.clone();
         thread::spawn(move || {
             if let Err(e) = session(&h, &a) {
                 h.fail(e);
             }
-            drop(end_timer);
             h.finish();
             notify(&a);
             let error = h.view().error;
@@ -842,6 +898,10 @@ fn fire(app: &AppHandle, i: usize) {
     }
     if i == 3 {
         app.visible(true);
+        return;
+    }
+    if i == 4 {
+        super::shot::start(app, super::shot::Mode::Pick, false);
         return;
     }
     let a = app.clone();
@@ -1014,7 +1074,7 @@ fn hit(
     chords: &[Chord],
     vk: u16,
     up: bool,
-    held: &mut [bool; 4],
+    held: &mut [bool; KEYS],
     mods: u8,
     blocked: bool,
 ) -> Option<usize> {
@@ -1078,7 +1138,7 @@ fn watch_keys(app: AppHandle) -> bool {
             }
             let _ = ready.send(true);
             let mut msg = MSG::default();
-            let mut held = [false; 4];
+            let mut held = [false; KEYS];
             while GetMessageW(&mut msg, std::ptr::null_mut(), 0, 0) > 0 {
                 if msg.message == WM_INPUT {
                     let mut raw = RAWINPUT::default();
@@ -1121,7 +1181,7 @@ static LISTENER: OnceLock<thread::Thread> = OnceLock::new();
 fn watch_chords(app: AppHandle) {
     LISTENER.get_or_init(|| {
         thread::spawn(move || {
-            let mut held = [false; 4];
+            let mut held = [false; KEYS];
             let mut armed = false;
             loop {
                 thread::sleep(Duration::from_millis(if armed { 9 } else { 40 }));
@@ -1136,7 +1196,7 @@ fn watch_chords(app: AppHandle) {
                 }
                 if input_blocked(&app) {
                     armed = false;
-                    held = [false; 4];
+                    held = [false; KEYS];
                     continue;
                 }
                 for (m, keys, i) in chords.iter() {
@@ -1308,6 +1368,9 @@ fn restart_needed(old: &Options, cfg: &Options, recording: bool) -> bool {
     live.fullscreen_only = cfg.fullscreen_only;
     live.games_only = cfg.games_only;
     live.keys.clone_from(&cfg.keys);
+    live.idle_fps = cfg.idle_fps;
+    live.name_app = cfg.name_app;
+    live.cue_volume = cfg.cue_volume;
     live.sounds = cfg.sounds;
     live.seconds = cfg.seconds;
     live.memory = cfg.memory;
@@ -1398,6 +1461,7 @@ pub fn capture_setup(app: AppHandle, cfg: Options) -> Result<()> {
     s.hwnd = app.hwnd;
     s.updates = Some((app.tx.clone(), app.ctx.clone()));
     s.owner_pid = owner_pid;
+    cues::volume(cfg.cue_volume);
     s.cfg = cfg;
     s.keys = ids;
     Ok(())
@@ -2013,7 +2077,7 @@ mod tests {
             Binding::Key(_)
         ));
 
-        let mut held = [false; 4];
+        let mut held = [false; KEYS];
         let keys = vec![(0, vec![186], 2), (1, vec![186], 0)];
         assert_eq!(hit(&keys, 186, false, &mut held, 4, false), Some(2));
         assert_eq!(hit(&keys, 186, false, &mut held, 4, false), None);

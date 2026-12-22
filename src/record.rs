@@ -7,6 +7,7 @@ pub struct Panel {
     pub tab: usize,
     pub keys_page: bool,
     pub status_page: bool,
+    pub look_page: bool,
     pub advanced: bool,
     pub clip_advanced: bool,
     pub(super) draft: capture::Options,
@@ -51,7 +52,22 @@ fn report_link_is_scoped_and_encoded() {
     assert!(issue_url("x", "Test", &"ž".repeat(900)).is_none());
 }
 
-fn pick(ui: &mut Ui, name: &str, v: &mut String, choices: &str) {
+/// Encoder and profile codes with readable names. Numbers stay as they are.
+fn choice_name(en: bool, code: &str) -> &str {
+    match code {
+        "auto" => tr(en, "Automaticky", "Automatic"),
+        "nvenc" => "NVIDIA H.264",
+        "hevc" => "NVIDIA HEVC",
+        "amf" => "AMD",
+        "qsv" => "Intel",
+        "cpu" => tr(en, "Procesor", "Processor"),
+        "fast" => tr(en, "Nejmenší zátěž", "Lowest load"),
+        "balanced" => tr(en, "Vyvážený", "Balanced"),
+        "quality" => tr(en, "Nejlepší kvalita", "Best quality"),
+        _ => code,
+    }
+}
+fn pick(ui: &mut Ui, en: bool, name: &str, v: &mut String, choices: &str) {
     dropdown(
         ui,
         name,
@@ -59,7 +75,7 @@ fn pick(ui: &mut Ui, name: &str, v: &mut String, choices: &str) {
         v,
         &choices
             .split_whitespace()
-            .map(|s| (s.into(), s.into()))
+            .map(|s| (s.into(), choice_name(en, s).into()))
             .collect::<Vec<_>>(),
     )
 }
@@ -293,6 +309,25 @@ impl App {
             let _ = capture::keys_pause(self.a.clone(), false);
         }
     }
+    /// Shows a shortcut and opens Keybinds to record a new one.
+    pub fn key_row(&mut self, ui: &mut Ui, label: &str, index: usize) {
+        let width = if self.p.compact { 150. } else { 210. };
+        let (_, area) = row(ui, label, "", width, false);
+        let key = match self.record.draft.keys[index].as_str() {
+            "" => tr(self.p.en, "Nastavit", "Bind").to_owned(),
+            key => key.to_owned(),
+        };
+        if place(ui, area, Button::new(key).truncate()).clicked() {
+            self.page = "settings".into();
+            self.record.status_page = false;
+            self.record.look_page = false;
+            self.record.keys_page = true;
+            self.record.tab = 4;
+            self.record.listen = Some(index);
+            let _ = capture::keys_pause(self.a.clone(), true);
+            ui.ctx().request_repaint();
+        }
+    }
     pub fn record_tabs(&mut self, ui: &mut Ui) {
         let en = self.p.en;
         if self.page == "settings" {
@@ -300,6 +335,8 @@ impl App {
                 1
             } else if self.record.status_page {
                 2
+            } else if self.record.look_page {
+                3
             } else {
                 0
             };
@@ -311,11 +348,13 @@ impl App {
                     tr(en, "Obecné", "General"),
                     tr(en, "Zkratky", "Keybinds"),
                     tr(en, "Aktivita", "Activity"),
+                    tr(en, "Vzhled", "Look"),
                 ],
             ) {
                 self.cancel_bind();
                 self.record.keys_page = selected == 1;
                 self.record.status_page = selected == 2;
+                self.record.look_page = selected == 3;
             }
             self.record.tab = if self.record.keys_page { 4 } else { 0 };
         } else {
@@ -439,7 +478,7 @@ impl App {
             .animate_bool(res.id.with("hover"), enabled && res.hovered());
         let primary = !record && enabled;
         let bg = if primary {
-            GREEN.lerp_to_gamma(Color32::from_rgb(145, 245, 191), hover)
+            green().lerp_to_gamma(bright(), hover)
         } else {
             FIELD.lerp_to_gamma(LINE, hover)
         };
@@ -793,26 +832,8 @@ impl App {
                 ) {
                     c.clip_height = heights[height];
                 }
-                let (_, key_area) = row(
-                    ui,
-                    t("Uložit klip", "Save clip"),
-                    "",
-                    if self.p.compact { 150. } else { 210. },
-                    false,
-                );
-                let key = if c.keys[2].is_empty() {
-                    t("Nastavit", "Bind")
-                } else {
-                    &c.keys[2]
-                };
-                if place(ui, key_area, Button::new(key).truncate()).clicked() {
-                    self.page = "settings".into();
-                    self.record.keys_page = true;
-                    self.record.tab = 4;
-                    self.record.listen = Some(2);
-                    let _ = capture::keys_pause(self.a.clone(), true);
-                    ui.ctx().request_repaint();
-                }
+                self.key_row(ui, t("Uložit klip", "Save clip"), 2);
+                let c = &mut self.record.draft;
                 switch(
                     ui,
                     &mut c.games_only,
@@ -822,6 +843,26 @@ impl App {
                     ui,
                     &mut c.fullscreen_only,
                     t("Jen na celé obrazovce", "Fullscreen only"),
+                );
+                if !c.games_only && !c.fullscreen_only {
+                    let mut idle = c.idle_fps.to_string();
+                    dropdown(
+                        ui,
+                        "idle-fps",
+                        t("FPS mimo hru", "FPS outside games"),
+                        &mut idle,
+                        &[
+                            ("0".into(), t("Stejné", "Same").into()),
+                            ("30".into(), t("30 · šetří GPU", "30 · saves GPU").into()),
+                            ("15".into(), t("15 · nejméně GPU", "15 · least GPU").into()),
+                        ],
+                    );
+                    c.idle_fps = idle.parse().unwrap_or(0);
+                }
+                switch(
+                    ui,
+                    &mut c.name_app,
+                    t("Název hry v názvu souboru", "Game name in file names"),
                 );
                 if c.games_only {
                     hint(
@@ -1108,6 +1149,7 @@ impl App {
                         let mut text = height.to_string();
                         pick(
                             ui,
+                            en,
                             t("Výška (0 = původní)", "Height (0 = native)"),
                             &mut text,
                             "0 480 720 900 1080 1440 2160",
@@ -1117,11 +1159,12 @@ impl App {
                         number(ui, "Mb/s", bitrate, 1, 150);
                         pick(
                             ui,
+                            en,
                             t("Enkodér", "Encoder"),
                             &mut c.encoder,
                             "auto nvenc hevc amf qsv cpu",
                         );
-                        pick(ui, t("Profil", "Preset"), preset, "balanced fast quality");
+                        pick(ui,en, t("Profil", "Preset"), preset, "balanced fast quality");
                         number(
                             ui,
                             t("Vlastní limit (min)", "Custom limit (min)"),
@@ -1198,9 +1241,19 @@ impl App {
                     }
                 }
                 switch(ui, &mut c.sounds, t("Zvukové signály", "Sound cues"));
+                if c.sounds {
+                    number(
+                        ui,
+                        t("Hlasitost signálů (%)", "Cue volume (%)"),
+                        &mut c.cue_volume,
+                        10,
+                        100,
+                    );
+                }
                 let mut rate = c.audio_rate.min(192).to_string();
                 pick(
                     ui,
+                    en,
                     t("Kvalita zvuku (kb/s)", "Quality (kb/s)"),
                     &mut rate,
                     "96 128 160 192",
@@ -1214,6 +1267,7 @@ impl App {
                     t("Klipování", "Clipping"),
                     t("Uložit klip", "Save clip"),
                     t("Otevřít QUANT", "Open QUANT"),
+                    t("Snímek obrazovky", "Screenshot"),
                 ]
                 .iter()
                 .enumerate()
@@ -1330,9 +1384,8 @@ impl App {
                 }
                 if ui.button(t("Výchozí zkratky", "Reset shortcuts")).clicked() {
                     self.cancel_bind();
-                    let menu = std::mem::take(&mut self.record.draft.keys[3]);
-                    self.record.draft.keys = capture::Options::default().keys;
-                    self.record.draft.keys[3] = menu;
+                    let defaults = capture::Options::default().keys;
+                    self.record.draft.keys[..3].clone_from_slice(&defaults[..3]);
                 }
                 if let Some(i) = listen {
                     self.record.listen = Some(i);
@@ -1421,7 +1474,7 @@ impl App {
                 } else if rec {
                     RED
                 } else {
-                    GREEN
+                    green()
                 },
             );
             if controls::choice(
@@ -1788,12 +1841,12 @@ impl App {
             let banner = ui
                 .allocate_space(vec2(ui.available_width(), if small { 54. } else { 72. }))
                 .1;
-            let accent = if s.active() { GREEN } else { TEXT };
+            let accent = if s.active() { green() } else { TEXT };
             ui.painter().rect_filled(
                 banner,
                 9,
                 if s.active() {
-                    Color32::from_rgb(16, 44, 34)
+                    BG.lerp_to_gamma(green(), 0.15)
                 } else {
                     FIELD
                 },
@@ -1827,7 +1880,7 @@ impl App {
             if s.picking {
                 for (i, pt) in p.points.iter().enumerate().rev().take(6) {
                     ui.colored_label(
-                        if i + 1 == count { GREEN } else { MUTED },
+                        if i + 1 == count { green() } else { MUTED },
                         format!(
                             "#{}    X  {}     Y  {}     ·   {} ms",
                             i + 1,
@@ -1939,7 +1992,7 @@ impl App {
             return;
         }
         if !s.status.is_empty() {
-            ui.colored_label(GREEN, &s.status);
+            ui.colored_label(green(), &s.status);
         }
         if count == 0 {
             ui.label(t(

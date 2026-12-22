@@ -1,6 +1,6 @@
 use super::*;
 use base64::{Engine as _, engine::general_purpose::STANDARD as B64};
-use layout::{GREEN, MUTED, RED, tr};
+use layout::{green, MUTED, RED, tr};
 use std::{
     collections::VecDeque,
     io::{Read, Write},
@@ -411,7 +411,7 @@ impl Panel {
                 self.stop();
             } else {
                 ui.colored_label(
-                    GREEN,
+                    green(),
                     if self.mode == 0 {
                         t("Živě · hlasové efekty", "Live · Voice effects")
                     } else {

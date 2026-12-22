@@ -1,6 +1,6 @@
 use super::*;
 use controls::{button, choice, font};
-use layout::{GREEN, MUTED, RED, TEXT, tr};
+use layout::{green, MUTED, RED, TEXT, tr};
 use std::{
     io::{Read, Write},
     os::windows::{
@@ -719,7 +719,7 @@ impl App {
         }
         if let Some((r, undo)) = &p.report {
             ui.colored_label(
-                GREEN,
+                green(),
                 format!(
                     "{}  {}",
                     if *undo {

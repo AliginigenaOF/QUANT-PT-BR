@@ -282,7 +282,7 @@ impl Writer {
             ui.colored_label(RED, &self.error);
         }
         if !self.value.is_empty() {
-            ui.colored_label(GREEN, &self.value);
+            ui.colored_label(green(), &self.value);
             let r = ui.allocate_space(vec2(w, 32.)).1;
             if controls::choice(ui, r, t("Kopírovat překlad", "Copy translation"), false).clicked()
             {

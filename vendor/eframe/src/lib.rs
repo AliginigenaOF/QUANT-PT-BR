@@ -182,6 +182,11 @@ pub use web::{WebLogger, WebRunner};
 #[cfg(any(feature = "glow", feature = "wgpu"))]
 mod native;
 
+/// QUANT: set while a short eased animation runs. Repaints are then paced for a
+/// 144 Hz display instead of 60 FPS. The app clears it at the start of a frame.
+#[cfg(not(target_arch = "wasm32"))]
+pub static SMOOTH: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
 #[cfg(not(target_arch = "wasm32"))]
 #[cfg(any(feature = "glow", feature = "wgpu"))]
 #[cfg(feature = "persistence")]

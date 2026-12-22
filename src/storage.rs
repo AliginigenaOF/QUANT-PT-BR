@@ -1,5 +1,5 @@
 use super::*;
-use layout::{FIELD, GREEN, LINE, MUTED, RED, TEXT, tr};
+use layout::{FIELD, green, LINE, MUTED, RED, TEXT, tr};
 use std::os::windows::fs::MetadataExt;
 use std::sync::atomic::AtomicUsize;
 use windows_sys::Win32::System::Registry::*;
@@ -781,7 +781,7 @@ impl Map {
             }
             p.rect_filled(block, 4, bg);
             if hit {
-                p.rect_stroke(block, 4, Stroke::new(1.3_f32, GREEN), StrokeKind::Inside);
+                p.rect_stroke(block, 4, Stroke::new(1.3_f32, green()), StrokeKind::Inside);
             }
             let children = tree.children(id);
             let area = block.intersect(visible);
@@ -901,7 +901,7 @@ impl Map {
             Align2::RIGHT_CENTER,
             human(tree.nodes[here].size),
             controls::font(14., true),
-            GREEN,
+            green(),
         );
         None
     }
@@ -1124,7 +1124,7 @@ impl Panel {
             p.rect_filled(
                 track.with_max_x(track.left() + track.width() * used as f32 / total as f32),
                 3,
-                GREEN,
+                green(),
             );
             if res.on_hover_cursor(CursorIcon::PointingHand).clicked() {
                 self.start(path.into(), ui.ctx());
@@ -1202,7 +1202,7 @@ impl Panel {
                             cols[1].label(
                                 RichText::new(human(info.bytes))
                                     .size(19.)
-                                    .color(GREEN)
+                                    .color(green())
                                     .strong(),
                             );
                         });

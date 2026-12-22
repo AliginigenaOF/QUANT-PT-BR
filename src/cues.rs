@@ -1,5 +1,11 @@
 //! Short original PCM cues. Each buffer lives until the process exits.
-use std::{f32::consts::TAU, sync::OnceLock};
+use std::{
+    f32::consts::TAU,
+    sync::{
+        OnceLock,
+        atomic::{AtomicU8, Ordering::Relaxed},
+    },
+};
 #[link(name = "winmm")]
 unsafe extern "system" {
     fn PlaySoundW(sound: *const u8, module: usize, flags: u32) -> i32;
@@ -15,7 +21,7 @@ const NOTES: [&[(f32, f32)]; 3] = [
     &[(0., 784.), (0.10, 392.)],
     &[(0., 784.), (0.054, 1046.5), (0.15, 1318.51)],
 ];
-fn synth(notes: &[(f32, f32)]) -> Vec<u8> {
+fn synth(notes: &[(f32, f32)], volume: u8) -> Vec<u8> {
     const RATE: u32 = 24000;
     let frames = ((notes.last().unwrap().0 + 0.24) * RATE as f32) as u32;
     let mut wave = Vec::with_capacity(44 + frames as usize * 2);
@@ -40,16 +46,24 @@ fn synth(notes: &[(f32, f32)]) -> Vec<u8> {
             let p = TAU * hz * t + 0.28 * (1. - (-42. * t).exp());
             sample += env * (p.sin() + 0.16 * (p * 2.005).sin() + 0.07 * (p * 3.01).sin());
         }
-        wave.extend(((sample * 6200.) as i16).to_le_bytes());
+        wave.extend(((sample * 62. * volume as f32) as i16).to_le_bytes());
     }
     wave
 }
+static VOLUME: AtomicU8 = AtomicU8::new(100);
+pub fn volume(percent: u8) {
+    VOLUME.store(percent.min(100), Relaxed);
+}
 pub fn play(cue: Cue) {
-    if cfg!(test) {
+    let volume = VOLUME.load(Relaxed);
+    if cfg!(test) || volume == 0 {
         return;
     }
-    static BANK: OnceLock<[Vec<u8>; 3]> = OnceLock::new();
-    let bank = BANK.get_or_init(|| NOTES.map(synth));
+    // Windows reads the buffer while it plays, so a bank is never freed. There
+    // are at most ten, one per volume step in use.
+    static BANKS: [OnceLock<[Vec<u8>; 3]>; 10] = [const { OnceLock::new() }; 10];
+    let step = volume.div_ceil(10);
+    let bank = BANKS[step as usize - 1].get_or_init(|| NOTES.map(|n| synth(n, step * 10)));
     // SND_MEMORY | SND_ASYNC | SND_NODEFAULT. No file access or system volume changes.
     unsafe {
         PlaySoundW(bank[cue as usize].as_ptr(), 0, 0x0007);
@@ -59,7 +73,7 @@ pub fn play(cue: Cue) {
 mod tests {
     #[test]
     fn short_distinct_cues() {
-        let bank = super::NOTES.map(super::synth);
+        let bank = super::NOTES.map(|n| super::synth(n, 100));
         for (i, w) in bank.iter().enumerate() {
             assert_eq!(&w[..4], b"RIFF");
             assert_eq!(

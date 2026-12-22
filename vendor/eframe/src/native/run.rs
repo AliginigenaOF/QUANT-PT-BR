@@ -182,8 +182,13 @@ impl<T: WinitApp> WinitAppWrapper<T> {
                     return true; // not yet ready
                 };
                 if let Some(last) = self.last_paint.get(window_id) {
-                    if now < *last + FRAME {
-                        *repaint_time = *last + FRAME;
+                    let frame = if crate::SMOOTH.load(std::sync::atomic::Ordering::Relaxed) {
+                        std::time::Duration::from_micros(6_944)
+                    } else {
+                        FRAME
+                    };
+                    if now < *last + frame {
+                        *repaint_time = *last + frame;
                         return true;
                     }
                 }

@@ -527,8 +527,9 @@ struct Recorder {
 impl Recorder {
     fn start(folder: PathBuf, cfg: Options, size: (u32, u32), hevc: bool, origin: u64) -> Self {
         let (tx, rx) = mpsc::channel::<Rec>();
+        let app = if cfg.name_app { front_app() } else { String::new() };
         let done = thread::spawn(move || {
-            let name = format!("QUANT Recording {}", stamp());
+            let name = format!("QUANT Recording {app}{}", stamp());
             let folder = folder.join("Recordings");
             let target = (1..)
                 .map(|i| {
@@ -624,6 +625,11 @@ fn tone(mut out: Mixer, live: &AtomicBool) {
     }
 }
 
+/// Frame slots between two captures. A calm desktop needs fewer of them. Frames
+/// carry timestamps, so the encoder and the clip history keep running.
+fn stride(fps: u64, idle: u64, calm: bool) -> u64 {
+    if calm && idle > 0 { (fps / idle).max(1) } else { 1 }
+}
 // Timestamp by the scheduled frame slot. A late wakeup may skip slots,
 // but its jitter must not turn a 12 fps stream into a burst of short samples.
 fn frame_clock(tick: u64, elapsed: Duration, fps: u64) -> (u64, u64) {
@@ -700,10 +706,11 @@ pub(super) fn run(
                 hevc,
             };
             let folder = s.folder.clone();
+            let app = if s.cfg.name_app { front_app() } else { String::new() };
             let opt = cfg.clone();
             let hub = h.clone();
             thread::spawn(move || {
-                let result = clip.save(&folder, &opt, &stamp());
+                let result = clip.save(&folder, &opt, &format!("{app}{}", stamp()));
                 super::report_save(&hub, &result);
                 let mut s = hub.0.lock().unwrap();
                 s.saving -= 1;
@@ -732,7 +739,7 @@ pub(super) fn run(
                 return Err("Audio".into());
             }
             let (slot, ms) = frame_clock(tick, start.elapsed(), fps);
-            let (secs, cap, replay, recording, constant_fps) = {
+            let (secs, cap, replay, recording, constant_fps, step) = {
                 let s = h.0.lock().unwrap();
                 (
                     s.cfg.seconds,
@@ -740,6 +747,7 @@ pub(super) fn run(
                     s.replay || s.clip,
                     s.recording && s.active_revision == s.revision,
                     s.cfg.constant_fps,
+                    stride(fps, s.cfg.idle_fps as u64, s.calm && !s.recording),
                 )
             };
             // A recording starts on its own keyframe.
@@ -762,9 +770,16 @@ pub(super) fn run(
             while let Some(frame) = gpu.packet() {
                 produced += 1;
                 if recording && recorder.is_none() && frame.key {
+                    let (folder, name_app) = {
+                        let s = h.0.lock().unwrap();
+                        (s.folder.clone(), s.cfg.name_app)
+                    };
                     recorder = Some(Recorder::start(
-                        h.0.lock().unwrap().folder.clone(),
-                        cfg.clone(),
+                        folder,
+                        Options {
+                            name_app,
+                            ..cfg.clone()
+                        },
                         size,
                         hevc,
                         frame.ms,
@@ -834,7 +849,7 @@ pub(super) fn run(
                     save_requested(&mut s, &ring, end);
                 }
             }
-            tick = (slot + 1).max(start.elapsed().as_micros() as u64 * fps / 1_000_000 + 1);
+            tick = (slot + step).max(start.elapsed().as_micros() as u64 * fps / 1_000_000 + 1);
             thread::sleep(
                 Duration::from_micros(tick * 1_000_000 / fps).saturating_sub(start.elapsed()),
             );
@@ -874,6 +889,16 @@ mod tests {
                 assert_eq!(frame_clock(i, elapsed, fps), (i, i * 1000 / fps));
             }
             assert_eq!(frame_clock(2, Duration::from_secs(3), fps), (fps * 3, 3000));
+        }
+    }
+
+    #[test]
+    fn a_calm_desktop_skips_slots() {
+        assert_eq!(stride(60, 30, true), 2);
+        assert_eq!(stride(144, 30, true), 4);
+        // Off, in a game, or a clip rate already below the idle rate.
+        for (fps, idle, calm) in [(60, 0, true), (60, 30, false), (15, 30, true)] {
+            assert_eq!(stride(fps, idle, calm), 1);
         }
     }
 
@@ -931,11 +956,12 @@ mod tests {
         }
         assert!(r.bytes <= 1500 && r.items.front().unwrap().key);
     }
-    fn roundtrip(encoder: &str, full: bool) {
+    fn roundtrip(encoder: &str, preset: &str, full: bool) {
         let cfg = Options {
             fps: 15,
             bitrate: 5,
             encoder: encoder.into(),
+            preset: preset.into(),
             full_color: full,
             ..Default::default()
         };
@@ -1084,17 +1110,19 @@ mod tests {
     #[ignore = "Uses generated textures and synthesized PCM, requires NVIDIA"]
     fn native_roundtrip() {
         for full in [false, true] {
-            roundtrip("nvenc", full);
-            roundtrip("hevc", full);
+            for preset in ["fast", "balanced", "quality"] {
+                roundtrip("nvenc", preset, full);
+            }
+            roundtrip("hevc", "balanced", full);
         }
     }
     #[test]
     #[ignore = "Uses generated textures and the Media Foundation encoders"]
     fn media_foundation_roundtrip() {
-        roundtrip("cpu", false);
-        roundtrip("amf", false);
+        roundtrip("cpu", "balanced", false);
+        roundtrip("amf", "balanced", false);
         // Without NVENC the 4:4:4 request falls back to a normal stream.
-        roundtrip("cpu", true);
+        roundtrip("cpu", "balanced", true);
     }
     #[test]
     #[ignore = "Captures the real desktop and the desktop window"]
@@ -1139,6 +1167,30 @@ mod tests {
             }
             println!("{packets} packets, {:?} per frame", busy / 60);
             assert!(packets >= if repeat { 55 } else { 2 }, "{packets}");
+        }
+    }
+    /// Load of the video encoder: run with nvidia-smi dmon -s u next to it.
+    #[test]
+    #[ignore = "Captures the real desktop at 1080p60 for 8 s, requires NVIDIA"]
+    fn live_load() {
+        let mut e = Encoder::open(
+            &Options {
+                encoder: "nvenc".into(),
+                preset: std::env::var("QUANT_TEST_PRESET").unwrap_or("balanced".into()),
+                height: 1080,
+                fps: 60,
+                bitrate: 12,
+                ..Default::default()
+            },
+            0,
+        )
+        .unwrap();
+        let start = Instant::now();
+        for i in 0..480u64 {
+            assert!(e.frame(i % 120 == 0, true, i * 1000 / 60).unwrap());
+            while e.packet().is_some() {}
+            let next = Duration::from_micros((i + 1) * 16_667);
+            thread::sleep(next.saturating_sub(start.elapsed()));
         }
     }
     #[test]

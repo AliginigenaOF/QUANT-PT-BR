@@ -86,12 +86,13 @@ struct Nvenc : Encoder {
             enc(api.nvEncGetEncodeCaps(session, codec, &caps, &yes));
             if (!yes) throw -9;
         }
-        // Above 1080p60 prefer throughput to avoid saturating NVENC during
-        // live capture. Keep 4:4:4 off P6 as it already needs RGB conversion.
-        const bool heavy = uint64_t(w) * h * fps > 1920ull * 1080 * 60;
+        // Measured on a GTX 1660 SUPER with 1080p60 gameplay at 12 Mb/s, load of
+        // the video encoder: P3 13.6 %, P1 9.4 %, P1 light 7.6 %, P6 28 %. P1 loses
+        // 0.002 SSIM against P3, the light profile 0.013.
+        // Keep 4:4:4 off P6 as it already needs RGB conversion.
         const bool quality = speed == 2 && !full;
-        const bool fast = speed == 0 || (heavy && speed == 1);
-        const GUID preset = fast ? NV_ENC_PRESET_P1_GUID : quality ? NV_ENC_PRESET_P6_GUID : NV_ENC_PRESET_P3_GUID;
+        const bool light = speed == 0 && !full;
+        const GUID preset = speed < 2 ? NV_ENC_PRESET_P1_GUID : quality ? NV_ENC_PRESET_P6_GUID : NV_ENC_PRESET_P3_GUID;
         const auto tuning = quality ? NV_ENC_TUNING_INFO_HIGH_QUALITY : NV_ENC_TUNING_INFO_LOW_LATENCY;
         NV_ENC_PRESET_CONFIG config{}; config.version = NV_ENC_PRESET_CONFIG_VER;
         config.presetCfg.version = NV_ENC_CONFIG_VER;
@@ -121,6 +122,11 @@ struct Nvenc : Encoder {
         } else {
             cfg.encodeCodecConfig.h264Config.repeatSPSPPS = 1;
             cfg.encodeCodecConfig.h264Config.idrPeriod = NVENC_INFINITE_GOPLENGTH;
+            if (light) {
+                cfg.encodeCodecConfig.h264Config.adaptiveTransformMode = NV_ENC_H264_ADAPTIVE_TRANSFORM_DISABLE;
+                cfg.encodeCodecConfig.h264Config.entropyCodingMode = NV_ENC_H264_ENTROPY_CODING_MODE_CAVLC;
+                cfg.encodeCodecConfig.h264Config.maxNumRefFrames = 1;
+            }
             vui(cfg.encodeCodecConfig.h264Config.h264VUIParameters);
             if (full) { cfg.encodeCodecConfig.h264Config.chromaFormatIDC = 3; cfg.profileGUID = NV_ENC_H264_PROFILE_HIGH_444_GUID; }
         }

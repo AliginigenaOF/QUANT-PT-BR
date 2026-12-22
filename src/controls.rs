@@ -8,6 +8,104 @@ pub fn place(ui: &mut Ui, r: Rect, w: impl Widget) -> Response {
     )
     .add(w)
 }
+fn ease(x: f64) -> f32 {
+    1. - (1. - x.clamp(0., 1.) as f32).powi(3)
+}
+// Both helpers follow the animation time of the style. Zero turns them off.
+// Repaints stop as soon as the movement ends.
+fn moving(ctx: &Context) {
+    eframe::SMOOTH.store(true, std::sync::atomic::Ordering::Relaxed);
+    ctx.request_repaint();
+}
+/// Eased 0 to 1 after `key` changed or the element came back on screen.
+pub fn enter(ctx: &Context, id: Id, key: u64) -> f32 {
+    let time = ctx.style().animation_time as f64 * 1.5;
+    if time <= 0. {
+        return 1.;
+    }
+    let (now, pass) = (ctx.input(|i| i.time), ctx.cumulative_pass_nr());
+    let start = ctx.data_mut(|d| {
+        let state = d.get_temp_mut_or_insert_with(id, || (key, now, pass));
+        if state.0 != key || state.2 + 1 < pass {
+            (state.0, state.1) = (key, now);
+        }
+        state.2 = pass;
+        state.1
+    });
+    let x = (now - start) / time;
+    if x < 1. {
+        moving(ctx);
+    }
+    ease(x)
+}
+/// Eased movement to `target`. Starts at the target when first shown.
+pub fn glide(ctx: &Context, id: Id, target: f32) -> f32 {
+    let time = ctx.style().animation_time as f64 * 1.4;
+    if time <= 0. {
+        return target;
+    }
+    let (now, pass) = (ctx.input(|i| i.time), ctx.cumulative_pass_nr());
+    let (value, x) = ctx.data_mut(|d| {
+        let state = d.get_temp_mut_or_insert_with(id, || (target, target, now - time, pass));
+        if state.3 + 1 < pass {
+            *state = (target, target, now - time, pass);
+        }
+        let value = |s: &(f32, f32, f64, u64)| s.0 + (s.1 - s.0) * ease((now - s.2) / time);
+        if state.1 != target {
+            *state = (value(state), target, now, pass);
+        }
+        state.3 = pass;
+        (value(state), (now - state.2) / time)
+    });
+    if x < 1. {
+        moving(ctx);
+    }
+    value
+}
+#[test]
+fn motion_starts_ends_and_can_be_off() {
+    let ctx = Context::default();
+    let id = Id::new("motion");
+    let run = |time: f64, target: f32, key: u64| {
+        let mut out = (0., 0.);
+        let _ = ctx.run(
+            RawInput {
+                time: Some(time),
+                ..Default::default()
+            },
+            |ctx| out = (glide(ctx, id, target), enter(ctx, id.with(1), key)),
+        );
+        out
+    };
+    ctx.style_mut(|s| s.animation_time = 0.1);
+    assert_eq!(run(0., 2., 7), (2., 0.));
+    assert_eq!(run(1., 2., 7), (2., 1.));
+    // A new target starts from the current place and arrives exactly.
+    assert_eq!(run(1.01, 5., 8), (2., 0.));
+    let (x, t) = run(1.05, 5., 8);
+    assert!(x > 2. && x < 5. && t > 0. && t < 1.);
+    assert_eq!(run(2., 5., 8), (5., 1.));
+    ctx.style_mut(|s| s.animation_time = 0.);
+    assert_eq!(run(2.01, 9., 9), (9., 1.));
+}
+// egui switches button colours in one step. Blend them from the last frame's state.
+fn soften(ui: &mut Ui) -> f32 {
+    let id = ui.next_auto_id();
+    let last = ui.ctx().read_response(id);
+    let on = |f: fn(&Response) -> bool| ui.is_enabled() && last.as_ref().is_some_and(f);
+    let (over, down) = (on(|r| r.hovered()), on(|r| r.is_pointer_button_down_on()));
+    let over = ui.ctx().animate_bool(id.with("over"), over);
+    let down = ui.ctx().animate_bool(id.with("down"), down);
+    let w = &mut ui.visuals_mut().widgets;
+    let mix = |a: Color32, b: Color32, c: Color32| a.lerp_to_gamma(b, over).lerp_to_gamma(c, down);
+    let fill = mix(w.inactive.weak_bg_fill, w.hovered.weak_bg_fill, w.active.weak_bg_fill);
+    let line = mix(w.inactive.bg_stroke.color, w.hovered.bg_stroke.color, w.active.bg_stroke.color);
+    for state in [&mut w.inactive, &mut w.hovered, &mut w.active] {
+        state.weak_bg_fill = fill;
+        state.bg_stroke.color = line;
+    }
+    down
+}
 // Buttons share the same radius and hover colors in forms, settings and tools.
 pub fn choice(ui: &mut Ui, rect: Rect, label: &str, active: bool) -> Response {
     button(ui, rect, label, active, false)
@@ -26,7 +124,7 @@ pub fn button(ui: &mut Ui, rect: Rect, label: &str, active: bool, primary: bool)
             (&mut w.active, Color32::from_rgb(207, 207, 215)),
         ] {
             state.weak_bg_fill = if primary {
-                layout::GREEN.lerp_to_gamma(BG, (247. - color.r() as f32) * 0.004)
+                layout::green().lerp_to_gamma(BG, (247. - color.r() as f32) * 0.004)
             } else {
                 color
             };
@@ -43,7 +141,10 @@ pub fn button(ui: &mut Ui, rect: Rect, label: &str, active: bool, primary: bool)
     let text = RichText::new(label)
         .font(font(if compact(ui) { 12.5 } else { 14. }, true))
         .color(ink);
-    let response = child.add(Button::new(text).truncate());
+    let down = soften(&mut child);
+    child.set_max_size(rect.size());
+    // Pressing sinks the button by a pixel.
+    let response = child.add(Button::new(text).truncate().min_size(rect.size() - Vec2::splat(2. * down)));
     if ui
         .painter()
         .layout_no_wrap(
@@ -228,13 +329,13 @@ fn check_mark(
         .widget_info(|| WidgetInfo::selected(WidgetType::Checkbox, ui.is_enabled(), *value, label));
     let hover = ui
         .ctx()
-        .animate_bool_with_time(response.id.with("hover"), response.hovered(), 0.1);
+        .animate_bool(response.id.with("hover"), response.hovered());
     let side = if compact(ui) { 18. } else { 20. };
     let square = Rect::from_center_size(center, Vec2::splat(side));
     let p = ui.painter();
-    let border = Color32::from_rgb(87, 87, 98).lerp_to_gamma(layout::GREEN, hover);
+    let border = Color32::from_rgb(87, 87, 98).lerp_to_gamma(layout::green(), hover);
     let fill = if *value {
-        layout::GREEN.lerp_to_gamma(Color32::from_rgb(147, 244, 191), hover)
+        layout::green().lerp_to_gamma(layout::bright(), hover)
     } else {
         FIELD.lerp_to_gamma(Color32::from_rgb(36, 41, 43), hover)
     };
@@ -290,17 +391,23 @@ pub fn setting(ui: &mut Ui, value: &mut bool, label: &str, hint: &str, bold: boo
         res.mark_changed()
     }
     res.widget_info(|| WidgetInfo::selected(WidgetType::Checkbox, ui.is_enabled(), *value, label));
-    let t = ui
-        .ctx()
-        .animate_bool_with_time(res.id.with("enabled"), *value, 0.12);
+    let t = glide(ui.ctx(), res.id.with("enabled"), f32::from(u8::from(*value)));
     let track = Rect::from_center_size(area.center(), vec2(34., 20.));
     let over = ui.ctx().animate_bool(res.id.with("over"), res.hovered());
     let off = Color32::from_rgb(65, 65, 73).lerp_to_gamma(Color32::from_rgb(89, 89, 99), over);
-    let on = layout::GREEN.lerp_to_gamma(Color32::from_rgb(147, 244, 191), over);
+    let on = layout::green().lerp_to_gamma(layout::bright(), over);
     ui.painter()
         .rect_filled(track, 10, off.lerp_to_gamma(on, t));
-    ui.painter()
-        .circle_filled(track.left_center() + vec2(10. + 14. * t, 0.), 7., BG);
+    // The knob stretches while it travels.
+    let stretch = 3. * (1. - (2. * t - 1.).powi(2));
+    ui.painter().rect_filled(
+        Rect::from_center_size(
+            track.left_center() + vec2(10. + 14. * t, 0.),
+            vec2(14. + 2. * stretch, 14. - stretch * 0.5),
+        ),
+        7,
+        BG,
+    );
     if res.has_focus() && !res.hovered() {
         ui.painter().rect_stroke(
             track.expand(2.),
@@ -320,6 +427,17 @@ pub fn tabs(ui: &mut Ui, key: &str, selected: &mut usize, labels: &[&str]) -> bo
     let r = frame.shrink(pad);
     let w = (r.width() + 2.) / labels.len() as f32;
     let mut changed = false;
+    // One pill slides behind the labels. An unknown value has no pill.
+    let rounding = if small { 6 } else { 8 };
+    let at = (*selected < labels.len())
+        .then(|| glide(ui.ctx(), ui.id().with((key, "pill")), *selected as f32));
+    if let Some(at) = at {
+        ui.painter().rect_filled(
+            Rect::from_min_size(r.min + vec2(at * w, 0.), vec2(w - 2., r.height())),
+            rounding,
+            TEXT,
+        );
+    }
     for (i, s) in labels.iter().enumerate() {
         let b = Rect::from_min_size(r.min + vec2(i as f32 * w, 0.), vec2(w - 2., r.height()));
         let resp = ui
@@ -331,13 +449,13 @@ pub fn tabs(ui: &mut Ui, key: &str, selected: &mut usize, labels: &[&str]) -> bo
         }
         let on = *selected == i;
         let hover = ui.ctx().animate_bool(resp.id.with("hover"), resp.hovered());
-        let color = if on {
-            TEXT
-        } else {
-            FIELD.lerp_to_gamma(Color32::from_rgb(42, 42, 49), hover)
-        };
-        ui.painter()
-            .rect_filled(b, if small { 6 } else { 8 }, color);
+        // How much of the pill is under this label.
+        let cover = at.map_or(0., |at| (1. - (at - i as f32).abs()).max(0.));
+        ui.painter().rect_filled(
+            b,
+            rounding,
+            Color32::from_rgb(42, 42, 49).gamma_multiply(hover * (1. - cover)),
+        );
         if resp.has_focus() && !on && !resp.hovered() {
             ui.painter()
                 .rect_stroke(b, 6, Stroke::new(1.0_f32, MUTED), StrokeKind::Inside);
@@ -355,11 +473,7 @@ pub fn tabs(ui: &mut Ui, key: &str, selected: &mut usize, labels: &[&str]) -> bo
             Align2::CENTER_CENTER,
             *s,
             f,
-            if on {
-                BG
-            } else {
-                Color32::from_rgb(197, 197, 206)
-            },
+            Color32::from_rgb(197, 197, 206).lerp_to_gamma(BG, cover),
         );
     }
     changed
@@ -425,7 +539,7 @@ pub fn scaled_number<N: emath::Numeric>(
     ui.painter().rect_filled(
         Rect::from_min_max(bg.min, pos2(x, bg.bottom())),
         4,
-        layout::GREEN,
+        layout::green(),
     );
     ui.painter()
         .circle_filled(pos2(x, bar.center().y), 5.5 + over * 1.5, TEXT);

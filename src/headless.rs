@@ -2,6 +2,8 @@ use super::*;
 pub(super) fn mock() -> App {
     let ctx = Context::default();
     let icons = layout::theme(&ctx);
+    // Single frames must show the finished page.
+    ctx.style_mut(|s| s.animation_time = 0.);
     let (tx, rx) = mpsc::channel();
     let a = AppHandle {
         ctx,
@@ -58,6 +60,7 @@ pub(super) fn mock() -> App {
         connect: Default::default(),
         sorter: Default::default(),
         share: Default::default(),
+        shot: Default::default(),
         animate: None,
     }
 }
@@ -68,7 +71,7 @@ fn screens() {
     for en in [false, true] {
         a.p.en = en;
         a.items = catalog(en);
-        assert_eq!(a.items.len(), 98);
+        assert_eq!(a.items.len(), 99);
         for id in ["island", "portal", "deck", "pulse", "pocket"] {
             assert!(!a.items.iter().any(|t| t["id"] == id));
         }
@@ -105,11 +108,12 @@ fn screens() {
                     "tool" => a.items.len(),
                     "capture" => 3,
                     "clipping" => 4,
-                    "settings" => 3,
+                    "settings" => 4,
                     _ => 1,
                 } {
                     a.record.keys_page = name == "settings" && i == 1;
                     a.record.status_page = name == "settings" && i == 2;
+                    a.record.look_page = name == "settings" && i == 3;
                     if matches!(name, "capture" | "clipping") {
                         a.record.tab = i;
                         a.record.advanced = true;
@@ -194,6 +198,8 @@ fn preview() {
             ("keys", 4),
             ("activity", 0),
             ("settings", 0),
+            ("look", 0),
+            ("screenshot", 0),
             ("tool", 0),
             ("file", 0),
             ("clicker", 0),
@@ -368,6 +374,10 @@ fn preview() {
             }
             .into();
             a.record.keys_page = name == "keys";
+            a.record.look_page = name == "look";
+            if name == "look" {
+                a.page = "settings".into();
+            }
             a.record.status_page = name == "activity";
             if a.record.status_page {
                 a.page = "settings".into();
@@ -402,6 +412,7 @@ fn preview() {
                 "duplicate" => 89,
                 "restore" => 90,
                 "limiter" | "downloads" => 91,
+                "screenshot" => 98,
                 "wifimic" => 73,
                 "wificam" => 74,
                 "touchpad" => 75,
@@ -1675,4 +1686,66 @@ fn tour_navigation() {
     }
     frame(Key::Escape);
     assert!(!a.guide.open && a.p.toured && a.page == "tools");
+}
+
+/// Moves between pages with animations on. The content must rise in, the menu
+/// pill must travel and repaints must stop once everything has arrived.
+#[test]
+fn motion_settles() {
+    let mut a = mock();
+    let ctx = a.a.ctx.clone();
+    a.p.compact = true;
+    a.p.en = true;
+    look::apply(&ctx, &a.p.look);
+    let size = vec2(476., 300.);
+    let folder = std::env::var("QUANT_TEST_MOTION").ok();
+    let mut tex = HashMap::<TextureId, ColorImage>::new();
+    let mut time = 0.;
+    let mut frame = |a: &mut App, events: Vec<eframe::egui::Event>, name: &str| {
+        time += 0.02;
+        let out = ctx.run(
+            RawInput {
+                screen_rect: Some(Rect::from_min_size(Pos2::ZERO, size)),
+                time: Some(time),
+                events,
+                ..Default::default()
+            },
+            |ctx| a.draw(ctx),
+        );
+        let again = out.viewport_output.values().any(|v| v.repaint_delay.is_zero());
+        let img = raster(&ctx, out, size, &mut tex);
+        if let Some(folder) = &folder {
+            img.save(Path::new(folder).join(format!("{name}.png"))).unwrap();
+        }
+        (img, again)
+    };
+    for _ in 0..30 {
+        frame(&mut a, vec![], "start");
+    }
+    a.go("settings");
+    let mut moving = 0;
+    let mut frames = vec![];
+    for i in 0..30 {
+        let (img, again) = frame(&mut a, vec![], &format!("page{i:02}"));
+        moving += usize::from(again);
+        frames.push(img);
+    }
+    assert!((5..=16).contains(&moving), "{moving}");
+    assert!(frames[2] != frames[29] && frames[28] == frames[29]);
+    // A press sinks the button and lets go again.
+    let at = pos2(400., 22.);
+    let button = |pressed| eframe::egui::Event::PointerButton {
+        pos: at,
+        button: PointerButton::Primary,
+        pressed,
+        modifiers: Default::default(),
+    };
+    frame(&mut a, vec![eframe::egui::Event::PointerMoved(at)], "hover0");
+    for i in 1..12 {
+        frame(&mut a, vec![], &format!("hover{i}"));
+    }
+    frame(&mut a, vec![button(true)], "press0");
+    for i in 1..12 {
+        frame(&mut a, vec![], &format!("press{i}"));
+    }
 }

@@ -1,13 +1,33 @@
 use super::*;
 use controls::{font, tabs};
+use look::Order;
 pub const BG: Color32 = Color32::from_rgb(11, 11, 14);
 pub const PANEL: Color32 = Color32::from_rgb(19, 19, 22);
 pub const FIELD: Color32 = Color32::from_rgb(25, 25, 29);
 pub const LINE: Color32 = Color32::from_rgb(40, 40, 46);
 pub const TEXT: Color32 = Color32::from_rgb(247, 247, 250);
 pub const MUTED: Color32 = Color32::from_rgb(182, 182, 191);
-pub const GREEN: Color32 = Color32::from_rgb(96, 229, 160);
+pub const DEFAULT_ACCENT: Color32 = Color32::from_rgb(96, 229, 160);
 pub const RED: Color32 = Color32::from_rgb(255, 116, 126);
+static ACCENT: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(u32::MAX);
+/// The accent colour. Green unless the user picked another one.
+pub fn green() -> Color32 {
+    let [r, g, b, a] = ACCENT.load(SeqCst).to_le_bytes();
+    if a == 0 {
+        Color32::from_rgb(r, g, b)
+    } else {
+        DEFAULT_ACCENT
+    }
+}
+pub fn bright() -> Color32 {
+    green().lerp_to_gamma(Color32::WHITE, 0.32)
+}
+pub fn set_accent(c: Option<[u8; 3]>) {
+    ACCENT.store(
+        c.map_or(u32::MAX, |[r, g, b]| u32::from_le_bytes([r, g, b, 0])),
+        SeqCst,
+    );
+}
 pub fn tr(en: bool, c: &'static str, e: &'static str) -> &'static str {
     if en { e } else { c }
 }
@@ -251,7 +271,10 @@ pub(super) fn matches_query(t: &V, q: &str) -> bool {
 }
 // Keep the scrollbar in the window gutter, outside the clickable cards and stars.
 fn scroll(ui: &mut Ui, key: impl std::hash::Hash, reset: bool, draw: impl FnOnce(&mut Ui)) {
-    let region = ui.available_rect_before_wrap();
+    // A new page rises into place. The header and the menu stay still.
+    let shown = controls::enter(ui.ctx(), Id::new("page"), Id::new(&key).value());
+    let mut region = ui.available_rect_before_wrap();
+    region.min.y += (10. * (1. - shown)).round();
     let full = region.with_max_x(ui.ctx().input(|i| i.screen_rect().right()) - 3.);
     let mut surface = ui.new_child(UiBuilder::new().max_rect(full));
     let theme = ui.style().clone();
@@ -281,6 +304,7 @@ fn scroll(ui: &mut Ui, key: impl std::hash::Hash, reset: bool, draw: impl FnOnce
     }
     scroller.show(&mut surface, |content| {
         content.set_style(theme);
+        content.multiply_opacity(0.25 + 0.75 * shown);
         content.set_max_width(region.width());
         content.set_clip_rect(content.clip_rect().intersect(region.expand2(vec2(1., 0.))));
         draw(content)
@@ -291,6 +315,10 @@ impl App {
         let capture = self.items[i]["id"] == "capture";
         let clips = self.items[i]["id"] == "clipping";
         self.selected = i;
+        if let Some(id) = self.items[i]["id"].as_str() {
+            let uses = self.p.look.uses.entry(id.into()).or_default();
+            *uses = uses.saturating_add(1);
+        }
         self.tool = Default::default();
         self.click_session.confirm_clear = false;
         self.display.confirm_reset();
@@ -382,6 +410,7 @@ impl App {
         if id == "settings" {
             self.record.keys_page = false;
             self.record.status_page = false;
+            self.record.look_page = false;
         }
         if matches!(id, "capture" | "clipping") {
             self.record.tab = 0;
@@ -459,6 +488,8 @@ impl App {
             r.width() < 150.,
         );
         let recording = state.recording;
+        // Filled in once the active row is known, so it stays behind the labels.
+        let pill = ui.painter().add(Shape::Noop);
         if active {
             let label = if recording {
                 format!("REC  {}", overlay::elapsed(state.elapsed))
@@ -482,7 +513,7 @@ impl App {
             let status = ui
                 .interact(rect, ui.id().with("status"), Sense::click())
                 .on_hover_cursor(CursorIcon::PointingHand);
-            let accent = if recording { RED } else { GREEN };
+            let accent = if recording { RED } else { green() };
             let tint = if status.hovered() { 0.18 } else { 0.09 };
             ui.painter()
                 .rect_filled(rect, 7, BG.lerp_to_gamma(accent, tint));
@@ -542,14 +573,21 @@ impl App {
                 || (id == "tools"
                     && (matches!(self.page.as_str(), "tool" | "clipping")
                         || (self.page == "capture" && !recording)));
-            let color = if on {
-                BG
-            } else {
-                Color32::from_rgb(205, 205, 214)
-            };
+            let mut color = Color32::from_rgb(205, 205, 214);
             if on {
-                ui.painter()
-                    .rect_filled(rect, if small { 6 } else { 9 }, TEXT);
+                // A resized or rearranged menu moves the pill without a slide.
+                let key = (small, recording, r.height() as i32);
+                let y = controls::glide(ui.ctx(), ui.id().with(("pill", key)), rect.top());
+                let away = ((y - rect.top()).abs() / rect.height()).min(1.);
+                color = BG.lerp_to_gamma(color, away);
+                ui.painter().set(
+                    pill,
+                    Shape::rect_filled(
+                        Rect::from_min_size(pos2(rect.left(), y), rect.size()),
+                        if small { 6 } else { 9 },
+                        TEXT,
+                    ),
+                );
             } else {
                 fade(
                     ui,
@@ -691,9 +729,9 @@ impl App {
             } else {
                 Color32::from_rgb(41, 41, 47)
             };
-            let hover =
-                ui.ctx()
-                    .animate_bool_with_time(resp.id.with("hover"), resp.hovered(), 0.11);
+            let hover = ui
+                .ctx()
+                .animate_bool(resp.id.with("hover"), resp.hovered());
             let fg = if framed {
                 Color32::from_rgb(212, 212, 219)
             } else {
@@ -1115,7 +1153,10 @@ impl App {
                 let mut count = 0;
                 let mut row = Rect::NOTHING;
                 let mut order: Vec<_> = (0..self.items.len()).collect();
-                if cats {
+                let look = &self.p.look;
+                if look.order == Order::Name {
+                    order.sort_by_key(|&i| fold(self.items[i]["title"].as_str().unwrap_or("")));
+                } else if cats {
                     order.sort_by_key(|&i| match self.items[i]["id"].as_str() {
                         Some("capture" | "clipping" | "narration") => 0,
                         Some(
@@ -1123,17 +1164,36 @@ impl App {
                             | "ocr" | "speaker" | "translate",
                         ) => 1,
                         Some("island" | "pulse" | "portal" | "deck" | "pocket") => 1,
-                        Some("disk" | "uninstall" | "sorter" | "filelink" | "clicker") => 2,
+                        Some("disk" | "uninstall" | "sorter" | "filelink" | "clicker" | "screenshot") => 2,
                         Some("mixer" | "microphone" | "phone") => 2,
                         Some("display") => 2,
                         _ => 3,
                     });
                 }
+                // Stable sorts keep the order above within equal keys.
+                match look.order {
+                    Order::Favorites => order.sort_by_key(|&i| {
+                        !self
+                            .p
+                            .favs
+                            .contains(self.items[i]["id"].as_str().unwrap_or(""))
+                    }),
+                    Order::Used => order.sort_by_key(|&i| {
+                        std::cmp::Reverse(
+                            look.uses
+                                .get(self.items[i]["id"].as_str().unwrap_or(""))
+                                .copied()
+                                .unwrap_or(0),
+                        )
+                    }),
+                    _ => {}
+                }
                 for i in order {
                     let t = &self.items[i];
                     let id = t["id"].as_str().unwrap();
                     let has = self.p.favs.contains(id);
-                    if fav && !has {
+                    // Hidden tools stay reachable through search and favorites.
+                    if (fav && !has) || (cats && self.p.look.hidden.contains(id)) {
                         continue;
                     }
                     if cats
@@ -1195,7 +1255,7 @@ impl App {
                     let tint = match group {
                         "audio" => Color32::from_rgb(240, 185, 119),
                         "video" => Color32::from_rgb(133, 188, 255),
-                        "utils" => GREEN,
+                        "utils" => DEFAULT_ACCENT,
                         "time" => Color32::from_rgb(114, 216, 224),
                         "text" => Color32::from_rgb(188, 178, 255),
                         _ if t["category"] == "images" => Color32::from_rgb(218, 162, 241),
@@ -1377,6 +1437,24 @@ impl App {
                         self.open_tool(i);
                         break;
                     }
+                    let mut hide = false;
+                    res.context_menu(|ui| {
+                        let hidden = self.p.look.hidden.contains(id);
+                        if ui
+                            .button(if hidden {
+                                tr(en, "Zobrazit v nabídce", "Show in the menu")
+                            } else {
+                                tr(en, "Skrýt z nabídky", "Hide from the menu")
+                            })
+                            .clicked()
+                        {
+                            hide = true;
+                            ui.close_menu();
+                        }
+                    });
+                    if hide && !self.p.look.hidden.remove(id) {
+                        self.p.look.hidden.insert(id.into());
+                    }
                 }
                 if count == 0 {
                     ui.add_space(24.);
@@ -1422,7 +1500,14 @@ impl App {
             return;
         }
         if let Some((start, a, b)) = self.animate {
-            let x = (start.elapsed().as_secs_f32() / 0.18).min(1.);
+            // Follows the chosen speed. 0.18 s with the default animations.
+            let time = ctx.style().animation_time * 1.4;
+            let x = if time > 0. {
+                (start.elapsed().as_secs_f32() / time).min(1.)
+            } else {
+                1.
+            };
+            eframe::SMOOTH.store(true, SeqCst);
             ctx.send_viewport_cmd(ViewportCommand::InnerSize(
                 a + (b - a) * (1. - (1. - x).powi(3)),
             ));
@@ -1617,7 +1702,7 @@ impl App {
                     (
                         self.page.clone(),
                         self.record.keys_page,
-                        self.record.status_page,
+                        (self.record.status_page, self.record.look_page),
                         self.files.filter.clone(),
                         self.files.query.clone(),
                     ),
@@ -1656,6 +1741,7 @@ impl App {
                         match self.page.as_str() {
                             "settings" if self.record.keys_page => self.record_ui(ui),
                             "settings" if self.record.status_page => self.status_ui(ui),
+                            "settings" if self.record.look_page => self.look_ui(ui),
                             "settings" => self.settings(ui),
                             "report" => self.report(ui),
                             "capture" | "clipping" => self.record_ui(ui),

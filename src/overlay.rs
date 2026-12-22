@@ -63,6 +63,8 @@ unsafe extern "system" fn draw(h: HWND, msg: u32, w: usize, l: isize) -> isize {
 pub struct Banner {
     h: HWND,
     last: String,
+    left: bool,
+    alpha: u8,
 }
 impl Banner {
     pub fn new() -> Self {
@@ -99,8 +101,19 @@ impl Banner {
             Self {
                 h,
                 last: String::new(),
+                left: false,
+                alpha: 232,
             }
         }
+    }
+    /// `corner`: 0 top right, 1 top left, 2 bottom right, 3 bottom left.
+    pub fn badge(&mut self, label: &str, style: isize, monitor: RECT, corner: usize, alpha: u8) {
+        self.left = corner % 2 == 1;
+        if self.alpha != alpha && !self.h.is_null() {
+            self.alpha = alpha;
+            unsafe { SetLayeredWindowAttributes(self.h, 0, alpha, LWA_ALPHA) };
+        }
+        self.show(label, style, monitor, corner < 2)
     }
     pub fn show(&mut self, label: &str, style: isize, monitor: RECT, at_top: bool) {
         if self.h.is_null() {
@@ -111,7 +124,10 @@ impl Banner {
             while PeekMessageW(&mut msg, self.h, 0, 0, PM_REMOVE) != 0 {
                 DispatchMessageW(&msg);
             }
-            let signature = format!("{style}:{at_top}:{}:{}:{label}", monitor.left, monitor.top);
+            let signature = format!(
+                "{style}:{at_top}:{}:{}:{}:{label}",
+                self.left, monitor.left, monitor.top
+            );
             if self.last == signature {
                 return;
             }
@@ -134,6 +150,8 @@ impl Banner {
             };
             let x = if style == 0 {
                 (monitor.left + monitor.right - w) / 2
+            } else if self.left {
+                monitor.left + 18
             } else {
                 monitor.right - w - 18
             };
@@ -167,12 +185,14 @@ impl Drop for Banner {
         }
     }
 }
-pub fn watch(app: AppHandle, settings: Arc<Mutex<(bool, bool, bool, u32)>>) {
+/// Recording badge, clip badge, English, monitor, corner and opacity.
+pub type Badge = (bool, bool, bool, u32, usize, u8);
+pub fn watch(app: AppHandle, settings: Arc<Mutex<Badge>>) {
     std::thread::spawn(move || {
         let mut badge = None;
         while !app.quit.load(SeqCst) {
             let v = app.hub.view();
-            let (rec, clips, en, monitor) = *settings.lock().unwrap();
+            let (rec, clips, en, monitor, corner, alpha) = *settings.lock().unwrap();
             let label = if rec && v.recording {
                 format!("REC   {}", elapsed(v.elapsed))
             } else if clips && v.replay {
@@ -185,11 +205,12 @@ pub fn watch(app: AppHandle, settings: Arc<Mutex<(bool, bool, bool, u32)>>) {
             } else {
                 let screens = monitors();
                 if let Some(&screen) = screens.get(monitor as usize).or_else(|| screens.first()) {
-                    badge.get_or_insert_with(Banner::new).show(
+                    badge.get_or_insert_with(Banner::new).badge(
                         &label,
                         if v.recording && rec { 1 } else { 2 },
                         screen,
-                        true,
+                        corner,
+                        alpha,
                     );
                 }
             }

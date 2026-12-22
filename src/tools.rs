@@ -568,7 +568,7 @@ fn clock(ui: &mut Ui, c: &mut Clock, count: bool, en: bool) {
         elapsed.as_secs_f32() % 60. / 60.
     };
     let c0 = r.center();
-    let color = if count && d.is_zero() { GREEN } else { TEXT };
+    let color = if count && d.is_zero() { green() } else { TEXT };
     let size = (w * 0.132)
         .min(if small { 40. } else { 82. })
         .min(height * 0.4);
@@ -659,7 +659,7 @@ fn copy_feedback(ui: &mut Ui, en: bool) {
         if !wait.is_zero() {
             ui.ctx().request_repaint_after(wait);
             ui.colored_label(
-                GREEN,
+                green(),
                 format!("{}  ·  {}", tr(en, "Zkopírováno", "Copied"), text),
             );
         }
@@ -1400,6 +1400,10 @@ impl App {
             self.vision.ui(ui, en, &self.p.folder, ty == "translate");
             return;
         }
+        if ty == "screenshot" {
+            self.shot_ui(ui);
+            return;
+        }
         if ty == "phone" {
             self.phone_ui(ui);
             return;
@@ -1428,7 +1432,7 @@ impl App {
                 id,
                 head.left_center() + vec2(16., 0.),
                 19.,
-                GREEN,
+                green(),
             );
             let line = controls::single_line(
                 ui,
@@ -1572,7 +1576,7 @@ impl App {
                     FIELD.lerp_to_gamma(LINE, glow),
                     Stroke::new(
                         1.0_f32,
-                        Color32::from_rgb(62, 63, 72).lerp_to_gamma(GREEN, glow),
+                        Color32::from_rgb(62, 63, 72).lerp_to_gamma(green(), glow),
                     ),
                     StrokeKind::Inside,
                 );
@@ -1917,7 +1921,7 @@ impl App {
         }
         if !self.paths.is_empty() {
             ui.colored_label(
-                GREEN,
+                green(),
                 tr(
                     en,
                     "Výsledek · kliknutím zobrazíš ve složce",
@@ -1943,7 +1947,7 @@ impl App {
                 "check",
                 r.left_center() + vec2(19., 0.),
                 16.,
-                GREEN,
+                green(),
             );
             self.icon(
                 ui.painter(),

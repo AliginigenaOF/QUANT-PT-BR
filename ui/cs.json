@@ -1418,5 +1418,14 @@
     "tags": "twitter tweet x.com MP3 audio download stáhnout",
     "group": "audio",
     "category": "online"
+  },
+  {
+    "id": "screenshot",
+    "title": "Snímek obrazovky",
+    "sub": "Oblast, okno nebo barva",
+    "type": "screenshot",
+    "tags": "screenshot snimek obrazovky snip vystrizek print screen capture area region color picker kapatko barva hex",
+    "group": "photo",
+    "category": "images"
   }
 ]
