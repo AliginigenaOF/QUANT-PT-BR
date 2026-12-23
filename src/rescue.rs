@@ -72,12 +72,12 @@ impl App {
         ui.label(tr(
             en,
             "Na zdrojový disk nic neukládej. Přepsaná data už nelze obnovit.",
-            "Stop writing to the source drive. Overwritten data cannot be recovered.",
+            "Pare de gravar na unidade de origem. Dados sobrescritos não podem ser recuperados.",
         ));
         choose(
             ui,
             "from",
-            tr(en, "Hledat na", "Search on"),
+            tr(en, "Hledat na", "Buscar em"),
             &mut s.source,
             &drives,
         );
@@ -89,13 +89,13 @@ impl App {
             ui.label(tr(
                 en,
                 "Připoj jinou jednotku pro obnovené soubory, třeba externí disk.",
-                "Connect another drive for recovered files, such as a USB drive.",
+                "Conecte outra unidade para os arquivos recuperados, como um pendrive.",
             ));
         } else {
             choose(
                 ui,
                 "to",
-                tr(en, "Obnovit na", "Recover to"),
+                tr(en, "Obnovit na", "Recuperar para"),
                 &mut s.destination,
                 &targets,
             );
@@ -104,17 +104,17 @@ impl App {
             s.filter = "images".into()
         }
         let filters = [
-            ("images", tr(en, "Fotky", "Photos")),
+            ("images", tr(en, "Fotky", "Fotos")),
             ("video", "Video"),
-            ("documents", tr(en, "Dokumenty", "Documents")),
+            ("documents", tr(en, "Dokumenty", "Documentos")),
             ("audio", "Audio"),
-            ("all", tr(en, "Vše", "All")),
+            ("all", tr(en, "Vše", "Tudo")),
         ]
         .map(|(a, b)| (a.to_owned(), b.to_owned()));
         choose(
             ui,
             "filter",
-            tr(en, "Typ souborů", "File types"),
+            tr(en, "Typ souborů", "Tipos de arquivo"),
             &mut s.filter,
             &filters,
         );
@@ -122,16 +122,16 @@ impl App {
             .join("Microsoft/WindowsApps/winfr.exe");
         let installed = fs::symlink_metadata(&alias).is_ok();
         if !installed {
-            ui.label(tr(en,"Je potřeba Windows File Recovery. Instalace na zdrojový disk může přepsat data.","Windows File Recovery is required. Installing it on the source drive may overwrite data."));
+            ui.label(tr(en,"Je potřeba Windows File Recovery. Instalace na zdrojový disk může přepsat data.","O Windows File Recovery é necessário. Instalá-lo na unidade de origem pode sobrescrever dados."));
             if primary(
                 ui,
-                tr(en, "Otevřít Microsoft Store", "Open Microsoft Store"),
+                tr(en, "Otevřít Microsoft Store", "Abrir Microsoft Store"),
             ) {
                 shell("https://apps.microsoft.com/detail/9n26s50ln705", "");
             }
         }
         if let Some(args) = arguments(&s.source, &s.destination, &s.filter) {
-            ui.label(tr(en,"Hledání potvrdíš ve Windows File Recovery. Pokud se nespustí, vlož příkaz do Terminálu správce.","Confirm the scan in Windows File Recovery. If launch fails, paste the command in an administrator terminal."));
+            ui.label(tr(en,"Hledání potvrdíš ve Windows File Recovery. Pokud se nespustí, vlož příkaz do Terminálu správce.","Confirme a busca no Windows File Recovery. Se não abrir, cole o comando em um terminal de administrador."));
             ui.monospace(format!("winfr {args}"));
             if installed
                 && primary(
@@ -139,7 +139,7 @@ impl App {
                     tr(
                         en,
                         "Spustit Windows File Recovery",
-                        "Start Windows File Recovery",
+                        "Iniciar Windows File Recovery",
                     ),
                 )
                 && !shell(&alias.to_string_lossy(), &args)
@@ -147,15 +147,15 @@ impl App {
                 self.notice = tr(
                     en,
                     "Spuštění se nezdařilo. Použij Terminál správce.",
-                    "Launch failed. Use an administrator terminal.",
+                    "Falha ao abrir. Use um terminal de administrador.",
                 )
                 .into();
             }
-            if action_cell(ui, tr(en, "Kopírovat příkaz", "Copy command"), false) {
+            if action_cell(ui, tr(en, "Kopírovat příkaz", "Copiar comando"), false) {
                 ui.ctx().copy_text(format!("winfr {args}"))
             }
         }
-        if action_cell(ui, tr(en, "Otevřít koš", "Open Recycle Bin"), false) {
+        if action_cell(ui, tr(en, "Otevřít koš", "Abrir Lixeira"), false) {
             shell("shell:RecycleBinFolder", "");
         }
     }
@@ -164,7 +164,7 @@ impl App {
         let s = &mut self.rescue;
         let mut start = None;
         ui.add_enabled_ui(!self.busy, |ui| {
-            if action_cell(ui, tr(en, "Vybrat složku", "Choose folder"), false)
+            if action_cell(ui, tr(en, "Vybrat složku", "Escolher pasta"), false)
                 && let Some(root) = rfd::FileDialog::new().pick_folder()
             {
                 s.root = Some(root);
@@ -178,8 +178,8 @@ impl App {
                 s.mode = "exact".into()
             }
             let choices = [
-                ("exact", tr(en, "Přesné kopie", "Exact copies")),
-                ("similar", tr(en, "I podobné", "Include similar")),
+                ("exact", tr(en, "Přesné kopie", "Cópias exatas")),
+                ("similar", tr(en, "I podobné", "Incluir semelhantes")),
             ]
             .map(|(a, b)| (a.to_owned(), b.to_owned()));
             let before = s.mode.clone();
@@ -190,10 +190,10 @@ impl App {
             ui.label(tr(
  en,
  "Přesné kopie podle SHA-256. Podobnost fotek a videí je odhad. Nic se nemaže.",
- "Exact copies use SHA-256. Photo and video similarity is approximate. Nothing is deleted.",
+ "Cópias exatas usam SHA-256. A semelhança de fotos e vídeos é aproximada. Nada é excluído.",
  ));
             if let Some(root) = &s.root
-                && primary(ui, tr(en, "Porovnat soubory", "Compare files"))
+                && primary(ui, tr(en, "Porovnat soubory", "Comparar arquivos"))
             {
                 s.scan = Default::default();
                 start = Some((root.clone(), s.mode == "similar", s.scan.clone()));
@@ -213,11 +213,11 @@ impl App {
         if let Some(r) = &*report {
             ui.label(format!(
                 "{} {}   ·   {} {}   ·   {} {}",
-                tr(en, "Souborů", "Files"),
+                tr(en, "Souborů", "Arquivos"),
                 r.checked,
-                tr(en, "Skupin", "Groups"),
+                tr(en, "Skupin", "Grupos"),
                 r.groups.len(),
-                tr(en, "Přeskočeno", "Skipped"),
+                tr(en, "Přeskočeno", "Ignorados"),
                 r.skipped
             ));
             for (idx, (exact, paths)) in r.groups.iter().enumerate() {
@@ -225,9 +225,9 @@ impl App {
                 ui.strong(format!(
                     "{} {}  ·  {}",
                     if *exact {
-                        tr(en, "Shoda", "Exact")
+                        tr(en, "Shoda", "Exato")
                     } else {
-                        tr(en, "Podobné", "Similar")
+                        tr(en, "Podobné", "Semelhante")
                     },
                     idx + 1,
                     paths.len()

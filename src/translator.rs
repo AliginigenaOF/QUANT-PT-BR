@@ -97,7 +97,7 @@ impl Languages {
                 .line_segment([end, end + vec2(-3. * dir, -3. * dir)], stroke);
         }
         if resp
-            .on_hover_text(tr(en, "Prohodit jazyky", "Swap languages"))
+            .on_hover_text(tr(en, "Prohodit jazyky", "Inverter idiomas"))
             .clicked()
         {
             self.reverse()
@@ -171,7 +171,7 @@ impl Languages {
                 tr(
                     en,
                     "Překlad selhal. Zkus to později",
-                    "Translation failed. Try again later"
+                    "Falha na tradução. Tente mais tarde"
                 ),
                 if why.starts_with("HTTP ") {
                     why.trim()
@@ -229,7 +229,7 @@ impl Writer {
                 .char_limit(1200)
                 .hint_text(t(
                     "Napiš větu nebo vlož zprávu…",
-                    "Type a reply or paste a message…",
+                    "Digite uma resposta ou cole uma mensagem…",
                 )),
         );
         if edit.changed() || old != self.pair {
@@ -257,7 +257,7 @@ impl Writer {
                     if self.pending.is_some() {
                         "…"
                     } else {
-                        t("Přeložit", "Translate")
+                        t("Přeložit", "Traduzir")
                     },
                     true,
                     true,
@@ -284,7 +284,7 @@ impl Writer {
         if !self.value.is_empty() {
             ui.colored_label(green(), &self.value);
             let r = ui.allocate_space(vec2(w, 32.)).1;
-            if controls::choice(ui, r, t("Kopírovat překlad", "Copy translation"), false).clicked()
+            if controls::choice(ui, r, t("Kopírovat překlad", "Copiar tradução"), false).clicked()
             {
                 ui.ctx().copy_text(self.value.clone())
             }

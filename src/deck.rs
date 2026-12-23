@@ -98,14 +98,14 @@ impl Editor {
         if controls::choice(
             ui,
             r.with_min_x(r.right() - 94.),
-            t("+ Profil", "+ Profile"),
+            t("+ Profil", "+ Perfil"),
             false,
         )
         .clicked()
             && c.pages.len() < 12
         {
             let mut clone = c.pages[self.page].clone();
-            clone.name = format!("{} {}", t("Profil", "Profile"), c.pages.len() + 1);
+            clone.name = format!("{} {}", t("Profil", "Perfil"), c.pages.len() + 1);
             clone.trigger.clear();
             self.page = c.pages.len();
             c.pages.push(clone);
@@ -114,13 +114,13 @@ impl Editor {
         ui.add(
             TextEdit::singleline(&mut page.name)
                 .char_limit(26)
-                .hint_text(t("Název profilu", "Profile name"))
+                .hint_text(t("Název profilu", "Nome do perfil"))
                 .desired_width(f32::INFINITY),
         );
         if self.page > 0 {
             ui.label(t(
                 "Automaticky při aktivní aplikaci",
-                "Activate with foreground app",
+                "Ativar pelo app em primeiro plano",
             ));
             ui.add(
                 TextEdit::singleline(&mut page.trigger)
@@ -189,21 +189,21 @@ impl Editor {
             });
         }
         ui.columns(2, |cols| {
-            if button(&mut cols[0], t("+ Tlačítko", "+ Button"), false) && page.keys.len() < 18 {
+            if button(&mut cols[0], t("+ Tlačítko", "+ Botão"), false) && page.keys.len() < 18 {
                 self.slot = page.keys.len();
                 page.keys.push(KeySpec::new(0));
             }
-            if button(&mut cols[1], t("Odebrat", "Remove"), false) && page.keys.len() > 1 {
+            if button(&mut cols[1], t("Odebrat", "Remover"), false) && page.keys.len() > 1 {
                 page.keys.remove(self.slot);
                 self.slot = self.slot.min(page.keys.len() - 1);
             }
         });
         ui.columns(2, |cols| {
-            if button(&mut cols[0], t("← Posunout", "← Move"), false) && self.slot > 0 {
+            if button(&mut cols[0], t("← Posunout", "← Mover"), false) && self.slot > 0 {
                 page.keys.swap(self.slot, self.slot - 1);
                 self.slot -= 1;
             }
-            if button(&mut cols[1], t("Posunout →", "Move →"), false)
+            if button(&mut cols[1], t("Posunout →", "Mover →"), false)
                 && self.slot + 1 < page.keys.len()
             {
                 page.keys.swap(self.slot, self.slot + 1);
@@ -232,7 +232,7 @@ impl Editor {
             ui.add(
                 TextEdit::singleline(&mut k.name)
                     .char_limit(22)
-                    .hint_text(t("Vlastní název", "Custom label"))
+                    .hint_text(t("Vlastní název", "Rótulo personalizado"))
                     .desired_width(ui.available_width() - 12.),
             );
         });
@@ -241,12 +241,12 @@ impl Editor {
                 ui,
                 t(
                     "Nejdřív zapni měření v Pulse.",
-                    "Enable monitoring in Pulse first.",
+                    "Ative o monitoramento no Pulse primeiro.",
                 ),
             );
         }
         if k.action == "launch" {
-            if button(ui, t("Vybrat program (.exe)", "Choose app (.exe)"), false)
+            if button(ui, t("Vybrat program (.exe)", "Escolher app (.exe)"), false)
                 && let Some(exe) = rfd::FileDialog::new()
                     .add_filter("Windows", &["exe"])
                     .pick_file()
@@ -264,7 +264,7 @@ impl Editor {
                     .desired_width(f32::INFINITY),
             );
         }
-        if self.page > 0 && ui.button(t("Odstranit profil", "Remove profile")).clicked() {
+        if self.page > 0 && ui.button(t("Odstranit profil", "Remover perfil")).clicked() {
             c.pages.remove(self.page);
             self.page = 0;
         }
@@ -272,7 +272,7 @@ impl Editor {
             green(),
             t(
                 "Rozložení se uloží na tomto PC.",
-                "Layout saved on this PC.",
+                "Layout salvo neste PC.",
             ),
         );
     }
@@ -355,10 +355,10 @@ impl Session {
                     press = Some(now);
                     feedback = match self.config.key(&msg, &foreground()) {
                         Some(k) if k.action == "pulse" && !self.pulse => {
-                            tr(self.en, "Zapni Pulse", "Enable Pulse").into()
+                            tr(self.en, "Zapni Pulse", "Ativar Pulse").into()
                         }
                         Some(k) => perform(&self.app, k).unwrap_or_else(|e| format!("× {e}")),
-                        None => tr(self.en, "Profil se změnil", "Profile changed").into(),
+                        None => tr(self.en, "Profil se změnil", "Perfil alterado").into(),
                     };
                 }
                 Err(mpsc::RecvTimeoutError::Timeout) => {}

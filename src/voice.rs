@@ -369,14 +369,14 @@ impl Panel {
         let width = ui.available_width();
         if voice {
             if self.mic.is_empty() {
-                ui.colored_label(MUTED, t("Mikrofon nenalezen", "No microphone detected"));
+                ui.colored_label(MUTED, t("Mikrofon nenalezen", "Nenhum microfone detectado"));
             } else {
                 let r = ui.allocate_space(vec2(width, 32.)).1;
                 controls::combo(ui, r, "mic", "", &mut self.mic, &self.inputs);
             }
         }
         let r = ui.allocate_space(vec2(width, 32.)).1;
-        let mut list = vec![("".to_owned(), t("Vybrat výstup", "Choose output").into())];
+        let mut list = vec![("".to_owned(), t("Vybrat výstup", "Escolher saída").into())];
         list.extend(self.outputs.clone());
         controls::combo(
             ui,
@@ -389,7 +389,7 @@ impl Panel {
         if controls::choice(
             ui,
             r.with_min_x(r.right() - 78.),
-            t("Obnovit", "Refresh"),
+            t("Obnovit", "Atualizar"),
             false,
         )
         .clicked()
@@ -397,7 +397,7 @@ impl Panel {
             self.devices = None;
         }
         ui.horizontal(|ui| {
-            ui.label(t("Výstup", "Output"));
+            ui.label(t("Výstup", "Saída"));
             ui.add(Slider::new(self.gain.get_or_insert(45), 0..=100).suffix(" %"));
         });
     }
@@ -413,7 +413,7 @@ impl Panel {
                 ui.colored_label(
                     green(),
                     if self.mode == 0 {
-                        t("Živě · hlasové efekty", "Live · Voice effects")
+                        t("Živě · hlasové efekty", "Ao vivo · Efeitos de voz")
                     } else {
                         "Live · w-okada"
                     },
@@ -432,7 +432,7 @@ impl Panel {
             ui,
             "voice-mode",
             &mut self.mode,
-            &[t("Efekty", "Effects"), "AI · w-okada"],
+            &[t("Efekty", "Efeitos"), "AI · w-okada"],
         );
         self.setup(ui, en, true, real);
         if self.mode == 1 {
@@ -442,15 +442,15 @@ impl Panel {
             });
             ui.label(t(
                 "Vyžaduje místní server w-okada s modelem. REST /test, 48 kHz, mono.",
-                "Requires a local w-okada server with a loaded model. REST /test, 48 kHz mono.",
+                "Requer um servidor w-okada local com um modelo carregado. REST /test, 48 kHz mono.",
             ));
         } else {
             let r = ui.allocate_space(vec2(width, 30.)).1;
             for (i, (name, p, v)) in [
-                (t("Hlubší", "Deep"), -4., -0.42),
-                (t("Čistý", "Clean"), 0., 0.),
-                (t("Jasný", "Bright"), 3., 0.4),
-                (t("Vysoký", "High"), 6., 0.2),
+                (t("Hlubší", "Grave"), -4., -0.42),
+                (t("Čistý", "Limpo"), 0., 0.),
+                (t("Jasný", "Brilhante"), 3., 0.4),
+                (t("Vysoký", "Agudo"), 6., 0.2),
             ]
             .into_iter()
             .enumerate()
@@ -466,7 +466,7 @@ impl Panel {
         }
         ui.add_enabled_ui(!self.mic.is_empty() && !self.output.is_empty(), |ui| {
             let r = ui.allocate_space(vec2(width, 34.)).1;
-            if controls::button(ui, r, t("Spustit", "Start"), true, true).clicked() {
+            if controls::button(ui, r, t("Spustit", "Iniciar"), true, true).clicked() {
                 self.message.clear();
                 self.player = Some(self.start(true));
                 ui.ctx().request_repaint();
@@ -479,18 +479,18 @@ impl Panel {
             ui.add(
                 Slider::new(&mut self.pitch, -9.0..=9.0)
                     .step_by(0.5)
-                    .text(t("Půltóny", "Semitones")),
+                    .text(t("Půltóny", "Semitons")),
             );
             ui.add(
                 Slider::new(&mut self.tone, -0.75..=0.75)
                     .step_by(0.05)
-                    .text(t("Barva", "Tone")),
+                    .text(t("Barva", "Tom")),
             );
             ui.colored_label(
                 MUTED,
                 t(
                     "AI potlačuje šum. Výšku a barvu mění zvukové efekty.",
-                    "AI removes noise. Audio effects change pitch and tone.",
+                    "A IA remove ruído. Os efeitos de áudio mudam a altura e o timbre.",
                 ),
             );
         }
@@ -498,7 +498,7 @@ impl Panel {
     }
 }
 pub fn routing(ui: &mut Ui, en: bool) {
-    ui.colored_label(MUTED,tr(en,"Pro Discord či hry vyber zde CABLE Input a ve hře CABLE Output (vyžaduje VB-CABLE). Pro poslech použij sluchátka.","For Discord or games, choose CABLE Input here and CABLE Output in the game (requires VB-CABLE). Use headphones for monitoring."));
+    ui.colored_label(MUTED,tr(en,"Pro Discord či hry vyber zde CABLE Input a ve hře CABLE Output (vyžaduje VB-CABLE). Pro poslech použij sluchátka.","No Discord ou em jogos, escolha CABLE Input aqui e CABLE Output no jogo (requer VB-CABLE). Use fones para monitorar."));
 }
 #[test]
 fn effect_bounded() {

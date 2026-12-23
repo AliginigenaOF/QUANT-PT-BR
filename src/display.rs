@@ -603,7 +603,7 @@ impl App {
         let t = |a, b| tr(en, a, b);
         let list = monitors();
         if list.is_empty() {
-            ui.label(t("Žádný monitor.", "No monitor found."));
+            ui.label(t("Žádný monitor.", "Nenhum monitor encontrado."));
             return;
         }
         let d = &mut self.display;
@@ -615,7 +615,7 @@ impl App {
             controls::dropdown(
                 ui,
                 "display-monitor",
-                t("Monitor", "Display"),
+                t("Monitor", "Tela"),
                 &mut id,
                 &list,
             );
@@ -653,7 +653,7 @@ impl App {
             ui,
             "display-page",
             &mut d.tab,
-            &[t("Obraz", "Picture"), "RGB", t("Profily", "Profiles")],
+            &[t("Obraz", "Imagem"), "RGB", t("Profily", "Perfis")],
         ) {
             d.confirm = None;
             d.feedback.clear();
@@ -668,39 +668,39 @@ impl App {
                 if nv {
                     number(
                         ui,
-                        t("Živost NVIDIA %", "NVIDIA vibrance %"),
+                        t("Živost NVIDIA %", "Vibrance NVIDIA %"),
                         &mut c.vibrance,
                         50,
                         100,
                     );
                 }
                 if !multi {
-                    number(ui, t("Sytost", "Saturation"), &mut c.saturation, -100, 60);
+                    number(ui, t("Sytost", "Saturação"), &mut c.saturation, -100, 60);
                 }
-                number(ui, t("Stíny", "Shadows"), &mut c.shadows, -100, 100);
+                number(ui, t("Stíny", "Sombras"), &mut c.shadows, -100, 100);
                 number(
                     ui,
-                    t("Detaily ve tmě", "Black equalizer"),
+                    t("Detaily ve tmě", "Equalizador de preto"),
                     &mut c.blacks,
                     0,
                     100,
                 );
                 number(
                     ui,
-                    t("Střední tóny", "Midtones"),
+                    t("Střední tóny", "Meios-tons"),
                     &mut c.midtones,
                     -100,
                     100,
                 );
                 number(
                     ui,
-                    t("Kontrast tónů", "Tone contrast"),
+                    t("Kontrast tónů", "Contraste tonal"),
                     &mut c.clarity,
                     -100,
                     100,
                 );
-                number(ui, t("Světla", "Highlights"), &mut c.highlights, -100, 100);
-                number(ui, t("Teplota", "Warmth"), &mut c.warmth, -100, 100);
+                number(ui, t("Světla", "Realces"), &mut c.highlights, -100, 100);
+                number(ui, t("Teplota", "Temperatura"), &mut c.warmth, -100, 100);
             }
             1 => {
                 tabs(
@@ -708,34 +708,34 @@ impl App {
                     "display-channel",
                     &mut d.channel,
                     &[
-                        t("Vše", "All"),
-                        t("Červená", "Red"),
-                        t("Zelená", "Green"),
-                        t("Modrá", "Blue"),
+                        t("Vše", "Tudo"),
+                        t("Červená", "Vermelho"),
+                        t("Zelená", "Verde"),
+                        t("Modrá", "Azul"),
                     ],
                 );
                 let mut value = c.rgb[d.channel.saturating_sub(1)];
-                number(ui, t("Jas", "Brightness"), &mut value.brightness, 0, 100);
-                number(ui, t("Kontrast", "Contrast"), &mut value.contrast, 0, 100);
-                controls::scaled_number(ui, t("Gama", "Gamma"), &mut value.gamma, 30, 280, 100);
+                number(ui, t("Jas", "Brilho"), &mut value.brightness, 0, 100);
+                number(ui, t("Kontrast", "Contraste"), &mut value.contrast, 0, 100);
+                controls::scaled_number(ui, t("Gama", "Gama"), &mut value.gamma, 30, 280, 100);
                 edit_channels(&mut c, d.channel, value);
             }
             _ => {
                 if !small {
                     ui.label(
-                        RichText::new(t("Rychlé předvolby", "Quick presets"))
+                        RichText::new(t("Rychlé předvolby", "Predefinições"))
                             .font(controls::font(14., true)),
                     );
                 }
                 for group in 0..2 {
                     ui.columns(3, |cols| {
                         for (i, title) in [
-                            t("Tmavé scény", "Dark scenes"),
-                            t("Živé barvy", "Vivid"),
-                            t("Večer", "Evening"),
-                            t("Noční hra", "Night game"),
-                            t("Mlha", "Haze"),
-                            t("Sníh", "Snow"),
+                            t("Tmavé scény", "Cenas escuras"),
+                            t("Živé barvy", "Vívido"),
+                            t("Večer", "Noite"),
+                            t("Noční hra", "Jogo noturno"),
+                            t("Mlha", "Névoa"),
+                            t("Sníh", "Neve"),
                         ][group * 3..group * 3 + 3]
                             .iter()
                             .enumerate()
@@ -763,7 +763,7 @@ impl App {
                 if !names.is_empty() {
                     if !small {
                         ui.label(
-                            RichText::new(t("Uložené profily", "Saved profiles"))
+                            RichText::new(t("Uložené profily", "Perfis salvos"))
                                 .font(controls::font(14., true)),
                         );
                     }
@@ -778,7 +778,7 @@ impl App {
                         ui,
                         row,
                         "color-profile",
-                        t("Uložené profily", "Saved profiles"),
+                        t("Uložené profily", "Perfis salvos"),
                         &mut d.preset,
                         &names,
                     );
@@ -787,7 +787,7 @@ impl App {
                         d.feedback.clear();
                     }
                     ui.columns(3, |cols| {
-                        if primary(&mut cols[0], t("Použít", "Apply")) {
+                        if primary(&mut cols[0], t("Použít", "Aplicar")) {
                             if let Some((_, saved)) =
                                 settings.presets.iter().find(|(n, _)| n == &d.preset)
                             {
@@ -798,7 +798,7 @@ impl App {
                                 if multi {
                                     c.saturation = 0;
                                 }
-                                d.feedback = format!("{} · {}", t("Vybráno", "Selected"), d.preset);
+                                d.feedback = format!("{} · {}", t("Vybráno", "Selecionado"), d.preset);
                                 d.confirm = None;
                             }
                         }
@@ -807,23 +807,23 @@ impl App {
                         if action_cell(
                             &mut cols[1],
                             if confirm {
-                                t("Potvrdit", "Confirm")
+                                t("Potvrdit", "Confirmar")
                             } else {
-                                t("Přepsat", "Overwrite")
+                                t("Přepsat", "Sobrescrever")
                             },
                             false,
                         ) {
                             if confirm {
                                 settings.save_profile(&d.preset, c);
                                 d.confirm = None;
-                                d.feedback = format!("{} · {}", t("Uloženo", "Saved"), d.preset);
+                                d.feedback = format!("{} · {}", t("Uloženo", "Salvo"), d.preset);
                             } else {
                                 d.confirm = Some(key);
                                 d.feedback = format!(
                                     "{} · {}",
                                     t(
                                         "Přepsat nastavením monitoru?",
-                                        "Replace with current display settings?"
+                                        "Substituir pelos ajustes atuais?"
                                     ),
                                     d.preset
                                 );
@@ -834,16 +834,16 @@ impl App {
                         if action_cell(
                             &mut cols[2],
                             if confirm {
-                                t("Potvrdit", "Confirm")
+                                t("Potvrdit", "Confirmar")
                             } else {
-                                t("Smazat", "Delete")
+                                t("Smazat", "Excluir")
                             },
                             false,
                         ) {
                             if confirm {
                                 settings.presets.retain(|(n, _)| n != &d.preset);
                                 d.confirm = None;
-                                d.feedback = t("Profil smazán", "Profile deleted").into();
+                                d.feedback = t("Profil smazán", "Perfil excluído").into();
                             } else {
                                 d.confirm = Some(key);
                             }
@@ -858,7 +858,7 @@ impl App {
                     ui,
                     row.with_max_x(b.left() - 7.),
                     TextEdit::singleline(&mut d.name)
-                        .hint_text(t("Nový název", "New profile name"))
+                        .hint_text(t("Nový název", "Nome do novo perfil"))
                         .char_limit(64)
                         .margin(Margin::symmetric(8, 4))
                         .vertical_align(Align::Center),
@@ -873,11 +873,11 @@ impl App {
                 let key = format!("save:{name}");
                 let confirm = d.confirm.as_ref() == Some(&key);
                 let title = if confirm {
-                    t("Potvrdit", "Confirm")
+                    t("Potvrdit", "Confirmar")
                 } else if exists {
-                    t("Přepsat", "Overwrite")
+                    t("Přepsat", "Sobrescrever")
                 } else {
-                    t("Uložit", "Save")
+                    t("Uložit", "Salvar")
                 };
                 let mut save = ui.new_child(UiBuilder::new().max_rect(b));
                 if name.is_empty() {
@@ -889,7 +889,7 @@ impl App {
                     } else {
                         settings.save_profile(&name, c);
                         d.preset = name;
-                        d.feedback = t("Profil uložen", "Profile saved").into();
+                        d.feedback = t("Profil uložen", "Perfil salvo").into();
                         d.confirm = None;
                         d.name.clear();
                     }
@@ -903,13 +903,13 @@ impl App {
         ui.columns(2, |cols| {
             if cols[0]
                 .add_enabled_ui(d.undo.is_some(), |ui| {
-                    action_cell(ui, t("Vrátit změnu", "Undo change"), false)
+                    action_cell(ui, t("Vrátit změnu", "Desfazer alteração"), false)
                 })
                 .inner
             {
                 c = d.undo.unwrap_or(before);
             }
-            if action_cell(&mut cols[1], t("Výchozí", "Restore defaults"), false) {
+            if action_cell(&mut cols[1], t("Výchozí", "Restaurar padrões"), false) {
                 c = Color::default();
                 reset = true;
             }
@@ -933,11 +933,11 @@ impl App {
                         d.feedback.clear();
                         d.full_range = e == "range";
                         d.error=match e.as_str(){
-                            "range"=>t("Windows odmítl křivku. Zkus menší změnu.","Windows rejected the curve. Try a smaller adjustment."),
-                            "multiple"=>t("Windows blokuje křivku. Filtr nelze omezit na jeden monitor.","Windows blocked the curve. The filter cannot target just one display."),
-                            "locked"=>t("Filtr není dostupný. Zkus vypnout HDR nebo Noční světlo.","Filter unavailable. Try turning off HDR or Night light."),
-                            "nvidia"=>t("Ovladač odmítl změnu živosti.","The driver rejected the vibrance adjustment."),
-                            _=>t("Monitor nejde nastavit.","Cannot adjust this monitor."),
+                            "range"=>t("Windows odmítl křivku. Zkus menší změnu.","O Windows rejeitou a curva. Tente um ajuste menor."),
+                            "multiple"=>t("Windows blokuje křivku. Filtr nelze omezit na jeden monitor.","O Windows bloqueou a curva. O filtro não consegue atingir só uma tela."),
+                            "locked"=>t("Filtr není dostupný. Zkus vypnout HDR nebo Noční světlo.","Filtro indisponível. Tente desativar HDR ou Luz noturna."),
+                            "nvidia"=>t("Ovladač odmítl změnu živosti.","O driver rejeitou o ajuste de vibrance."),
+                            _=>t("Monitor nejde nastavit.","Não é possível ajustar este monitor."),
                         }.into();
                     }
                 }
@@ -949,7 +949,7 @@ impl App {
                 ui,
                 t(
                     "Křivka je zamčená. Stíny, světla a gama jsou přibližné.",
-                    "The curve is locked. Shadows, highlights and gamma are approximate.",
+                    "A curva está bloqueada. Sombras, realces e gama são aproximados.",
                 ),
             );
         } else if multi {
@@ -957,7 +957,7 @@ impl App {
                 ui,
                 t(
                     "Přídavná sytost funguje jen s jedním připojeným monitorem.",
-                    "Extra saturation requires a single connected display.",
+                    "Saturação extra exige apenas uma tela conectada.",
                 ),
             );
         } else if d.tab == 0 {
@@ -965,7 +965,7 @@ impl App {
                 ui,
                 t(
                     "Změny se použijí po puštění posuvníku. Kladné stíny zesvětlí tmavá místa, záporná světla ztlumí jasné plochy.",
-                    "Release a slider to apply. Raise shadows for dark areas and lower highlights for bright ones.",
+                    "Solte o controle para aplicar. Suba as sombras em áreas escuras e reduza os realces nas claras.",
                 ),
             );
         } else if d.tab == 1 {
@@ -973,7 +973,7 @@ impl App {
                 ui,
                 t(
                     "Vše mění jen upravenou hodnotu ve všech kanálech. Zobrazené hodnoty vycházejí z červené.",
-                    "All links only the adjustment you edit. Values shown are from the red channel.",
+                    "Todos vincula apenas o ajuste que você editar. Os valores exibidos são do canal vermelho.",
                 ),
             );
         }
@@ -982,10 +982,10 @@ impl App {
                 ui,
                 t(
                     "Plný rozsah mění systémový registr Windows a vyžaduje správce.",
-                    "Full range changes the Windows registry and requires administrator access.",
+                    "O intervalo completo altera o Registro do Windows e exige administrador.",
                 ),
             );
-            if action_cell(ui, t("Povolit plný rozsah", "Allow full range"), false) {
+            if action_cell(ui, t("Povolit plný rozsah", "Liberar intervalo completo"), false) {
                 allow_full_range();
             }
         }

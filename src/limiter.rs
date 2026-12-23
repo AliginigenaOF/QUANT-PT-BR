@@ -212,7 +212,7 @@ impl Panel {
                         unsafe { ql_start(key.as_ptr(), image.as_ptr(), s.rate(), pid, created) };
                     if handle == 0 {
                         self.failure = Some(
-                            tr(en, "Spuštění nebylo potvrzeno.", "Launch was not approved.").into(),
+                            tr(en, "Spuštění nebylo potvrzeno.", "A execução não foi aprovada.").into(),
                         )
                     } else {
                         self.session = Some(Session(handle));
@@ -225,7 +225,7 @@ impl Panel {
                         tr(
                             en,
                             "Stažení nebo ověření WinDivert selhalo.",
-                            "Could not download or verify WinDivert.",
+                            "Não foi possível baixar ou verificar o WinDivert.",
                         )
                         .into(),
                     )
@@ -245,7 +245,7 @@ impl Panel {
                         tr(
                             en,
                             "Vybraný proces skončil. Vyber jiný.",
-                            "Selected process exited. Choose another.",
+                            "O processo selecionado foi encerrado. Escolha outro.",
                         )
                         .into(),
                     );
@@ -255,7 +255,7 @@ impl Panel {
                     tr(
                         en,
                         "Omezení skončilo. Zkontroluj oprávnění a dostupnost ovladače WinDivert.",
-                        "Limiter stopped. Check permissions and WinDivert availability.",
+                        "Limitador parado. Verifique as permissões e o WinDivert.",
                     )
                     .into(),
                 );
@@ -283,7 +283,7 @@ impl Panel {
         self.draw_graph(ui, en, s, small);
         if !small {
             ui.label(
-                RichText::new(tr(en, "Cíl omezení", "Limit target"))
+                RichText::new(tr(en, "Cíl omezení", "Alvo do limite"))
                     .font(controls::font(15., true)),
             );
         }
@@ -303,7 +303,7 @@ impl Panel {
             if tight {
                 "Limit"
             } else {
-                tr(en, "Limit stahování", "Download limit")
+                tr(en, "Limit stahování", "Limite de download")
             },
             controls::font(if small { 13. } else { 15. }, true),
             TEXT,
@@ -313,13 +313,13 @@ impl Panel {
                 bit,
                 "Mb/s",
                 false,
-                tr(en, "Megabity za sekundu", "Megabits per second"),
+                tr(en, "Megabity za sekundu", "Megabits por segundo"),
             ),
             (
                 mb,
                 "MB/s",
                 true,
-                tr(en, "Megabajty za sekundu", "Megabytes per second"),
+                tr(en, "Megabajty za sekundu", "Megabytes por segundo"),
             ),
         ] {
             if controls::choice(ui, rect, unit, s.megabytes == bytes)
@@ -370,20 +370,20 @@ impl Panel {
             ui.colored_label(RED, msg);
         }
         if pending {
-            ui.label(tr(en, "Připravuji WinDivert…", "Preparing WinDivert…"));
+            ui.label(tr(en, "Připravuji WinDivert…", "Preparando WinDivert…"));
         } else if live {
-            if layout::action_cell(ui, tr(en, "Vypnout limit", "Stop limiting"), false) {
+            if layout::action_cell(ui, tr(en, "Vypnout limit", "Parar de limitar"), false) {
                 self.session = None;
                 self.graph = Default::default();
                 ui.ctx().request_repaint();
             }
-        } else if layout::primary(ui, tr(en, "Zapnout limit", "Start limiting")) {
+        } else if layout::primary(ui, tr(en, "Zapnout limit", "Começar a limitar")) {
             if self.target.as_ref().is_some_and(|p| !p.alive()) {
                 self.failure = Some(
                     tr(
                         en,
                         "Vybraný proces skončil. Vyber jiný.",
-                        "Selected process exited. Choose another.",
+                        "O processo selecionado foi encerrado. Escolha outro.",
                     )
                     .into(),
                 );
@@ -402,7 +402,7 @@ impl Panel {
                 RichText::new(tr(
                     en,
                     "Zapnutí limitu vyžaduje WinDivert a souhlas správce.",
-                    "Limiting requires WinDivert and admin approval.",
+                    "Limitar exige WinDivert e aprovação de administrador.",
                 ))
                 .size(12.)
                 .color(MUTED),
@@ -412,7 +412,7 @@ impl Panel {
                 RichText::new(tr(
                     en,
                     "Limit se vypne při ukončení QUANT.",
-                    "The limit stops when QUANT exits.",
+                    "O limite termina quando o QUANT fecha.",
                 ))
                 .size(12.)
                 .color(MUTED),

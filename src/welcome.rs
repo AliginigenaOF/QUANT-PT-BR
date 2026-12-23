@@ -16,7 +16,7 @@ const WORDS: [&str; 10] = [
 pub fn greeting(seconds: f64, en: bool, offset: usize) -> String {
     let phase = seconds.max(0.) / 2.5;
     let slot = (phase.floor() as usize + offset) % WORDS.len();
-    let word = WORDS[if en && slot < 2 { 1 - slot } else { slot }];
+    let word = WORDS[if en { (slot + WORDS.len() - 1) % WORDS.len() } else { slot }];
     let t = phase.fract();
     let k = (t / 0.33).min((1. - t) / 0.17).clamp(0., 1.);
     word.chars()
@@ -92,9 +92,9 @@ impl App {
             let p=ui.painter().clone();
             self.brand_label(&p,pos2(pad+if small{11.}else{14.},bar/2.),small,false);
             let skip=Rect::from_center_size(pos2(full.right()-pad-44.,bar/2.),vec2(88.,30.));
-            if controls::choice(ui,skip,t("Přeskočit","Skip"),false).clicked(){self.end_guide();return}
+            if controls::choice(ui,skip,t("Přeskočit","Ignorar"),false).clicked(){self.end_guide();return}
             let lang=Rect::from_center_size(skip.left_center()-vec2(34.,0.),vec2(50.,30.));
-            if controls::choice(ui,lang,if en{"CS"}else{"EN"},false).clicked(){self.p.en=!en;self.items=catalog(!en);}
+            if controls::choice(ui,lang,if en{"CS"}else{"PT"},false).clicked(){self.p.en=!en;self.items=catalog(!en);}
             let footer_y=full.bottom()-pad-if small{17.}else{22.};
             let foot=Rect::from_center_size(pos2(center.x,footer_y),vec2(body_w,if small{34.}else{44.}));
             let area=Rect::from_min_max(pos2(foot.left(),bar),pos2(foot.right(),foot.top()-8.));
@@ -110,28 +110,28 @@ impl App {
             };
             if step==0{
                 greeting_art(&p,pos2(center.x,cy-if small{40.}else{65.}),age,en,small);
-                title(t("Začínáme s QUANT","Meet QUANT"),cy+if small{12.}else{20.});
-                description(t("Otoč kolečkem nebo klikni na Další. Ukážeme ti nástroje, klipy a klávesové zkratky.","Scroll to learn how to find a tool, save a clip and set up shortcuts."),cy+if small{34.}else{54.});
+                title(t("Začínáme s QUANT","Conheça o QUANT"),cy+if small{12.}else{20.});
+                description(t("Otoč kolečkem nebo klikni na Další. Ukážeme ti nástroje, klipy a klávesové zkratky.","Role para aprender a achar ferramentas, salvar clipes e criar atalhos."),cy+if small{34.}else{54.});
             }else if step<3{
                 let shortcut=&self.p.record.keys[2];
                 let clip=if shortcut.is_empty() || shortcut.chars().count()>23 {
-                    t("Při zapnutém klipování uložíš poslední sekundy do Knihovny.","With clipping on, save the last seconds to Library.").to_owned()
+                    t("Při zapnutém klipování uložíš poslední sekundy do Knihovny.","Com os clipes ligados, salve os últimos segundos na Biblioteca.").to_owned()
                 }else if en {
-                    format!("With clipping on, {shortcut} saves the last seconds to Library.")
+                    format!("Com os clipes ligados, {shortcut} salva os últimos segundos na Biblioteca.")
                 }else{
                     format!("Při zapnutém klipování uložíš poslední sekundy do Knihovny zkratkou {shortcut}.")
                 };
                 let rows=if step==1{
-                    [( "glass",t("Najdi nástroj","Find a tool"),t("Stiskni Ctrl + K a zkus napsat „překlad“.","Press Ctrl + K and try typing “translate”.")),
-                     ("favorites",t("Ulož si oblíbené","Keep favorites close"),t("Hvězdička přidá nástroj do Oblíbených vlevo.","Click the star to add a tool to Favorites on the left."))]
+                    [( "glass",t("Najdi nástroj","Ache uma ferramenta"),t("Stiskni Ctrl + K a zkus napsat „překlad“.","Pressione Ctrl + K e digite “tradutor”.")),
+                     ("favorites",t("Ulož si oblíbené","Favoritos à mão"),t("Hvězdička přidá nástroj do Oblíbených vlevo.","Clique na estrela para fixar a ferramenta em Favoritos."))]
                 }else{
-                    [("capture",t("Nahrávání","Recording"),t("Spusť a zastav záznam. Červený čas ukazuje délku.","Start and stop a recording. The red timer shows its length.")),
-                    ("clipping",t("Klipování","Clipping"),clip.as_str())]
+                    [("capture",t("Nahrávání","Gravação"),t("Spusť a zastav záznam. Červený čas ukazuje délku.","Inicie e pare a gravação. O cronômetro vermelho mostra a duração.")),
+                    ("clipping",t("Klipování","Clipes"),clip.as_str())]
                 };
                 let gap=if small{8.}else{12.};
                 let h=if small{61.}else{88.};
                 let top=cy-h-gap/2.+if small{17.}else{25.};
-                title(if step==1{t("Nástroje po ruce","Tools at your fingertips")}else{t("Dva způsoby záznamu","Two ways to capture")},top-if small{25.}else{43.});
+                title(if step==1{t("Nástroje po ruce","Ferramentas à mão")}else{t("Dva způsoby záznamu","Duas formas de capturar")},top-if small{25.}else{43.});
                 for (i,(icon,name,hint)) in rows.into_iter().enumerate(){
                     let rect=Rect::from_min_size(pos2(area.left(),top+(h+gap)*i as f32),vec2(body_w,h));
                     p.rect(rect,12,FIELD,Stroke::new(1.0_f32,LINE),StrokeKind::Inside);
@@ -144,16 +144,16 @@ impl App {
                 }
             }else{
                 let top=cy-if small{87.}else{130.};
-                title(t("Připrav si QUANT","Make QUANT yours"),top+14.);
-                description(t("Zkratky změníš v Nastavení → Zkratky. Křížkem QUANT schováš do oznamovací oblasti.","Edit shortcuts in Settings → Keybinds. Closing the window keeps QUANT in the system tray."),top+if small{34.}else{44.});
+                title(t("Připrav si QUANT","Deixe o QUANT do seu jeito"),top+14.);
+                description(t("Zkratky změníš v Nastavení → Zkratky. Křížkem QUANT schováš do oznamovací oblasti.","Edite atalhos em Configurações → Atalhos. Fechar a janela mantém o QUANT na bandeja."),top+if small{34.}else{44.});
                 let mut options=ui.new_child(UiBuilder::new().max_rect(area.with_min_y(top+if small{75.}else{112.})));
                 options.spacing_mut().item_spacing.y=4.;
                 self.startup_option(&mut options);
-                controls::checkbox(&mut options,&mut self.p.greeting,t("Uvítací okno po startu Windows","Welcome window when Windows starts"));
+                controls::checkbox(&mut options,&mut self.p.greeting,t("Uvítací okno po startu Windows","Boas-vindas quando o Windows iniciar"));
             }
             let w=if small{111.}else{142.};
-            if step>0&&controls::choice(ui,foot.with_max_x(foot.left()+w),t("Zpět","Back"),false).clicked(){self.guide.step-=1;}
-            let next=if step==3{t("Začít","Get started")}else{t("Další","Next")};
+            if step>0&&controls::choice(ui,foot.with_max_x(foot.left()+w),t("Zpět","Voltar"),false).clicked(){self.guide.step-=1;}
+            let next=if step==3{t("Začít","Começar")}else{t("Další","Próximo")};
             if controls::button(ui,foot.with_min_x(foot.right()-w),next,true,true).clicked(){
                 if step==3{self.end_guide();return}
                 self.guide.step+=1;
@@ -237,7 +237,7 @@ impl App {
             p.text(
                 pos2(center.x, cy + if small { 22. } else { 30. }),
                 Align2::CENTER_CENTER,
-                t("QUANT je připraven", "QUANT is ready"),
+                t("QUANT je připraven", "O QUANT está pronto"),
                 controls::font(if small { 20. } else { 30. }, true),
                 TEXT,
             );
@@ -245,12 +245,12 @@ impl App {
             let key = &self.p.record.keys[2];
             let note = if replay && !key.is_empty() && key.chars().count() < 24 {
                 if en {
-                    format!("Clipping is on. {key} saves the last seconds.")
+                    format!("Clipes ligados. {key} salva os últimos segundos.")
                 } else {
                     format!("Klipování běží. Zkratka {key} uloží poslední sekundy.")
                 }
             } else {
-                t("Běží vedle hodin a zkratky jsou připravené.", "Running next to the clock. Your shortcuts are ready.").to_owned()
+                t("Běží vedle hodin a zkratky jsou připravené.", "Rodando ao lado do relógio. Seus atalhos estão prontos.").to_owned()
             };
             p.text(
                 pos2(center.x, cy + if small { 46. } else { 64. }),
@@ -262,9 +262,9 @@ impl App {
             let w = if small { 111. } else { 142. };
             let mut keep = self.p.greeting;
             let mut opt = ui.new_child(UiBuilder::new().max_rect(foot.with_max_x(foot.right() - w - 8.)).layout(Layout::left_to_right(Align::Center)));
-            controls::checkbox(&mut opt, &mut keep, t("Ukázat při startu", "Show at startup"));
+            controls::checkbox(&mut opt, &mut keep, t("Ukázat při startu", "Mostrar ao iniciar"));
             self.p.greeting = keep;
-            if controls::button(ui, foot.with_min_x(foot.right() - w), t("Pokračovat", "Continue"), true, true).clicked() {
+            if controls::button(ui, foot.with_min_x(foot.right() - w), t("Pokračovat", "Continuar"), true, true).clicked() {
                 self.end_hello(false);
             }
         });

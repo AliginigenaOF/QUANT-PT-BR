@@ -55,7 +55,7 @@ impl Reader {
                 return Err(tr(
                     en,
                     "Změna monitoru. Vyber oblast znovu.",
-                    "Display changed. Select the area again.",
+                    "A tela mudou. Selecione a área de novo.",
                 )
                 .into());
             }
@@ -107,7 +107,7 @@ impl Reader {
                                 tr(
                                     en,
                                     "Zkontroluj jazyk OCR ve Windows",
-                                    "Check the installed Windows OCR language"
+                                    "Verifique o idioma de OCR instalado no Windows"
                                 )
                             )
                         })?;

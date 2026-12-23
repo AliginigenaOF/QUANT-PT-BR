@@ -384,9 +384,9 @@ impl Link {
                 Event::Error(e) => return Err(e),
                 Event::Closed => {
                     return Err(if self.url.is_empty() {
-                        tr(en, "Síť není dostupná", "Network unavailable")
+                        tr(en, "Síť není dostupná", "Rede indisponível")
                     } else {
-                        tr(en, "Relace skončila", "Session ended")
+                        tr(en, "Relace skončila", "Sessão encerrada")
                     }
                     .into());
                 }
@@ -453,13 +453,13 @@ fn pairing(ui: &mut Ui, en: bool, qr: &qrcode::QrCode, url: &str, fingerprint: &
     notes.spacing_mut().item_spacing.y = 5.;
     notes.label(t(
         "Na stejné Wi-Fi načti QR a ověř kód.",
-        "Scan on the same Wi-Fi and match the code.",
+        "Escaneie na mesma rede Wi-Fi e confira o código.",
     ));
     notes.colored_label(green(), url.split('/').nth(2).unwrap_or_default());
     if notes
         .add_sized(
             [col.width(), 30.],
-            Button::new(t("Kopírovat URL", "Copy URL")),
+            Button::new(t("Kopírovat URL", "Copiar URL")),
         )
         .clicked()
     {
@@ -473,7 +473,7 @@ fn pairing(ui: &mut Ui, en: bool, qr: &qrcode::QrCode, url: &str, fingerprint: &
         MUTED,
         t(
             "Použij důvěryhodnou Wi-Fi a ověř certifikát.",
-            "Use trusted Wi-Fi and verify the certificate.",
+            "Use um Wi-Fi confiável e verifique o certificado.",
         ),
     );
     ui.collapsing("SHA-256", |ui| {
@@ -518,7 +518,7 @@ impl Panel {
             ui.painter().text(
                 r.left_center(),
                 Align2::LEFT_CENTER,
-                t("Párování", "Pairing"),
+                t("Párování", "Pareamento"),
                 controls::font(13., true),
                 green(),
             );
@@ -528,35 +528,35 @@ impl Panel {
         let description = match mode {
             "portal" => t(
                 "Sdílí vybrané soubory a text oběma směry. Při přenosu můžeš QUANT minimalizovat.",
-                "Shares selected files and text both ways. You can minimize QUANT during transfers.",
+                "Compartilha arquivos e texto selecionados nos dois sentidos. Você pode minimizar o QUANT durante transferências.",
             ),
             "deck" => t(
                 "Telefon ovládá tlačítka nastavená níže, včetně vybraných programů. Povol jen vlastní zařízení.",
-                "The phone controls your configured buttons, including selected apps. Only allow your own device.",
+                "O celular controla os botões que você configurou, incluindo apps. Permita apenas seu próprio aparelho.",
             ),
             "speaker" => t(
                 "Posílej veškerý zvuk výchozího výstupu PC do telefonu. Na telefonu klepni na Přehrát.",
-                "Streams all audio from your default PC output. Tap Play on your phone.",
+                "Transmite todo o áudio da saída padrão do PC. Toque em Play no celular.",
             ),
             "second" => t(
                 "Sdílí vybraný monitor. Pro rozšíření plochy vyber druhou obrazovku už přidanou ve Windows.",
-                "Streams one display. To extend your desktop, select a second display already added in Windows.",
+                "Transmite uma tela. Para estender a área de trabalho, selecione uma segunda tela já adicionada no Windows.",
             ),
             "wifimic" => t(
                 "Mikrofon telefonu → výstup na PC",
-                "Phone microphone → PC output",
+                "Microfone do celular → saída do PC",
             ),
             "wificam" => t(
                 "V OBS přidej zdroj Prohlížeč přes místní URL a spusť virtuální kameru.",
-                "Add the local URL as an OBS Browser source and start Virtual Camera.",
+                "Adicione a URL local como fonte Navegador no OBS e inicie a Câmera Virtual.",
             ),
             "touchpad" => t(
                 "Telefon bude moci ovládat kurzor, psát do aktivního okna a ovládat média.",
-                "Allow this phone to move the mouse, type into the active window and control media.",
+                "Permite que este celular mova o mouse, digite na janela ativa e controle a mídia.",
             ),
             _ => t(
                 "Sdílí veškerý text ze schránky oběma směry včetně hesel. Před spuštěním schránku vyčisti.",
-                "Shares clipboard text both ways, including passwords. Clear sensitive text before starting.",
+                "Compartilha a área de transferência nos dois sentidos, inclusive senhas. Apague textos sensíveis antes de iniciar.",
             ),
         };
         if let Some(link) = &mut self.link
@@ -570,7 +570,7 @@ impl Panel {
                     e,
                     t(
                         "Ověř síť nebo vypni stejný odkaz a zkus nový QR kód.",
-                        "Check the network or turn off link reuse and try a fresh QR code."
+                        "Verifique a rede ou desative o reuso do link e tente um novo QR."
                     )
                 )
             } else {
@@ -588,9 +588,9 @@ impl Panel {
                 r.left_center(),
                 Align2::LEFT_CENTER,
                 if link.ready {
-                    format!("{} · {}", t("Připojeno", "Connected"), link.peer)
+                    format!("{} · {}", t("Připojeno", "Conectado"), link.peer)
                 } else {
-                    t("Párování", "Pairing").to_owned()
+                    t("Párování", "Pareamento").to_owned()
                 },
                 controls::font(13., true),
                 green(),
@@ -600,19 +600,19 @@ impl Panel {
                 if !link.browser.is_empty() && settings.browser == link.browser {
                     ui.colored_label(
                         green(),
-                        t("Dříve použitý prohlížeč", "Previously used browser"),
+                        t("Dříve použitý prohlížeč", "Navegador usado antes"),
                     );
                 }
                 ui.label(t(
                     "Ověř stejný kód v telefonu.",
-                    "Match the code on your phone.",
+                    "Confira o código no celular.",
                 ));
                 ui.colored_label(MUTED, description);
                 let r = row(ui);
                 if controls::button(
                     ui,
                     r,
-                    t("Povolit připojení", "Allow connection"),
+                    t("Povolit připojení", "Permitir conexão"),
                     true,
                     true,
                 )
@@ -628,7 +628,7 @@ impl Panel {
                         green(),
                         t(
                             "Otevři uloženou záložku nebo načti QR.",
-                            "Open your bookmark or scan the QR.",
+                            "Abra o favorito ou escaneie o QR.",
                         ),
                     );
                 }
@@ -639,7 +639,7 @@ impl Panel {
                     if controls::button(
                         ui,
                         r,
-                        t("Kopírovat URL pro OBS", "Copy OBS URL"),
+                        t("Kopírovat URL pro OBS", "Copiar URL do OBS"),
                         true,
                         true,
                     )
@@ -660,7 +660,7 @@ impl Panel {
                     MUTED,
                     t(
                         "Odchod z nástroje relaci ukončí. Limit 2 hodiny.",
-                        "Leaving the tool ends the session. Limit 2 hours.",
+                        "Sair da ferramenta encerra a sessão. Limite de 2 horas.",
                     ),
                 );
             } else {
@@ -681,7 +681,7 @@ impl Panel {
             ui.painter().text(
                 area.left_center(),
                 Align2::LEFT_CENTER,
-                t("Chybí místní síť", "No local network"),
+                t("Chybí místní síť", "Sem rede local"),
                 controls::font(13., true),
                 MUTED,
             );
@@ -695,7 +695,7 @@ impl Panel {
         if controls::choice(
             ui,
             r.with_min_x(r.right() - 80.),
-            t("Obnovit", "Refresh"),
+            t("Obnovit", "Atualizar"),
             false,
         )
         .clicked()
@@ -723,7 +723,7 @@ impl Panel {
             &mut remember,
             t(
                 "Stejný odkaz pro mobilní nástroje",
-                "Reuse link for mobile tools",
+                "Reusar link para ferramentas do celular",
             ),
         );
         if remember {
@@ -734,7 +734,7 @@ impl Panel {
                 ui,
                 t(
                     "Ulož si stránku v telefonu. Příště spusť nástroj a otevři záložku. Kód potvrď vždy. Vypnutím volby odkaz zrušíš.",
-                    "Bookmark the page on your phone. Next time start the tool and open the bookmark. Always confirm the code. Uncheck to revoke the link.",
+                    "Salve a página nos favoritos do celular. Na próxima vez, inicie a ferramenta e abra o favorito. Sempre confirme o código. Desmarque para revogar o link.",
                 ),
             );
         } else {
@@ -748,9 +748,9 @@ impl Panel {
                 ui,
                 r,
                 if remember {
-                    t("Spustit párování", "Start pairing")
+                    t("Spustit párování", "Iniciar pareamento")
                 } else {
-                    t("Vytvořit QR kód", "Create pairing QR")
+                    t("Vytvořit QR kód", "Criar QR de pareamento")
                 },
                 true,
                 true,
@@ -804,7 +804,7 @@ impl Panel {
                 MUTED,
                 t(
                     "Stejná Wi-Fi • Otevři QR v telefonu a potvrď kód na PC.",
-                    "Same Wi-Fi • Open the QR on your phone and confirm the code on your PC.",
+                    "Mesmo Wi-Fi • Abra o QR no celular e confirme o código no PC.",
                 ),
             );
         } else {
@@ -813,43 +813,43 @@ impl Panel {
             for (step, heading, hint) in [
                 (
                     "01",
-                    t("Připojení", "Connect"),
+                    t("Připojení", "Conectar"),
                     t(
                         "Na stejné Wi-Fi otevři QR ve fotoaparátu telefonu. Vyber adresu své domácí sítě.",
-                        "Use the same Wi-Fi and scan the QR with your phone camera. Choose your home network address.",
+                        "Use o mesmo Wi-Fi e escaneie o QR com a câmera do celular. Escolha o endereço da sua rede doméstica.",
                     ),
                 ),
                 (
                     "02",
-                    t("Ověření", "Verify"),
+                    t("Ověření", "Verificar"),
                     t(
                         "Ověř adresu a šestimístný kód. Povol jen svůj telefon. Relace se ukončí při odchodu z nástroje.",
-                        "Match the address and six-digit code. Allow only your own phone. Leaving this tool stops the session.",
+                        "Confira o endereço e o código de seis dígitos. Permita só o seu celular. Sair da ferramenta encerra a sessão.",
                     ),
                 ),
                 (
                     "03",
-                    t("Použití", "Use"),
+                    t("Použití", "Usar"),
                     match mode {
                         "wifimic" | "wificam" => t(
                             "Klepni na Spustit a povol přístup v telefonu. Prohlížeč může vyžadovat důvěryhodný certifikát HTTPS.",
-                            "Tap Start and grant access on your phone. The browser may require a trusted HTTPS certificate.",
+                            "Toque em Iniciar e conceda acesso no celular. O navegador pode exigir um certificado HTTPS confiável.",
                         ),
                         "touchpad" => t(
                             "Klepnutí je levé tlačítko, podržení pravé. Page Up a Page Down ovládají prezentaci.",
-                            "Tap to left click or hold to right click. Use Page Up and Page Down to present slides.",
+                            "Toque para clique esquerdo ou segure para clique direito. Use Page Up e Page Down para passar slides.",
                         ),
                         "clipboard" => t(
                             "Po zkopírování na PC klepni v telefonu na Kopírovat. Pro opačný směr použij spodní pole.",
-                            "After copying on PC, tap Copy on the phone. Use the lower field for the other direction.",
+                            "Depois de copiar no PC, toque em Copiar no celular. Use o campo de baixo para o sentido inverso.",
                         ),
                         "second" => t(
                             "Otoč zařízení na šířku a klepni na Celá obrazovka.",
-                            "Turn your device sideways and tap Full screen.",
+                            "Vire o aparelho na horizontal e toque em Tela cheia.",
                         ),
                         _ => t(
                             "Nech stránku otevřenou. Hlasitost ovládej v telefonu.",
-                            "Keep the page open. Adjust the volume on your phone.",
+                            "Mantenha a página aberta. Ajuste o volume no celular.",
                         ),
                     },
                 ),

@@ -216,7 +216,7 @@ impl Keys {
 }
 fn tray_menu(en: bool) -> Result<Menu> {
     let labels = if en {
-        ["Open", "Save clip", "Screenshot", "Switch size", "Output", "Quit"]
+        ["Abrir", "Salvar clipe", "Captura de tela", "Alternar tamanho", "Resultados", "Sair"]
     } else {
         [
             "Otevřít",
@@ -347,7 +347,7 @@ impl Default for Prefs {
             .filter(|p| p.is_absolute() && p.is_dir())
             .unwrap_or_else(|| user_folder(false).join("QUANT"));
         Self {
-            en: false,
+            en: true,
             compact: true,
             check_updates: true,
             pinned: false,
@@ -572,7 +572,7 @@ impl App {
             app.notice = layout::tr(
                 app.p.en,
                 "Ikona v liště není dostupná. Křížek aplikaci ukončí.",
-                "Tray unavailable. Closing the window quits the app.",
+                "Bandeja indisponível. Fechar a janela encerra o app.",
             )
             .into()
         }
@@ -602,13 +602,13 @@ impl App {
                     s.status = if s.picking {
                         format!(
                             "{} · {}/100",
-                            layout::tr(en, "Výběr dokončen", "Selection finished"),
+                            layout::tr(en, "Výběr dokončen", "Seleção concluída"),
                             self.p.plan.points.len()
                         )
                     } else {
                         format!(
                             "{} · {}",
-                            layout::tr(en, "Hotové kroky", "Steps completed"),
+                            layout::tr(en, "Hotové kroky", "Passos concluídos"),
                             s.done
                         )
                     };
@@ -630,7 +630,7 @@ impl App {
                         self.success(layout::tr(
                             self.p.en,
                             "Uloženo do knihovny",
-                            "Saved to library",
+                            "Salvo na biblioteca",
                         ));
                     }
                     self.files.dirty = true;
@@ -644,7 +644,7 @@ impl App {
                         self.success(layout::tr(
                             self.p.en,
                             "Přesunuto do koše",
-                            "Moved to Recycle Bin",
+                            "Movido para a Lixeira",
                         ))
                     }
                 }
@@ -653,7 +653,7 @@ impl App {
                     self.paths = serde_json::from_value(v[0].clone()).unwrap_or_default();
                     self.notice = v[1].as_str().unwrap_or("").into();
                     if self.notice.is_empty() && !self.paths.is_empty() {
-                        self.success(layout::tr(self.p.en, "Hotovo", "Done"))
+                        self.success(layout::tr(self.p.en, "Hotovo", "Concluir"))
                     }
                     if self.p.reveal_result
                         && let Some(file) = self.paths.last()
@@ -713,7 +713,7 @@ impl eframe::App for App {
         } else if self.phone.sharing() {
             self.phone.activity(self.p.en)
         } else if self.busy || self.suite.working() {
-            layout::tr(self.p.en, "Zpracovávám…", "Processing…").into()
+            layout::tr(self.p.en, "Zpracovávám…", "Processando…").into()
         } else {
             String::new()
         };

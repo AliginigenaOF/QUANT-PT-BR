@@ -77,24 +77,24 @@ impl Still {
             &format!("{:.0}%", view.zoom * 100.),
             false,
         )
-        .on_hover_text(t("Zobrazit celý obrázek", "Fit image"))
+        .on_hover_text(t("Zobrazit celý obrázek", "Ajustar imagem"))
         .clicked();
         let plus = controls::choice(ui, cell(115., 32.), "+", false).clicked();
         let reset = controls::choice(
             ui,
             cell(153., (width - 153.) * 0.44),
-            t("Celý", "All"),
+            t("Celý", "Tudo"),
             false,
         )
-        .on_hover_text(t("Vybrat celý snímek", "Select entire image"))
+        .on_hover_text(t("Vybrat celý snímek", "Selecionar a imagem inteira"))
         .clicked();
         let open = controls::choice(
             ui,
             bar.with_min_x(bar.left() + 159. + (width - 153.) * 0.44),
             if large {
-                t("Hotovo", "Done")
+                t("Hotovo", "Concluir")
             } else {
-                t("Upravit", "Edit")
+                t("Upravit", "Editar")
             },
             true,
         )
@@ -268,8 +268,8 @@ impl Panel {
             let width=ui.available_width();
             let header=ui.allocate_space(vec2(width,28.)).1;
             let back=header.with_max_x(header.left()+78.);
-            cancel|=controls::choice(ui,back,t("Zrušit","Cancel"),false).clicked();
-            let hint=if width<620.{t("Kolečko přiblíží • Pravé tlačítko posouvá","Scroll to zoom • Right-drag to pan")}else{t("Kolečko přiblíží • Pravé tlačítko posouvá • Šipky posunou výběr o pixel","Scroll to zoom • Right-drag to pan • Arrow keys move the selection by 1 px")};
+            cancel|=controls::choice(ui,back,t("Zrušit","Cancelar"),false).clicked();
+            let hint=if width<620.{t("Kolečko přiblíží • Pravé tlačítko posouvá","Role para zoom • Botão direito arrasta")}else{t("Kolečko přiblíží • Pravé tlačítko posouvá • Šipky posunou výběr o pixel","Role para zoom • Botão direito arrasta • Setas movem a seleção em 1 px")};
             ui.painter().text(header.left_center()+vec2(90.,0.),Align2::LEFT_CENTER,hint,controls::font(12.,false),MUTED);
             let h=ui.available_height()-75.;
             done=still.select(ui,en,h,true);
@@ -278,7 +278,7 @@ impl Panel {
             let mut values=[r.left() as i32,r.top() as i32,r.width() as i32,r.height() as i32];
             let line=ui.allocate_space(vec2(width,32.)).1;
             let step=(width+6.)/4.;
-            for (i,key) in ["X","Y",t("Šířka","Width"),t("Výška","Height")].iter().enumerate(){
+            for (i,key) in ["X","Y",t("Šířka","Largura"),t("Výška","Altura")].iter().enumerate(){
                 let item=Rect::from_min_size(line.min+vec2(i as f32*step,0.),vec2(step-6.,32.));
                 ui.painter().text(item.left_center(),Align2::LEFT_CENTER,*key,controls::font(12.,true),MUTED);
                 let a=i%2;

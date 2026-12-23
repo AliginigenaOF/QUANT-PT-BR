@@ -617,7 +617,7 @@ impl App {
         if let Some([r, g, b]) = self.shot.color {
             self.success(&format!(
                 "#{r:02X}{g:02X}{b:02X} · {}",
-                tr(en, "Zkopírováno", "Copied")
+                tr(en, "Zkopírováno", "Copiado")
             ));
             return;
         }
@@ -630,36 +630,36 @@ impl App {
         });
         self.files.dirty = true;
         self.success(if self.shot.path.is_some() {
-            tr(en, "Snímek uložen", "Screenshot saved")
+            tr(en, "Snímek uložen", "Captura salva")
         } else {
-            tr(en, "Snímek zkopírován", "Screenshot copied")
+            tr(en, "Snímek zkopírován", "Captura copiada")
         });
     }
     pub fn shot_ui(&mut self, ui: &mut Ui) {
         let en = self.p.en;
         let t = |a, b| tr(en, a, b);
-        if layout::primary(ui, t("Vybrat oblast", "Select area")) {
+        if layout::primary(ui, t("Vybrat oblast", "Selecionar área")) {
             start(&self.a, Mode::Pick, true);
         }
-        if layout::action_cell(ui, t("Celá obrazovka", "Whole screen"), false) {
+        if layout::action_cell(ui, t("Celá obrazovka", "Tela inteira"), false) {
             start(&self.a, Mode::Screen, true);
         }
         controls::hint(
             ui,
             t(
                 "Táhni pro oblast, klikni na okno, Enter vezme celou obrazovku. C zkopíruje barvu pod kurzorem, Esc výběr zruší.",
-                "Drag an area, click a window, or press Enter for the whole screen. C copies the colour under the cursor. Esc cancels.",
+                "Arraste uma área, clique numa janela ou pressione Enter para a tela inteira. C copia a cor sob o cursor. Esc cancela.",
             ),
         );
         let s = &mut self.p.shot;
         controls::switch(
             ui,
             &mut s.copy,
-            t("Zkopírovat do schránky", "Copy to clipboard"),
+            t("Zkopírovat do schránky", "Copiar"),
         );
-        controls::switch(ui, &mut s.save, t("Uložit do knihovny", "Save to library"));
-        controls::number(ui, t("Odpočet (s)", "Delay (s)"), &mut s.delay, 0, 10);
-        self.key_row(ui, t("Zkratka", "Shortcut"), 4);
+        controls::switch(ui, &mut s.save, t("Uložit do knihovny", "Salvar na biblioteca"));
+        controls::number(ui, t("Odpočet (s)", "Atraso (s)"), &mut s.delay, 0, 10);
+        self.key_row(ui, t("Zkratka", "Atalho"), 4);
         if let Some([r, g, b]) = self.shot.color {
             let area = ui.allocate_space(vec2(ui.available_width(), 44.)).1;
             let swatch =
@@ -685,7 +685,7 @@ impl App {
                     MUTED,
                     path.file_name().unwrap_or_default().to_string_lossy(),
                 );
-                if layout::action_cell(ui, t("Ukázat ve složce", "Show in folder"), false)
+                if layout::action_cell(ui, t("Ukázat ve složce", "Mostrar na pasta"), false)
                     && let Err(e) = system::explore(&path, true)
                 {
                     self.notice = record::message(en, &e);

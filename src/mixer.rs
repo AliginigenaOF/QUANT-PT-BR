@@ -988,9 +988,9 @@ fn volume_row(
             ui,
             button,
             if m {
-                tr(en, "Zapnout", "Unmute")
+                tr(en, "Zapnout", "Ativar som")
             } else {
-                tr(en, "Ztlumit", "Mute")
+                tr(en, "Ztlumit", "Silenciar")
             },
             m,
         )
@@ -1055,7 +1055,7 @@ fn volume_row(
                 tr(
                     en,
                     "Zesílení je dostupné pro aktivní neztlumené aplikace.",
-                    "Boost is available for active, unmuted applications.",
+                    "O reforço está disponível para aplicativos ativos e com som.",
                 ),
             );
         }
@@ -1097,30 +1097,30 @@ impl App {
             let msg = match p.errors[i].as_str() {
                 "mic_changed" => t(
                     "Nastavení mikrofonu se změnilo. Zkontroluj hodnotu a potvrď ji znovu.",
-                    "Microphone settings changed. Check the value and reapply.",
+                    "As configurações do microfone mudaram. Confira o valor e aplique de novo.",
                 ),
                 "boost" => t(
                     "Zesílení aplikace selhalo. Zůstává hlasitost Windows.",
-                    "App boost unavailable. Windows volume remains active.",
+                    "Reforço do app indisponível. O volume do Windows continua ativo.",
                 ),
                 "overlap" => t(
                     "Nadřazený nebo podřízený proces už má zesílení.",
-                    "A parent or child process is already boosted.",
+                    "Um processo pai ou filho já está reforçado.",
                 ),
                 _ => t(
                     "Zvukové zařízení se nepodařilo nastavit.",
-                    "Could not access the audio device.",
+                    "Não foi possível acessar o dispositivo de áudio.",
                 ),
             };
             ui.colored_label(RED, msg).on_hover_text(&p.errors[i]);
-            if ui.button(t("Obnovit", "Refresh")).clicked() {
+            if ui.button(t("Obnovit", "Atualizar")).clicked() {
                 p.errors[i].clear();
                 p.last[i] = None;
             }
         }
         let v = &mut p.views[i];
         if v.devices.is_empty() {
-            ui.label(t("Načítám zvuková zařízení…", "Loading audio devices…"));
+            ui.label(t("Načítám zvuková zařízení…", "Carregando dispositivos de áudio…"));
             return;
         }
         let mut selected = v.id.clone();
@@ -1135,9 +1135,9 @@ impl App {
             area,
             "device",
             if mic {
-                t("Mikrofon", "Microphone")
+                t("Mikrofon", "Microfone")
             } else {
-                t("Výstup", "Output")
+                t("Výstup", "Saída")
             },
             &mut selected,
             &v.devices,
@@ -1158,7 +1158,7 @@ impl App {
                 ui,
                 "mic-mode",
                 &mut playback.tab,
-                &[t("Hlasitost", "Levels"), t("Odposlech", "Listen")],
+                &[t("Hlasitost", "Volumes"), t("Odposlech", "Ouvir")],
             );
             ui.add_space(if controls::compact(ui) { 7. } else { 10. });
             let extra = self.p.mic_extra.get(&v.id).copied().unwrap_or_default();
@@ -1170,7 +1170,7 @@ impl App {
                 let (changed, mute) = volume_row(
                     ui,
                     "input",
-                    t("Vstup Windows", "Windows input"),
+                    t("Vstup Windows", "Entrada do Windows"),
                     &mut r.level,
                     Scale::Windows,
                     Some(r.muted),
@@ -1204,7 +1204,7 @@ impl App {
             if volume_row(
                 ui,
                 "record-gain",
-                t("Jen záznamy QUANT", "QUANT recordings only"),
+                t("Jen záznamy QUANT", "Só gravações do QUANT"),
                 &mut gain,
                 Scale::Boost(true),
                 None,
@@ -1220,19 +1220,19 @@ impl App {
                 ui,
                 t(
                     "Dolní posuvník platí pro mikrofon vybraný v Nahrávání → Zvuk. Nezapíná snímání. Dvojklik vrátí 100 %.",
-                    "The last slider affects the mic in Recording → Audio. It does not enable recording. Double-click for 100%.",
+                    "O último controle afeta o microfone em Gravação → Áudio. Ele não ativa a gravação. Clique duplo volta a 100%.",
                 ),
             );
         } else {
             ui.horizontal(|ui| {
                 ui.spacing_mut().item_spacing.x = 18.;
                 ui.colored_label(green(), "Windows  0–100 %");
-                ui.colored_label(GOLD, t("Zesílení  101–200 %", "Boost  101–200 %"));
+                ui.colored_label(GOLD, t("Zesílení  101–200 %", "Reforço  101–200 %"));
             });
             controls::switch(
                 ui,
                 &mut p.only_active,
-                t("Jen aktivní aplikace", "Only active apps"),
+                t("Jen aktivní aplikace", "Só apps ativos"),
             );
             let mut shown = 0;
             for r in &mut v.rows {
@@ -1241,7 +1241,7 @@ impl App {
                 }
                 shown += 1;
                 let name = if r.pid == 0 {
-                    t("Systémové zvuky", "System sounds").to_owned()
+                    t("Systémové zvuky", "Sons do sistema").to_owned()
                 } else {
                     format!("{}  ·  {}", r.name, r.pid)
                 };
@@ -1266,14 +1266,14 @@ impl App {
             if shown == 0 {
                 ui.label(t(
                     "Spusť v aplikaci zvuk nebo vyber jiný výstup.",
-                    "Play audio in an app or select another output.",
+                    "Toque áudio em um app ou selecione outra saída.",
                 ));
             }
             controls::hint(
                 ui,
                 t(
                     "Bílá čárka značí 100 %. Dvojklik vrátí 100 %. Nad limit QUANT přimíchá zvuk aktivního procesu a jeho podprocesů. Může vzniknout krátká ozvěna. Ztlumení nebo změna výstupu zesílení vypne.",
-                    "The white mark is 100%. Double-click to reset. Boost adds audio from the active process and its children and may cause a short echo. Muting or switching outputs stops it.",
+                    "A marca branca é 100%. Clique duplo redefine. O reforço soma o áudio do processo ativo e de seus filhos e pode causar um leve eco. Silenciar ou trocar a saída o interrompe.",
                 ),
             );
         }
@@ -1417,7 +1417,7 @@ impl Playback {
                 RED,
                 t(
                     "Připoj sluchátka nebo reproduktory.",
-                    "Connect headphones or speakers.",
+                    "Conecte fones ou caixas de som.",
                 ),
             );
             return;
@@ -1438,7 +1438,7 @@ impl Playback {
                     format!(
                         "QUANT +{} dB  ·  {}",
                         db_text(extra),
-                        t("Začni potichu", "Start at low volume")
+                        t("Začni potichu", "Comece com volume baixo")
                     ),
                 );
             }
@@ -1448,7 +1448,7 @@ impl Playback {
                 ui,
                 area,
                 "listen-device",
-                t("Přehrát do", "Listen on"),
+                t("Přehrát do", "Ouvir em"),
                 &mut self.output,
                 &v.outputs,
             );
@@ -1459,7 +1459,7 @@ impl Playback {
             volume_row(
                 ui,
                 "listen-volume",
-                t("Hlasitost odposlechu", "Listening volume"),
+                t("Hlasitost odposlechu", "Volume de retorno"),
                 &mut self.volume,
                 Scale::Listen,
                 None,
@@ -1470,9 +1470,9 @@ impl Playback {
         }
         let listening = self.monitor.is_some();
         let label = if listening {
-            t("Vypnout odposlech", "Stop listening")
+            t("Vypnout odposlech", "Parar de ouvir")
         } else {
-            t("Poslechnout se", "Listen to myself")
+            t("Poslechnout se", "Ouvir a mim mesmo")
         };
         let area = ui.allocate_space(vec2(ui.available_width(), h)).1;
         let button = if listening {
@@ -1533,7 +1533,7 @@ impl Playback {
                     GOLD,
                     t(
                         "Nejdřív zapni mikrofon na kartě Hlasitost.",
-                        "Unmute the microphone in Levels first.",
+                        "Ative o som do microfone em Volumes primeiro.",
                     ),
                 );
             }
@@ -1542,7 +1542,7 @@ impl Playback {
                     RED,
                     t(
                         "Odposlech se nezdařil. Zkontroluj zařízení a přístup k mikrofonu.",
-                        "Check your devices and microphone permissions.",
+                        "Verifique os dispositivos e a permissão do microfone.",
                     ),
                 );
             }
@@ -1552,7 +1552,7 @@ impl Playback {
                 ui,
                 t(
                     "Použij sluchátka. Zvuk můžeš ladit i na kartě Hlasitost. Při záznamu zvuku PC bude hlas i v klipu.",
-                    "Use headphones. Adjust gain in Levels while listening. PC audio recordings may include your voice.",
+                    "Use fones. Ajuste o ganho em Volumes enquanto ouve. Gravações do áudio do PC podem incluir sua voz.",
                 ),
             );
         }
@@ -1671,11 +1671,11 @@ fn boost_ui(
     ui.painter().text(
         head.left_center(),
         Align2::LEFT_CENTER,
-        t("Zesílení mikrofonu", "Microphone boost"),
+        t("Zesílení mikrofonu", "Reforço do microfone"),
         f.clone(),
         GOLD,
     );
-    let now = format!("{}  {} dB", t("Nyní", "Now"), db_text(current.total()));
+    let now = format!("{}  {} dB", t("Nyní", "Agora"), db_text(current.total()));
     ui.painter()
         .text(head.right_center(), Align2::RIGHT_CENTER, now, f, TEXT);
     let row = ui.allocate_space(vec2(width, h)).1;
@@ -1800,7 +1800,7 @@ fn boost_ui(
     let clicked = controls::button(
         &mut action_ui,
         button,
-        if busy { "…" } else { t("Použít", "Apply") },
+        if busy { "…" } else { t("Použít", "Aplicar") },
         can_apply,
         true,
     )
@@ -1810,7 +1810,7 @@ fn boost_ui(
         None => (
             format!(
                 "{} {limits}",
-                t("Zadej hodnotu v rozsahu", "Enter a value in the range")
+                t("Zadej hodnotu v rozsahu", "Digite um valor no intervalo")
             ),
             RED,
         ),
@@ -1829,7 +1829,7 @@ fn boost_ui(
         Some(p)
             if p.changed() || p.windows != p.base || (want.unwrap() - p.gain()).abs() > 0.005 =>
         {
-            let mut line = format!("{} {} dB", t("Výsledek", "Result"), db_text(p.gain()));
+            let mut line = format!("{} {} dB", t("Výsledek", "Resultado"), db_text(p.gain()));
             if p.windows != p.base || p.windows != current.windows {
                 line = format!(
                     "{} dB  −  {} dB (Windows)  =  {} dB",
@@ -1855,9 +1855,9 @@ fn boost_ui(
             .color(color),
     );
     if plan.is_some_and(|p| p.extra > 0.) {
-        ui.label(RichText::new(t("Nad limit jen pro odposlech a záznamy QUANT. Vysoké hodnoty zkreslují zvuk.","Extra gain only affects QUANT monitoring and recordings. High values distort audio.")).color(GOLD).font(font(if small{12.}else{13.},false)));
+        ui.label(RichText::new(t("Nad limit jen pro odposlech a záznamy QUANT. Vysoké hodnoty zkreslují zvuk.","O ganho extra só afeta o retorno e as gravações do QUANT. Valores altos distorcem o áudio.")).color(GOLD).font(font(if small{12.}else{13.},false)));
     } else if plan.is_some() && current.extra == 0. && draft.is_none() {
-        ui.label(RichText::new(t("Vyšší číslo napiš do pole. Nad limit Windows platí jen v QUANT.","Type a higher value in the box. Boost above the Windows limit only applies in QUANT.")).color(MUTED).font(font(if small{12.}else{13.},false)));
+        ui.label(RichText::new(t("Vyšší číslo napiš do pole. Nad limit Windows platí jen v QUANT.","Digite um valor maior na caixa. Reforço acima do limite do Windows só vale no QUANT.")).color(MUTED).font(font(if small{12.}else{13.},false)));
     }
     if can_apply && clicked { plan } else { None }
 }

@@ -279,12 +279,12 @@ impl Panel {
             }
         }
         if real && self.inputs.is_empty() {
-            ui.colored_label(MUTED, t("Mikrofon nenalezen", "No microphone detected"));
+            ui.colored_label(MUTED, t("Mikrofon nenalezen", "Nenhum microfone detectado"));
         }
         let r = ui.allocate_space(vec2(width, 32.)).1;
         let before = settings.mic.clone();
         controls::combo(ui, r.with_max_x(r.right() - 84.), "narration-mic", "", &mut settings.mic, &self.inputs);
-        if controls::choice(ui, r.with_min_x(r.right() - 78.), t("Obnovit", "Refresh"), false).clicked() {
+        if controls::choice(ui, r.with_min_x(r.right() - 78.), t("Obnovit", "Atualizar"), false).clicked() {
             self.devices = None;
         }
         let recording = self.recording();
@@ -328,38 +328,38 @@ impl Panel {
                     settings.low_cut = true;
                     settings.leveler = true;
                     let quiet = if gain >= 30. {
-                        t(" Mikrofon je velmi tichý, zvyš ho v nástroji Mikrofon.", " The microphone is very quiet. Raise it in the Microphone tool.")
+                        t(" Mikrofon je velmi tichý, zvyš ho v nástroji Mikrofon.", " O microfone está muito baixo. Aumente na ferramenta Microfone.")
                     } else {
                         ""
                     };
                     if en {
-                        format!("Voice {voice:.0} dB, noise {noise:.0} dB. Gain set to {gain:+.1} dB.{quiet}")
+                        format!("Voz {voice:.0} dB, ruído {noise:.0} dB. Ganho ajustado para {gain:+.1} dB.{quiet}")
                     } else {
                         format!("Hlas {voice:.0} dB, šum {noise:.0} dB. Zesílení {gain:+.1} dB.{quiet}")
                     }
                 }
-                None => t("Hlas nebyl slyšet. Mluv normálně blíž k mikrofonu a zkus to znovu.", "No clear voice detected. Speak normally closer to the microphone and try again.").into(),
+                None => t("Hlas nebyl slyšet. Mluv normálně blíž k mikrofonu a zkus to znovu.", "Nenhuma voz clara detectada. Fale normalmente, mais perto do microfone, e tente de novo.").into(),
             };
         }
         meter(ui, self.level, clipped, en);
         ui.horizontal(|ui| {
-            ui.label(t("Zesílení", "Gain"));
+            ui.label(t("Zesílení", "Ganho"));
             ui.add(Slider::new(&mut settings.gain, -20.0..=30.0).step_by(0.5).suffix(" dB"));
         });
         ui.horizontal_wrapped(|ui| {
-            controls::checkbox(ui, &mut settings.denoise, t("Potlačit šum", "Noise removal"));
-            controls::checkbox(ui, &mut settings.low_cut, t("Odstranit hučení", "Low cut"));
-            controls::checkbox(ui, &mut settings.leveler, t("Vyrovnat hlasitost", "Leveler"));
+            controls::checkbox(ui, &mut settings.denoise, t("Potlačit šum", "Redução de ruído"));
+            controls::checkbox(ui, &mut settings.low_cut, t("Odstranit hučení", "Corte de graves"));
+            controls::checkbox(ui, &mut settings.leveler, t("Vyrovnat hlasitost", "Nivelador"));
         });
         let half = (width - 6.) / 2.;
         let r = ui.allocate_space(vec2(width, 34.)).1;
         let tune_rect = r.with_max_x(r.left() + half);
         if let Some(m) = self.measuring {
             let left = (MEASURE_SECS - m.elapsed().as_secs_f32()).ceil().max(1.);
-            controls::choice(ui, tune_rect, &format!("{} · {left:.0} s", t("Mluv normálně", "Speak normally")), true);
+            controls::choice(ui, tune_rect, &format!("{} · {left:.0} s", t("Mluv normálně", "Fale normalmente")), true);
         } else if ui
             .add_enabled_ui(self.worker.is_some() && !recording, |ui| {
-                controls::choice(ui, tune_rect, t("Doladit automaticky", "Auto-tune"), false)
+                controls::choice(ui, tune_rect, t("Doladit automaticky", "Autoajuste"), false)
             })
             .inner
             .clicked()
@@ -371,9 +371,9 @@ impl Panel {
         }
         let rec_rect = r.with_min_x(r.right() - half);
         let label = if recording {
-            format!("{} · {}", t("Zastavit", "Stop"), overlay::elapsed(elapsed as u64))
+            format!("{} · {}", t("Zastavit", "Parar"), overlay::elapsed(elapsed as u64))
         } else {
-            t("Nahrát", "Record").to_owned()
+            t("Nahrát", "Gravar").to_owned()
         };
         if ui
             .add_enabled_ui(self.worker.is_some() && self.measuring.is_none(), |ui| {
@@ -400,27 +400,27 @@ impl Panel {
             }
         }
         if !self.message.is_empty() {
-            ui.colored_label(if self.message.contains("dB") || self.message.contains("koš") || self.message.contains("Recycle") { green() } else { RED }, &self.message);
+            ui.colored_label(if self.message.contains("dB") || self.message.contains("koš") || self.message.contains("Lixeira") { green() } else { RED }, &self.message);
         }
         if let Some(path) = self.last.clone() {
             ui.horizontal_wrapped(|ui| {
                 ui.colored_label(MUTED, path.file_name().unwrap_or_default().to_string_lossy());
-                if ui.button(t("Přehrát", "Play")).clicked() {
+                if ui.button(t("Přehrát", "Reproduzir")).clicked() {
                     let _ = system::explore(&path, false);
                 }
-                if ui.button(t("Ve složce", "Show in folder")).clicked() {
+                if ui.button(t("Ve složce", "Mostrar na pasta")).clicked() {
                     let _ = system::explore(&path, true);
                 }
                 // Goes to the Recycle Bin, so a wrong click can be undone there.
                 if ui
-                    .button(RichText::new(t("Smazat", "Delete")).color(RED))
-                    .on_hover_text(t("Přesune záznam do koše.", "Moves the take to the Recycle Bin."))
+                    .button(RichText::new(t("Smazat", "Excluir")).color(RED))
+                    .on_hover_text(t("Přesune záznam do koše.", "Move a gravação para a Lixeira."))
                     .clicked()
                 {
                     match system::trash(&path) {
                         Ok(()) => {
                             self.last = None;
-                            self.message = t("Záznam je v koši.", "The take is in the Recycle Bin.").into();
+                            self.message = t("Záznam je v koši.", "A gravação está na Lixeira.").into();
                         }
                         Err(e) => self.message = e,
                     }
@@ -431,7 +431,7 @@ impl Panel {
             ui,
             t(
                 "Mluv normálně. Ukazatel má končit v zelené zóně, červená znamená přebuzení. WAV 48 kHz vlož rovnou do střihu.",
-                "Speak normally. The meter should end in the green zone, red means clipping. Drop the 48 kHz WAV straight into your editor.",
+                "Fale normalmente. O medidor deve terminar no verde; vermelho significa distorção. Leve o WAV de 48 kHz direto para o editor.",
             ),
         );
     }
@@ -457,7 +457,7 @@ fn meter(ui: &mut Ui, level: f32, clipped: bool, en: bool) {
     p.rect_filled(Rect::from_x_y_ranges(r.left()..=x(d), r.y_range()), 5, color);
     p.rect_stroke(r, 5, Stroke::new(1_f32, LINE), StrokeKind::Inside);
     let text = if clipped {
-        tr(en, "Přebuzeno", "Clipping").to_owned()
+        tr(en, "Přebuzeno", "Clipes").to_owned()
     } else {
         format!("{:.0} dB", d.max(-60.))
     };

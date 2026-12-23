@@ -40,7 +40,7 @@ body:has(#deck:not([hidden])){background:radial-gradient(ellipse at 30% 0%,#1527
 const api='__API__',mode='__MODE__', el=id=>document.getElementById(id), t=(cs,en)=>document.documentElement.lang==='en'?en:cs;
 const statusLine=s=>el('status').textContent=s;
 el('title').textContent=({deck:'QUANT Deck',portal:'QUANT Portal',speaker:'Wi-Fi Speaker',touchpad:'Remote Touchpad',clipboard:'Universal Clipboard',second:'Virtual Display',wificam:'Virtual Camera',wifimic:'Virtual Microphone'})[mode];
-el('end').textContent=t('Odpojit','Disconnect');
+el('end').textContent=t('Odpojit','Desconectar');
 const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
 let alive=true,stream,audio,processor,front=false,live=false,seqMedia=0,resolution=960;
 let browser='';
@@ -55,15 +55,15 @@ async function request(action,body,extra={}){
 }
 function halt(){
   live=false;
-  if(alive)statusLine(t('Pozastaveno','Paused'));
+  if(alive)statusLine(t('Pozastaveno','Pausado'));
   if(stream)stream.getTracks().forEach(x=>x.stop());
   if(processor)processor.disconnect();if(audio)audio.close().catch(()=>{});
-  stream=audio=processor=null;el('camera').srcObject=null;el('run').textContent=t('Spustit','Start');
+  stream=audio=processor=null;el('camera').srcObject=null;el('run').textContent=t('Spustit','Iniciar');
 }
 function end(){
   if(!alive)return;
   alive=false;halt();el('main').hidden=true;el('end').disabled=true;el('code').textContent='';
-  el('text').value='';el('display').removeAttribute('src');statusLine(location.pathname.startsWith('/open/')?t('Odpojeno. Spusť párování v QUANT a obnov stránku.','Disconnected. Start pairing in QUANT and reload.'):t('Odpojeno. Vytvoř nový QR kód v QUANT.','Disconnected. Create a new code in QUANT.'));
+  el('text').value='';el('display').removeAttribute('src');statusLine(location.pathname.startsWith('/open/')?t('Odpojeno. Spusť párování v QUANT a obnov stránku.','Desconectado. Inicie o pareamento no QUANT e recarregue.'):t('Odpojeno. Vytvoř nový QR kód v QUANT.','Desconectado. Crie um novo QR no QUANT.'));
 }
 el('end').onclick=()=>{request('bye').catch(()=>{});end()};
 addEventListener('pagehide',()=>{if(alive)fetch(api+'bye',{method:'POST',headers:{'X-QUANT':id},keepalive:true}).catch(()=>{});end()});
@@ -71,11 +71,11 @@ async function connect(){
   while(alive){
     const result=await (await request('pair',undefined,{'X-Device':browser})).text();
     if(result==='ok')break;
-    statusLine(t('Ověř tento kód na PC a povol připojení.','Match this code on your PC and allow the connection.'));
+    statusLine(t('Ověř tento kód na PC a povol připojení.','Confira este código no PC e permita a conexão.'));
     el('code').textContent=result;await pause(800)
   }
   if(!alive)return;
-  el('code').textContent='';statusLine(t('Připojeno · Nech stránku otevřenou.','Connected · Keep this page open.'));
+  el('code').textContent='';statusLine(t('Připojeno · Nech stránku otevřenou.','Conectado · Mantenha a página aberta.'));
   for(const s of document.querySelectorAll('section'))s.hidden=s.id!==(mode.startsWith('wifi')?'media':mode);
   el('main').hidden=false;
   if(mode==='portal'){
@@ -101,7 +101,7 @@ async function connect(){
             b.onclick=async()=>{
               b.disabled=true;
               try{await request('put',JSON.stringify({page:data.page,slot}));navigator.vibrate?.(18)}
-              catch{el('feedback').textContent=t('Zkus to znovu','Try again')}
+              catch{el('feedback').textContent=t('Zkus to znovu','Tentar de novo')}
               await pause(260);b.disabled=false
             };
             el('keys').append(b)
@@ -121,12 +121,12 @@ async function connect(){
     else{if(r.status===200){const url=URL.createObjectURL(await r.blob()),img=el('display');URL.revokeObjectURL(img.src);img.src=url}await pause(100)}
   }
 }
-el('copy').textContent=t('Kopírovat v telefonu','Copy on phone');
-el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('text').value);statusLine(t('Zkopírováno','Copied'))}catch{el('text').select();statusLine(t('Použij Kopírovat','Choose Copy'))}};
-el('send').textContent=t('Do schránky PC','Send to PC clipboard');
-el('paste').placeholder=t('Vlož text do tohoto pole','Paste text here');
+el('copy').textContent=t('Kopírovat v telefonu','Copiar no celular');
+el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('text').value);statusLine(t('Zkopírováno','Copiado'))}catch{el('text').select();statusLine(t('Použij Kopírovat','Escolha Copiar'))}};
+el('send').textContent=t('Do schránky PC','Enviar à área de transferência do PC');
+el('paste').placeholder=t('Vlož text do tohoto pole','Cole o texto aqui');
 el('send').onclick=()=>request('put',el('paste').value).then(()=>{el('paste').value=''}).catch(end);
-el('full').textContent=t('Celá obrazovka','Full screen');
+el('full').textContent=t('Celá obrazovka','Tela cheia');
 el('full').onclick=()=>{const img=el('display');if(img.requestFullscreen)img.requestFullscreen();else img.style='position:fixed;inset:0;height:100%;max-height:100%;z-index:5'};
 el('display').onclick=()=>el('display').removeAttribute('style');
 let seq=Promise.resolve(),dx=0,dy=0,start,x,y,dist,moving=false;
@@ -137,9 +137,9 @@ pad.onpointermove=e=>{if(!pad.hasPointerCapture(e.pointerId))return;dist+=Math.a
 if(mode==='touchpad')setInterval(()=>{if(!alive||moving||!(dx||dy))return;moving=true;input('move',{x:Math.round(dx),y:Math.round(dy)}).finally(()=>moving=false);dx=dy=0},20);
 pad.onpointerup=()=>{if(dist<7)input(Date.now()-start>500?'right':'left')};
 for(const b of document.querySelectorAll('[data-k]'))b.onclick=()=>input(b.dataset.k);
-el('type').placeholder=t('Text pro aktivní okno na PC','Text for the active PC window');
+el('type').placeholder=t('Text pro aktivní okno na PC','Texto para a janela ativa do PC');
 el('type').onkeydown=e=>{if(e.key==='Backspace'&&!el('type').value){e.preventDefault();input('erase')}};
-el('erase').title=t('Smazat na PC','Backspace on PC');
+el('erase').title=t('Smazat na PC','Apagar no PC');
 let repeat,hold;
 el('erase').style.touchAction='none';
 el('erase').onpointerdown=e=>{
@@ -148,11 +148,11 @@ el('erase').onpointerdown=e=>{
 };
 el('erase').onlostpointercapture=()=>{clearTimeout(hold);clearInterval(repeat)};
 el('erase').oncontextmenu=e=>e.preventDefault();
-el('typeSend').textContent=t('Napsat na PC','Type on PC');
+el('typeSend').textContent=t('Napsat na PC','Digitar no PC');
 el('typeSend').onclick=()=>{input('text',{text:el('type').value});el('type').value=''};
-el('listen').textContent=t('Přehrát','Play');
+el('listen').textContent=t('Přehrát','Reproduzir');
 el('listen').onclick=async()=>{
-  if(audio){halt();el('listen').textContent=t('Přehrát','Play');return}
+  if(audio){halt();el('listen').textContent=t('Přehrát','Reproduzir');return}
   try{
     const ac=audio=new AudioContext();await ac.resume();let next=0;
     el('listen').textContent='Stop';
@@ -192,19 +192,19 @@ for(const button of document.querySelectorAll('[data-size]'))button.onclick=()=>
   resolution=Number(button.dataset.size);rememberCamera();
   for(const x of document.querySelectorAll('[data-size]'))x.classList.toggle('primary',x===button);
   if(live){halt();begin()}
-};el('flip').textContent=t('Otočit kameru','Flip camera');
-el('flip').onclick=()=>{front=!front;rememberCamera();if(live){halt();begin()}else statusLine(front?t('Přední','Front'):t('Zadní','Rear'))};
-el('run').textContent=t('Spustit','Start');
+};el('flip').textContent=t('Otočit kameru','Virar câmera');
+el('flip').onclick=()=>{front=!front;rememberCamera();if(live){halt();begin()}else statusLine(front?t('Přední','Frontal'):t('Zadní','Traseira'))};
+el('run').textContent=t('Spustit','Iniciar');
 el('run').onclick=()=>{if(live){halt();if(cam)request('clear',undefined,{'X-Sequence':String(++seqMedia)}).catch(end)}else begin()};
 async function begin(){
   el('run').disabled=true;
   try{
-    if(!navigator.mediaDevices?.getUserMedia)throw Error(t('Je nutné důvěryhodné HTTPS.','Trusted HTTPS required.'));
+    if(!navigator.mediaDevices?.getUserMedia)throw Error(t('Je nutné důvěryhodné HTTPS.','É necessário HTTPS confiável.'));
     if(!cam){audio=new AudioContext({sampleRate:48000});await audio.resume()}
     const current=await navigator.mediaDevices.getUserMedia(cam?{video:{facingMode:front?'user':'environment',width:{ideal:resolution},height:{ideal:Math.round(resolution*9/16)},frameRate:{ideal:30,max:30}}}:{audio:{channelCount:1,echoCancellation:true,noiseSuppression:true}});
     if(!alive){current.getTracks().forEach(x=>x.stop());return}
     stream=current;live=true;el('run').textContent='Stop';el('run').disabled=false;
-    statusLine(t('Vysílám do PC','Streaming to PC'));
+    statusLine(t('Vysílám do PC','Transmitindo ao PC'));
     if(cam){
       video.srcObject=stream;await video.play();
       const c=document.createElement('canvas'),g=c.getContext('2d');
@@ -267,7 +267,7 @@ async function begin(){
       }
       source.connect(processor);processor.connect(ac.destination)
     }
-  }catch(e){halt();statusLine(t('Přístup selhal · ','Access failed · ')+e.message)}
+  }catch(e){halt();statusLine(t('Přístup selhal · ','Falha no acesso · ')+e.message)}
   finally{el('run').disabled=false}
 }
 connect().catch(end)

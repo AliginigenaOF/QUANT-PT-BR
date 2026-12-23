@@ -494,15 +494,15 @@ impl App {
             let label = if recording {
                 format!("REC  {}", overlay::elapsed(state.elapsed))
             } else if state.saving > 0 {
-                tr(en, "Ukládám…", "Saving…").into()
+                tr(en, "Ukládám…", "Salvando…").into()
             } else if state.sleeping {
-                tr(en, "Klipy · čekám", "Clips · idle").into()
+                tr(en, "Klipy · čekám", "Clipes · parado").into()
             } else if !state.ready {
-                tr(en, "Klipy · start", "Clips · starting").into()
+                tr(en, "Klipy · start", "Clipes · iniciando").into()
             } else {
                 format!(
                     "{}  ·  {} s",
-                    tr(en, "Klipy", "Clips"),
+                    tr(en, "Klipy", "Clipes"),
                     self.p.record.seconds
                 )
             };
@@ -534,7 +534,7 @@ impl App {
                 line,
                 accent,
             );
-            controls::tooltip(&status, tr(en, "Aktivita", "Activity"));
+            controls::tooltip(&status, tr(en, "Aktivita", "Atividade"));
             if status.clicked() {
                 self.go("settings");
                 self.record.status_page = true;
@@ -639,13 +639,13 @@ impl App {
     fn header(&mut self, ui: &mut Ui, r: Rect) {
         let en = self.p.en;
         let head = match self.page.as_str() {
-            "tools" => tr(en, "Nástroje", "Tools"),
-            "favorites" => tr(en, "Oblíbené", "Favorites"),
-            "settings" => tr(en, "Nastavení", "Settings"),
-            "report" => tr(en, "Nahlásit chybu", "Report issue"),
-            "library" => tr(en, "Knihovna", "Library"),
-            "capture" => tr(en, "Nahrávání", "Recording"),
-            "clipping" => tr(en, "Klipování", "Clipping"),
+            "tools" => tr(en, "Nástroje", "Ferramentas"),
+            "favorites" => tr(en, "Oblíbené", "Favoritos"),
+            "settings" => tr(en, "Nastavení", "Configurações"),
+            "report" => tr(en, "Nahlásit chybu", "Reportar problema"),
+            "library" => tr(en, "Knihovna", "Biblioteca"),
+            "capture" => tr(en, "Nahrávání", "Gravação"),
+            "clipping" => tr(en, "Klipování", "Clipes"),
             _ => self.items[self.selected]["title"].as_str().unwrap(),
         }
         .to_owned();
@@ -776,9 +776,9 @@ impl App {
                     ui.painter(),
                     rect.left_center() + vec2(if small { 28. } else { 32. }, 0.),
                     if self.p.compact {
-                        tr(en, "Velké okno", "Expand")
+                        tr(en, "Velké okno", "Expandir")
                     } else {
-                        tr(en, "Malé menu", "Compact")
+                        tr(en, "Malé menu", "Compacto")
                     },
                     12.,
                     fg,
@@ -788,7 +788,7 @@ impl App {
                 text(
                     ui.painter(),
                     rect.left_center() + vec2(32., 0.),
-                    tr(en, "Hledat", "Search"),
+                    tr(en, "Hledat", "Buscar"),
                     12.,
                     fg,
                     false,
@@ -886,7 +886,7 @@ impl App {
                 .text_color(TEXT)
                 .font(font(if small { 13. } else { 14. }, false))
                 .hint_text(
-                    RichText::new(tr(en, "Hledat nástroj…", "Search tools…"))
+                    RichText::new(tr(en, "Hledat nástroj…", "Buscar ferramentas…"))
                         .color(Color32::from_rgb(137, 137, 148)),
                 )
                 .desired_width(edit_rect.width())
@@ -964,7 +964,7 @@ impl App {
         let headings = !small && ui.available_height() > 385.;
         if headings {
             ui.label(
-                RichText::new(tr(en, "Vyber službu", "Choose a platform")).font(font(16., true)),
+                RichText::new(tr(en, "Vyber službu", "Escolha a plataforma")).font(font(16., true)),
             );
         }
         let area = ui
@@ -1050,7 +1050,7 @@ impl App {
         ui.add_space(if small { 5. } else { 10. });
         if headings {
             ui.label(
-                RichText::new(tr(en, "Vyber formát", "Choose a format")).font(font(16., true)),
+                RichText::new(tr(en, "Vyber formát", "Escolha o formato")).font(font(16., true)),
             );
         }
     }
@@ -1073,11 +1073,11 @@ impl App {
                 "cats",
                 &mut self.p.category,
                 &[
-                    tr(en, "Vše", "All"),
+                    tr(en, "Vše", "Tudo"),
                     "Online",
-                    tr(en, "Média", "Media"),
-                    tr(en, "Obrázky", "Images"),
-                    tr(en, "Další", "Other"),
+                    tr(en, "Média", "Mídia"),
+                    tr(en, "Obrázky", "Imagens"),
+                    tr(en, "Další", "Outros"),
                 ],
             ) {
                 self.p.group = 0;
@@ -1095,11 +1095,11 @@ impl App {
                 ("dailymotion", "Dailymotion"),
                 ("twitter", "X (Twitter)"),
             ],
-            2 => &[("video", "Video"), ("audio", tr(en, "Zvuk", "Audio"))],
+            2 => &[("video", "Video"), ("audio", tr(en, "Zvuk", "Áudio"))],
             4 => &[
-                ("utils", tr(en, "Pomůcky", "Utilities")),
+                ("utils", tr(en, "Pomůcky", "Utilitários")),
                 ("text", "Text"),
-                ("time", tr(en, "Čas a los", "Time & draw")),
+                ("time", tr(en, "Čas a los", "Tempo e sorteio")),
             ],
             _ => &[],
         };
@@ -1319,11 +1319,11 @@ impl App {
                         .animate_bool(report.id.with("hover"), report.hovered());
                     let flagged = self.p.notes.contains_key(id);
                     let tip = if flagged {
-                        tr(en, "Upravit poznámku", "Edit private note")
+                        tr(en, "Upravit poznámku", "Editar nota privada")
                     } else if bad {
-                        tr(en, "Chybí součást nástroje", "Missing tool component")
+                        tr(en, "Chybí součást nástroje", "Componente ausente")
                     } else {
-                        tr(en, "Nahlásit chybu", "Report issue")
+                        tr(en, "Nahlásit chybu", "Reportar problema")
                     };
                     controls::tooltip(&report, tip);
                     report.widget_info(|| {
@@ -1442,9 +1442,9 @@ impl App {
                         let hidden = self.p.look.hidden.contains(id);
                         if ui
                             .button(if hidden {
-                                tr(en, "Zobrazit v nabídce", "Show in the menu")
+                                tr(en, "Zobrazit v nabídce", "Mostrar no menu")
                             } else {
-                                tr(en, "Skrýt z nabídky", "Hide from the menu")
+                                tr(en, "Skrýt z nabídky", "Ocultar do menu")
                             })
                             .clicked()
                         {
@@ -1465,20 +1465,20 @@ impl App {
                                 tr(
                                     en,
                                     "Oblíbené nástroje přidáš hvězdičkou.",
-                                    "Use the star to add favorites.",
+                                    "Use a estrela para favoritar.",
                                 )
                             } else {
                                 tr(
                                     en,
                                     "Žádný nástroj neodpovídá hledání.",
-                                    "No matching tools.",
+                                    "Nenhuma ferramenta encontrada.",
                                 )
                             })
                             .color(MUTED),
                         );
                         if self.searching
                             && ui
-                                .button(tr(en, "Vymazat hledání", "Clear search"))
+                                .button(tr(en, "Vymazat hledání", "Limpar busca"))
                                 .clicked()
                         {
                             self.search.clear();

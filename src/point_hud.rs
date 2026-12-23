@@ -113,7 +113,7 @@ impl Hud {
                 (false, true) => "F7 Add",
                 (false, false) => "F7 Přidat",
             };
-            let end = if en { "F6 Done" } else { "F6 Konec" };
+            let end = if en { "F6 Concluir" } else { "F6 Konec" };
             let text: Vec<u16> = format!(
                 "{label}   ·   {count}/100   ·   {}, {}   ·   {end}",
                 p.x, p.y

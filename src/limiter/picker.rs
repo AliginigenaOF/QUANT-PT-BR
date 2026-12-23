@@ -86,7 +86,7 @@ impl Picker {
                 tr(
                     en,
                     "Měření vyžaduje souhlas správce.",
-                    "Measurement requires administrator approval.",
+                    "A medição exige aprovação de administrador.",
                 )
                 .into(),
             );
@@ -126,7 +126,7 @@ impl Picker {
                     tr(
                         en,
                         "Windows měření ukončil. Zkus ho znovu zapnout.",
-                        "Windows stopped measuring. Try starting it again.",
+                        "O Windows parou de medir. Tente iniciar de novo.",
                     )
                     .into(),
                 );
@@ -174,7 +174,7 @@ impl Panel {
         let name = if let Some(t) = &self.target {
             format!("PID {} · {}", t.pid, t.name)
         } else if s.image.is_empty() {
-            tr(en, "Celý počítač", "Whole PC").into()
+            tr(en, "Celý počítač", "PC inteiro").into()
         } else {
             s.image.clone()
         };
@@ -228,7 +228,7 @@ impl Panel {
                 .on_hover_text(tr(
                     en,
                     "Živé rychlosti podle PID · vyžaduje správce",
-                    "Live rates by PID · requires administrator approval",
+                    "Taxas ao vivo por PID · requer administrador",
                 ))
                 .clicked()
         {
@@ -245,7 +245,7 @@ impl Panel {
             .allocate_space(vec2(ui.available_width(), if small { 30. } else { 40. }))
             .1;
         let back = r.with_max_x(r.left() + if small { 59. } else { 80. });
-        if controls::choice(ui, back, tr(en, "Zpět", "Back"), false).clicked()
+        if controls::choice(ui, back, tr(en, "Zpět", "Voltar"), false).clicked()
             || ui.input(|i| i.key_pressed(Key::Escape))
         {
             self.leave();
@@ -259,7 +259,7 @@ impl Panel {
                 .vertical_align(Align::Center)
                 .margin(Margin::symmetric(8, 5))
                 .desired_width(search.width() - 16.)
-                .hint_text(tr(en, "Název aplikace nebo PID", "App name or PID")),
+                .hint_text(tr(en, "Název aplikace nebo PID", "Nome do app ou PID")),
         );
         if !p.search.is_empty() && p.search.bytes().all(|c| c.is_ascii_digit()) {
             p.tab = 1
@@ -268,7 +268,7 @@ impl Panel {
             ui,
             "scope",
             &mut p.tab,
-            &[tr(en, "Aplikace", "Apps"), tr(en, "Procesy", "Processes")],
+            &[tr(en, "Aplikace", "Apps"), tr(en, "Procesy", "Processos")],
         );
         // tabs uses an exact-height row without trailing item spacing.
         ui.add_space(ui.spacing().item_spacing.y);
@@ -279,7 +279,7 @@ impl Panel {
             .allocate_space(vec2(ui.available_width(), if small { 30. } else { 40. }))
             .1;
         let all = r.with_max_x(r.left() + if small { 116. } else { 156. });
-        if !live && controls::choice(ui, all, tr(en, "Celý počítač", "Whole PC"), false).clicked()
+        if !live && controls::choice(ui, all, tr(en, "Celý počítač", "PC inteiro"), false).clicked()
         {
             self.target = None;
             s.image.clear();
@@ -291,7 +291,7 @@ impl Panel {
             ui.painter().text(
                 all.left_center(),
                 Align2::LEFT_CENTER,
-                tr(en, "Limit je zapnutý", "Limit active"),
+                tr(en, "Limit je zapnutý", "Limite ativo"),
                 controls::font(12., true),
                 green(),
             );
@@ -301,7 +301,7 @@ impl Panel {
             if controls::choice(
                 ui,
                 right,
-                tr(en, "Měřit jako správce", "Measure as admin"),
+                tr(en, "Měřit jako správce", "Medir como admin"),
                 false,
             )
             .clicked()
@@ -313,9 +313,9 @@ impl Panel {
                 right.right_center(),
                 Align2::RIGHT_CENTER,
                 if p.measured {
-                    tr(en, "↓  Podle stahování", "↓  Download rate")
+                    tr(en, "↓  Podle stahování", "↓  Taxa de download")
                 } else {
-                    tr(en, "Měřím…", "Measuring…")
+                    tr(en, "Měřím…", "Medindo…")
                 },
                 controls::font(12., true),
                 green(),
@@ -324,7 +324,7 @@ impl Panel {
         let rows = list(&p.rows, p.tab == 1, &p.search);
         let peak = rows.first().map_or(0, |r| r.speed);
         if rows.is_empty() {
-            ui.label(tr(en, "Žádná shoda", "No matches"));
+            ui.label(tr(en, "Žádná shoda", "Sem resultados"));
             return;
         }
         let mut selected = None;
@@ -407,7 +407,7 @@ impl Panel {
                         format!(
                             "{}  ·  {} {}",
                             row.name,
-                            tr(en, "Spustil", "Parent"),
+                            tr(en, "Spustil", "Pai"),
                             row.parent
                         )
                     };
@@ -428,7 +428,7 @@ impl Panel {
                         tr(
                             en,
                             "Proces skončil nebo je chráněný. Vyber aplikaci.",
-                            "Process exited or is protected. Choose the app.",
+                            "Processo encerrado ou protegido. Escolha o app.",
                         )
                         .into(),
                     );

@@ -12,7 +12,7 @@ pub fn screens(en: bool) -> Vec<(String, String)> {
                 i.to_string(),
                 format!(
                     "{} {} · {} × {}",
-                    tr(en, "Obrazovka", "Display"),
+                    tr(en, "Obrazovka", "Tela"),
                     i + 1,
                     r.right - r.left,
                     r.bottom - r.top

@@ -73,40 +73,40 @@ const GAMES: &str = "steam://rungameid, steam://run/, steamapps, com.epicgames.l
 fn defaults(en: bool) -> Vec<Rule> {
     let t = |a, b| tr(en, a, b);
     vec![
-        Rule::new(t("Hry", "Games"), "lnk, url, exe, appref-ms", GAMES),
+        Rule::new(t("Hry", "Jogos"), "lnk, url, exe, appref-ms", GAMES),
         Rule::new(t("Aplikace", "Apps"), "lnk, url, appref-ms", ""),
         Rule::new(
-            t("Fotky/Snímky obrazovky", "Photos/Screenshots"),
+            t("Fotky/Snímky obrazovky", "Fotos/Capturas"),
             PHOTOS,
             "screenshot, snímek obrazovky, screen shot, výstřižek, snimek obrazovky",
         ),
-        Rule::new(t("Fotky", "Photos"), PHOTOS, ""),
+        Rule::new(t("Fotky", "Fotos"), PHOTOS, ""),
         Rule::new(
-            t("Videa", "Videos"),
+            t("Videa", "Vídeos"),
             "mp4, mov, avi, mkv, webm, m4v, wmv, flv, mpg, mpeg",
             "",
         ),
         Rule::new(
-            t("Hudba", "Music"),
+            t("Hudba", "Músicas"),
             "mp3, wav, flac, ogg, aac, opus, m4a, wma",
             "",
         ),
         Rule::new(
-            t("Dokumenty", "Documents"),
+            t("Dokumenty", "Documentos"),
             "doc, docx, pdf, odt, txt, csv, xls, xlsx, ppt, pptx, rtf, md, ods, epub",
             "",
         ),
         Rule::new(
-            t("Archivy", "Archives"),
+            t("Archivy", "Compactados"),
             "zip, 7z, rar, tar, gz, bz2, xz, iso",
             "",
         ),
         Rule::new(
-            t("Instalace", "Installers"),
+            t("Instalace", "Instaladores"),
             "exe, msi, msix, appx",
             "install, setup, installer, instalace",
         ),
-        Rule::new(t("Instalace", "Installers"), "msi, msix, appx", ""),
+        Rule::new(t("Instalace", "Instaladores"), "msi, msix, appx", ""),
         Rule::new(
             t("Grafika", "Design"),
             "psd, svg, ai, blend, kra, xcf, fig",
@@ -124,7 +124,7 @@ pub struct Config {
 impl Config {
     fn ensure(&mut self, en: bool) {
         if self.profiles.is_empty() {
-            self.profile = tr(en, "Základní", "Default").into();
+            self.profile = tr(en, "Základní", "Padrão").into();
             self.profiles.insert(self.profile.clone(), defaults(en));
         } else if !self.profiles.contains_key(&self.profile) {
             self.profile = self.profiles.keys().next().unwrap().clone();
@@ -597,7 +597,7 @@ impl Panel {
 
 fn family(en: bool) -> Rule {
     Rule::new(
-        tr(en, "Fotky/Rodina", "Photos/Family"),
+        tr(en, "Fotky/Rodina", "Fotos/Família"),
         PHOTOS,
         "rodina, family, babička, grandma",
     )
@@ -675,7 +675,7 @@ impl App {
         if p.pending.is_some() {
             ui.horizontal(|ui| {
                 ui.spinner();
-                ui.label(t("Zpracovávám soubory…", "Processing files…"));
+                ui.label(t("Zpracovávám soubory…", "Processando arquivos…"));
             });
             ui.ctx().request_repaint_after(Duration::from_millis(100));
             return;
@@ -689,9 +689,9 @@ impl App {
             "organizer",
             &mut p.tab,
             &[
-                t("Náhled", "Preview"),
-                t("Pravidla", "Rules"),
-                t("Vrátit", "Undo"),
+                t("Náhled", "Prévia"),
+                t("Pravidla", "Regras"),
+                t("Vrátit", "Desfazer"),
             ],
         ) {
             p.confirm = false;
@@ -704,15 +704,15 @@ impl App {
             let msg = match p.error.as_str() {
                 "protected" => t(
                     "Vyber plochu nebo vlastní složku mimo instalaci programu.",
-                    "Choose your desktop or a folder outside the program directory.",
+                    "Escolha a área de trabalho ou uma pasta fora do diretório do programa.",
                 ),
                 "folder" => t(
                     "Původní složka není dostupná.",
-                    "Original folder unavailable.",
+                    "Pasta original indisponível.",
                 ),
                 _ => t(
                     "Operace se nezdařila. Zkontroluj přístup ke složce.",
-                    "Operation failed. Check folder access.",
+                    "A operação falhou. Verifique o acesso à pasta.",
                 ),
             };
             ui.colored_label(RED, msg).on_hover_text(&p.error);
@@ -723,9 +723,9 @@ impl App {
                 format!(
                     "{}  {}",
                     if *undo {
-                        t("Vráceno", "Restored")
+                        t("Vráceno", "Restaurados")
                     } else {
-                        t("Přesunuto", "Moved")
+                        t("Přesunuto", "Movidos")
                     },
                     r.success
                 ),
@@ -735,11 +735,11 @@ impl App {
                     RED,
                     format!(
                         "{} {} · {}",
-                        t("Vynecháno", "Skipped"),
+                        t("Vynecháno", "Ignorados"),
                         r.failed.len(),
                         t(
                             "Název už existuje, soubor se změnil nebo není dostupný.",
-                            "Name conflict, file changed or unavailable."
+                            "Conflito de nome, arquivo alterado ou indisponível."
                         )
                     ),
                 );
@@ -761,7 +761,7 @@ impl App {
                     ui,
                     select,
                     "profile",
-                    t("Profil pravidel", "Rule profile"),
+                    t("Profil pravidel", "Perfil de regras"),
                     &mut cfg.profile,
                     &choices,
                 );
@@ -771,7 +771,7 @@ impl App {
                 }
                 let key = ui.id().with("profile-tools");
                 let mut manage = ui.data(|d| d.get_temp::<bool>(key).unwrap_or(false));
-                if choice(ui, new, t("Profily…", "Profiles…"), manage).clicked() {
+                if choice(ui, new, t("Profily…", "Perfis…"), manage).clicked() {
                     manage = !manage;
                     ui.data_mut(|d| d.insert_temp(key, manage));
                     p.remove_profile = false;
@@ -782,16 +782,16 @@ impl App {
                         &mut p.profile_name,
                         t(
                             "Kopírovat pravidla do nového profilu",
-                            "Copy rules to a new profile",
+                            "Copiar regras para um novo perfil",
                         ),
-                        t("Např. Škola", "e.g. School"),
+                        t("Např. Škola", "ex.: Escola"),
                     );
                     let can = !p.profile_name.trim().is_empty()
                         && !cfg
                             .profiles
                             .keys()
                             .any(|k| k.to_lowercase() == p.profile_name.trim().to_lowercase());
-                    if primary(ui, t("Vytvořit kopii", "Create copy"), can)
+                    if primary(ui, t("Vytvořit kopii", "Criar cópia"), can)
                         && cfg.copy(&p.profile_name)
                     {
                         p.profile_name.clear();
@@ -805,9 +805,9 @@ impl App {
                             ui,
                             r,
                             if p.remove_profile {
-                                t("Potvrdit smazání profilu", "Confirm profile removal")
+                                t("Potvrdit smazání profilu", "Confirmar remoção do perfil")
                             } else {
-                                t("Smazat aktivní profil…", "Delete current profile…")
+                                t("Smazat aktivní profil…", "Excluir perfil atual…")
                             },
                             p.remove_profile,
                         )
@@ -843,7 +843,7 @@ impl App {
                         ui,
                         t(
                             "Po prvním úklidu tu můžeš vrátit přesuny v opačném pořadí.",
-                            "After sorting you can undo batches here, newest first.",
+                            "Depois de organizar, desfaça os lotes aqui, do mais recente ao mais antigo.",
                         ),
                     );
                     return;
@@ -851,7 +851,7 @@ impl App {
                 ui.label(RichText::new(format!("{}  ·  {}", b.when, b.moves.len())).strong());
                 ui.add(Label::new(b.root.display().to_string()).truncate())
                     .on_hover_text(b.root.display().to_string());
-                if primary(ui, t("Vrátit poslední úklid", "Undo last sort"), true) {
+                if primary(ui, t("Vrátit poslední úklid", "Desfazer última organização"), true) {
                     p.work(|| {
                         History::run(&history_path(), None).map(|r| Finished::Moved(r, true))
                     });
@@ -861,7 +861,7 @@ impl App {
                     ui,
                     t(
                         "Změněné soubory a obsazená jména přeskočím. Potom můžeš vrácení zopakovat.",
-                        "Changed files and name conflicts are skipped. You can retry later.",
+                        "Arquivos alterados e conflitos de nome são ignorados. Tente de novo depois.",
                     ),
                 );
                 for op in b.moves.iter().take(150) {
@@ -876,18 +876,18 @@ impl App {
             ui.label(
                 RichText::new(format!(
                     "{}  {}",
-                    t("Přesunout soubory", "Move files"),
+                    t("Přesunout soubory", "Mover arquivos"),
                     batch.moves.len()
                 ))
                 .strong(),
             );
             ui.label(p.root.display().to_string());
-            ui.colored_label(MUTED,t("Přesunou se všechny označené soubory i mimo filtr. Existující soubory zůstanou beze změny.","All checked files across filters will move. Existing files are never replaced."));
+            ui.colored_label(MUTED,t("Přesunou se všechny označené soubory i mimo filtr. Existující soubory zůstanou beze změny.","Todos os arquivos marcados, em todos os filtros, serão movidos. Arquivos existentes nunca são substituídos."));
             let (back, go) = split(row(ui, h), ui.available_width() * 0.55);
-            if choice(ui, back, t("Zpět", "Back"), false).clicked() {
+            if choice(ui, back, t("Zpět", "Voltar"), false).clicked() {
                 p.confirm = false;
             }
-            if action(ui, go, t("Potvrdit přesun", "Confirm move"), real) {
+            if action(ui, go, t("Potvrdit přesun", "Confirmar"), real) {
                 p.work(move || {
                     History::run(&history_path(), Some(batch)).map(|r| Finished::Moved(r, false))
                 });
@@ -905,7 +905,7 @@ impl App {
         let (where_, pick) = split(row(ui, h), if small { 82. } else { 116. });
         let path = p.root.display().to_string();
         label(ui, where_, &path, TEXT, true);
-        if choice(ui, pick, t("Změnit", "Change"), false).clicked()
+        if choice(ui, pick, t("Změnit", "Alterar"), false).clicked()
             && let Some(root) = rfd::FileDialog::new().pick_folder()
         {
             p.root = root;
@@ -914,7 +914,7 @@ impl App {
         let rescan;
         if !p.scanned {
             let (a, b) = split(row(ui, h), ui.available_width() * 0.49);
-            if choice(ui, a, t("Plocha", "Desktop"), false).clicked() && real {
+            if choice(ui, a, t("Plocha", "Área de Trabalho"), false).clicked() && real {
                 p.root = user_folder(true);
                 p.invalidate();
             }
@@ -931,34 +931,34 @@ impl App {
                     "{}  ·  {} {}",
                     cfg.profile,
                     count,
-                    t("aktivních pravidel", "active rules")
+                    t("aktivních pravidel", "regras ativas")
                 ),
                 MUTED,
                 false,
             );
-            rescan = primary(ui, t("Zobrazit náhled", "Preview changes"), true);
+            rescan = primary(ui, t("Zobrazit náhled", "Ver alterações"), true);
             controls::hint(
                 ui,
                 t(
                     "Jen soubory a zástupci přímo v této složce. Podsložky zůstanou na místě. Přesun potvrdíš až po kontrole.",
-                    "Reviews files and shortcuts in this folder only. Subfolders stay in place. Nothing moves until you confirm.",
+                    "Analisa apenas arquivos e atalhos desta pasta. Subpastas ficam onde estão. Nada é movido sem confirmação.",
                 ),
             );
         } else {
             let selected = p.items.iter().filter(|i| i.selected).count();
             let (again, review) = split(row(ui, h), ui.available_width() * 0.6);
-            rescan = choice(ui, again, t("Načíst znovu", "Rescan"), false).clicked();
+            rescan = choice(ui, again, t("Načíst znovu", "Reanalisar"), false).clicked();
             if action(
                 ui,
                 review,
-                &format!("{}  ·  {selected}", t("Zkontrolovat", "Review moves")),
+                &format!("{}  ·  {selected}", t("Zkontrolovat", "Revisar")),
                 selected > 0,
             ) {
                 p.confirm = true;
                 return;
             }
             if p.items.is_empty() {
-                ui.label(t("Žádné vhodné soubory.", "No eligible files."));
+                ui.label(t("Žádné vhodné soubory.", "Nenhum arquivo elegível."));
             } else {
                 review_items(ui, p, rules, en);
             }
@@ -967,9 +967,9 @@ impl App {
                 format!(
                     "{} {}  ·  {} {}",
                     p.items.len(),
-                    t("souborů", "files"),
+                    t("souborů", "arquivos"),
                     p.skipped,
-                    t("chráněných nebo složek", "protected or folders")
+                    t("chráněných nebo složek", "protegidos ou pastas")
                 ),
             );
         }
@@ -989,7 +989,7 @@ fn review_items(ui: &mut Ui, p: &mut Panel, rules: &[Rule], en: bool) {
     let edit = controls::place(
         ui,
         search,
-        TextEdit::singleline(&mut p.filter).hint_text(t("Hledat soubor…", "Find a file…")),
+        TextEdit::singleline(&mut p.filter).hint_text(t("Hledat soubor…", "Procurar arquivo…")),
     );
     if edit.changed() {
         p.page = 0;
@@ -1005,9 +1005,9 @@ fn review_items(ui: &mut Ui, p: &mut Panel, rules: &[Rule], en: bool) {
         ui,
         none,
         if all {
-            t("Zrušit výběr", "Uncheck all")
+            t("Zrušit výběr", "Desmarcar tudo")
         } else {
-            t("Vybrat vše", "Select all")
+            t("Vybrat vše", "Marcar tudo")
         },
         false,
     )
@@ -1018,15 +1018,15 @@ fn review_items(ui: &mut Ui, p: &mut Panel, rules: &[Rule], en: bool) {
         }
     }
     ui.collapsing(
-        t("Vlastní cíl pro filtr", "Custom folder for filtered files"),
+        t("Vlastní cíl pro filtr", "Pasta personalizada para os filtrados"),
         |ui| {
             let (r, apply) = split(row(ui, h), 90.);
             controls::place(
                 ui,
                 r,
-                TextEdit::singleline(&mut p.bulk).hint_text(t("Fotky/Rodina", "Photos/Family")),
+                TextEdit::singleline(&mut p.bulk).hint_text(t("Fotky/Rodina", "Fotos/Família")),
             );
-            if action(ui, apply, t("Přiřadit", "Assign"), valid(&p.bulk)) {
+            if action(ui, apply, t("Přiřadit", "Atribuir"), valid(&p.bulk)) {
                 for i in p.items.iter_mut().filter(|i| matches(i)) {
                     i.folder = p.bulk.clone();
                     i.selected = true;
@@ -1036,12 +1036,12 @@ fn review_items(ui: &mut Ui, p: &mut Panel, rules: &[Rule], en: bool) {
                 ui,
                 t(
                     "Přiřadí podsložku všem výsledkům filtru na všech stránkách.",
-                    "Assigns a subfolder to every matching file on all pages.",
+                    "Atribui uma subpasta a todos os arquivos correspondentes, em todas as páginas.",
                 ),
             );
         },
     );
-    let mut targets = vec![(String::new(), t("Ponechat", "Keep here").to_owned())];
+    let mut targets = vec![(String::new(), t("Ponechat", "Manter aqui").to_owned())];
     for r in rules.iter().filter(|r| r.enabled && !r.ignore) {
         if !targets.iter().any(|(s, _)| s == &r.folder) {
             targets.push((r.folder.clone(), r.folder.clone()));
@@ -1063,12 +1063,12 @@ fn review_items(ui: &mut Ui, p: &mut Panel, rules: &[Rule], en: bool) {
         if choice(ui, prev, &format!("‹   {} / {pages}", p.page + 1), false).clicked() {
             p.page = p.page.saturating_sub(1);
         }
-        if choice(ui, next, t("Další ›", "Next ›"), false).clicked() {
+        if choice(ui, next, t("Další ›", "Próximo ›"), false).clicked() {
             p.page = (p.page + 1).min(pages - 1);
         }
     }
     if num == 0 {
-        ui.label(t("Žádná shoda", "No matches"));
+        ui.label(t("Žádná shoda", "Sem resultados"));
     }
     for item in p
         .items
@@ -1111,7 +1111,7 @@ fn review_items(ui: &mut Ui, p: &mut Panel, rules: &[Rule], en: bool) {
                 ui,
                 dest,
                 "target",
-                t("Cílová složka", "Destination"),
+                t("Cílová složka", "Destino"),
                 &mut item.folder,
                 &targets,
             );
@@ -1124,7 +1124,7 @@ fn review_items(ui: &mut Ui, p: &mut Panel, rules: &[Rule], en: bool) {
                 RED,
                 t(
                     "Cíl existuje, soubor přeskočím.",
-                    "Name conflict. This file will be skipped.",
+                    "Conflito de nome. Este arquivo será ignorado.",
                 ),
             );
         }
@@ -1136,11 +1136,11 @@ fn rule_list(ui: &mut Ui, p: &mut Panel, rules: &mut Vec<Rule>, en: bool) {
     let small = controls::compact(ui);
     let h = if small { 31. } else { 38. };
     let (add, preset) = split(row(ui, h), ui.available_width() * 0.49);
-    if action(ui, add, t("+ Nové pravidlo", "+ New rule"), true) {
+    if action(ui, add, t("+ Nové pravidlo", "+ Nova regra"), true) {
         p.confirm = false;
         p.edit = Some((None, Rule::new("", "", "")));
     }
-    if choice(ui, preset, t("+ Rodinné fotky", "+ Family photos"), false).clicked() {
+    if choice(ui, preset, t("+ Rodinné fotky", "+ Fotos da família"), false).clicked() {
         p.confirm = false;
         p.edit = Some((None, family(en)));
     }
@@ -1148,7 +1148,7 @@ fn rule_list(ui: &mut Ui, p: &mut Panel, rules: &mut Vec<Rule>, en: bool) {
         MUTED,
         t(
             "Vyhrává první shoda shora. Klikni na název pro úpravy.",
-            "First match wins. Click a name to edit.",
+            "A primeira regra que casar vence. Clique no nome para editar.",
         ),
     );
     for i in 0..rules.len() {
@@ -1162,7 +1162,7 @@ fn rule_list(ui: &mut Ui, p: &mut Panel, rules: &mut Vec<Rule>, en: bool) {
         }
         let name = left.with_min_x(check.right() + 4.);
         let title = if rules[i].ignore {
-            format!("{} · {}", t("Vynechat", "Skip"), rules[i].folder)
+            format!("{} · {}", t("Vynechat", "Ignorar"), rules[i].folder)
         } else {
             rules[i].folder.clone()
         };
@@ -1185,15 +1185,15 @@ fn rule_list(ui: &mut Ui, p: &mut Panel, rules: &mut Vec<Rule>, en: bool) {
         ui,
         t(
             "Hry se poznávají podle názvu a značek spouštěče v zástupci. Před přesunem zkontroluj výběr.",
-            "Games are matched by name and launcher markers in shortcuts. Review matches before moving.",
+            "Jogos são reconhecidos por nome e por marcadores de launcher nos atalhos. Revise antes de mover.",
         ),
     );
     if p.confirm {
         let (no, yes) = split(row(ui, h), ui.available_width() * 0.53);
-        if choice(ui, no, t("Zrušit", "Cancel"), false).clicked() {
+        if choice(ui, no, t("Zrušit", "Cancelar"), false).clicked() {
             p.confirm = false;
         }
-        if choice(ui, yes, t("Obnovit výchozí", "Restore defaults"), true).clicked() {
+        if choice(ui, yes, t("Obnovit výchozí", "Restaurar padrões"), true).clicked() {
             *rules = defaults(en);
             p.invalidate();
         }
@@ -1202,7 +1202,7 @@ fn rule_list(ui: &mut Ui, p: &mut Panel, rules: &mut Vec<Rule>, en: bool) {
         if choice(
             ui,
             r,
-            t("Obnovit výchozí pravidla…", "Restore default rules…"),
+            t("Obnovit výchozí pravidla…", "Restaurar regras padrão…"),
             false,
         )
         .clicked()
@@ -1217,65 +1217,65 @@ fn edit_rule(ui: &mut Ui, p: &mut Panel, rules: &mut Vec<Rule>, en: bool) {
     let small = controls::compact(ui);
     let h = if small { 32. } else { 40. };
     let (back, save) = split(row(ui, h), ui.available_width() * 0.55);
-    let cancel = choice(ui, back, t("Zrušit", "Cancel"), false).clicked();
+    let cancel = choice(ui, back, t("Zrušit", "Cancelar"), false).clicked();
     let ok = valid(rule.folder.trim())
         && (!rule.ext.trim().is_empty()
             || !rule.words.trim().is_empty()
             || rule.days > 0
             || rule.min_mb > 0);
-    let commit = action(ui, save, t("Uložit pravidlo", "Save rule"), ok);
+    let commit = action(ui, save, t("Uložit pravidlo", "Salvar regra"), ok);
     field(
         ui,
         &mut rule.folder,
         if rule.ignore {
-            t("Název pravidla", "Rule name")
+            t("Název pravidla", "Nome da regra")
         } else {
-            t("Cílová podsložka", "Destination subfolder")
+            t("Cílová podsložka", "Subpasta de destino")
         },
-        t("Fotky/Rodina", "Photos/Family"),
+        t("Fotky/Rodina", "Fotos/Família"),
     );
     if !rule.folder.trim().is_empty() && !valid(rule.folder.trim()) {
         ui.colored_label(
             RED,
             t(
                 "Použij platný název podsložky.",
-                "Enter a valid relative folder.",
+                "Digite uma pasta relativa válida.",
             ),
         );
     }
     field(
         ui,
         &mut rule.ext,
-        t("Přípony · odděl čárkou", "Extensions · comma separated"),
+        t("Přípony · odděl čárkou", "Extensões · separadas por vírgula"),
         "jpg, jpeg, heic, png",
     );
     field(
         ui,
         &mut rule.words,
-        t("Název obsahuje alespoň jedno", "Name includes any of"),
-        t("rodina, babička, prázdniny", "family, grandma, vacation"),
+        t("Název obsahuje alespoň jedno", "Nome contém qualquer um de"),
+        t("rodina, babička, prázdniny", "família, vovó, férias"),
     );
     controls::hint(
         ui,
         t(
             "Porovnává názvy souborů. Přípony i název musí souhlasit, pokud vyplníš obojí. Hvězdička * bere všechny typy.",
-            "Matches filenames. Both filters must match when filled. Use * for all types.",
+            "Compara nomes de arquivo. Os dois filtros precisam casar quando preenchidos. Use * para todos os tipos.",
         ),
     );
     field(
         ui,
         &mut rule.exclude,
-        t("Vynechat názvy obsahující", "Exclude names containing"),
-        t("práce, soukromé", "work, private"),
+        t("Vynechat názvy obsahující", "Excluir nomes contendo"),
+        t("práce, soukromé", "trabalho, privado"),
     );
     for (name, value, max) in [
         (
-            t("Min. velikost (MB)", "Minimum size (MB)"),
+            t("Min. velikost (MB)", "Tamanho mínimo (MB)"),
             &mut rule.min_mb,
             999999u32,
         ),
         (
-            t("Min. stáří ve dnech", "Minimum age (days)"),
+            t("Min. stáří ve dnech", "Idade mínima (dias)"),
             &mut rule.days,
             36500u32,
         ),
@@ -1287,14 +1287,14 @@ fn edit_rule(ui: &mut Ui, p: &mut Panel, rules: &mut Vec<Rule>, en: bool) {
     controls::switch(
         ui,
         &mut rule.ignore,
-        t("Nechat shody na místě", "Keep matches in place"),
+        t("Nechat shody na místě", "Manter no lugar"),
     );
     if !rule.ignore {
         let groups = [
-            ("none", t("Žádné", "None")),
-            ("year", t("Rok", "Year")),
-            ("month", t("Rok a měsíc", "Year & month")),
-            ("type", t("Přípona", "Extension")),
+            ("none", t("Žádné", "Nenhuma")),
+            ("year", t("Rok", "Ano")),
+            ("month", t("Rok a měsíc", "Ano e mês")),
+            ("type", t("Přípona", "Extensão")),
         ]
         .map(|(k, v)| (k.to_owned(), v.to_owned()));
         layout::choose(
@@ -1302,19 +1302,19 @@ fn edit_rule(ui: &mut Ui, p: &mut Panel, rules: &mut Vec<Rule>, en: bool) {
             "group-by",
             t(
                 "Další členění podle data změny nebo typu",
-                "Subfolders by modified date or type",
+                "Subpastas por data de modificação ou tipo",
             ),
             &mut rule.group,
             &groups,
         );
     }
-    controls::switch(ui, &mut rule.enabled, t("Pravidlo zapnuté", "Enable rule"));
+    controls::switch(ui, &mut rule.enabled, t("Pravidlo zapnuté", "Ativar regra"));
     if index.is_none() {
         controls::hint(
             ui,
             t(
                 "Nové pravidlo bude první v pořadí.",
-                "New rules go to the top of the list.",
+                "Regras novas vão para o topo da lista.",
             ),
         );
     }
@@ -1322,14 +1322,14 @@ fn edit_rule(ui: &mut Ui, p: &mut Panel, rules: &mut Vec<Rule>, en: bool) {
     let mut delete = false;
     if index.is_some() {
         let (a, b) = split(row(ui, h), ui.available_width() * 0.48);
-        duplicate = choice(ui, a, t("Duplikovat", "Duplicate"), false).clicked();
+        duplicate = choice(ui, a, t("Duplikovat", "Duplicar"), false).clicked();
         delete = choice(
             ui,
             b,
             if p.confirm {
-                t("Potvrdit smazání", "Confirm removal")
+                t("Potvrdit smazání", "Confirmar remoção")
             } else {
-                t("Smazat pravidlo", "Delete rule")
+                t("Smazat pravidlo", "Excluir regra")
             },
             p.confirm,
         )

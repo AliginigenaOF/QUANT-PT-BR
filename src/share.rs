@@ -160,11 +160,11 @@ impl App {
                         .unwrap_or_default()
                         .to_string_lossy()
                         .to_string(),
-                    format!("{}  ·  {}", bytes(*size), t("Změnit soubor", "Change file")),
+                    format!("{}  ·  {}", bytes(*size), t("Změnit soubor", "Trocar arquivo")),
                 ),
                 None => (
-                    t("Přetáhni sem soubor", "Drop a file here").into(),
-                    t("nebo ho vyber kliknutím", "or click to browse").into(),
+                    t("Přetáhni sem soubor", "Solte um arquivo aqui").into(),
+                    t("nebo ho vyber kliknutím", "ou clique para procurar").into(),
                 ),
             };
             let g = controls::single_line(
@@ -208,13 +208,13 @@ impl App {
             }
             ui.label(t(
                 "Jednorázový odkaz · bez účtu",
-                "One-time link · no account",
+                "Link de uso único · sem conta",
             ));
-            ui.colored_label(MUTED,t("Přes ppng.io může soubor stáhnout první, kdo odkaz otevře. Služba vidí obsah. Nesdílej citlivá data.","The first to open the link downloads via ppng.io. The relay can read the file. Avoid sensitive data."));
+            ui.colored_label(MUTED,t("Přes ppng.io může soubor stáhnout první, kdo odkaz otevře. Služba vidí obsah. Nesdílej citlivá data.","O primeiro a abrir o link baixa via ppng.io. O intermediário pode ler o arquivo. Evite dados sensíveis."));
             let start = ui
                 .add_enabled_ui(p.file.is_some(), |ui| {
                     let r = row(ui, h);
-                    button(ui, r, t("Vytvořit odkaz", "Create link"), true, true).clicked()
+                    button(ui, r, t("Vytvořit odkaz", "Criar link"), true, true).clicked()
                 })
                 .inner;
             if start && let Some((path, size)) = &p.file {
@@ -231,22 +231,22 @@ impl App {
                 let status = match p.status.as_str() {
                     "done" => t(
                         "Přenos dokončen. Odkaz už neplatí.",
-                        "Transfer complete. Link expired.",
+                        "Transferência concluída. Link expirado.",
                     ),
-                    "stopped" => t("Sdílení ukončeno.", "Sharing stopped."),
-                    "multiple" => t("Vyber jen jeden soubor.", "Choose just one file."),
-                    "empty" => t("Vyber neprázdný soubor.", "Choose a non-empty file."),
+                    "stopped" => t("Sdílení ukončeno.", "Compartilhamento interrompido."),
+                    "multiple" => t("Vyber jen jeden soubor.", "Escolha apenas um arquivo."),
+                    "empty" => t("Vyber neprázdný soubor.", "Escolha um arquivo não vazio."),
                     "error expired" => t(
                         "Odkaz po 30 minutách vypršel.",
-                        "Link expired after 30 minutes.",
+                        "O link expirou após 30 minutos.",
                     ),
                     "error changed" => t(
                         "Soubor se změnil. Vyber ho znovu.",
-                        "File changed. Choose it again.",
+                        "O arquivo mudou. Escolha-o de novo.",
                     ),
                     _ => t(
                         "Přenos se nezdařil. Zkontroluj připojení a vytvoř nový odkaz.",
-                        "Transfer failed. Check your connection and create a new link.",
+                        "Falha na transferência. Verifique a conexão e crie um novo link.",
                     ),
                 };
                 ui.colored_label(
@@ -262,7 +262,7 @@ impl App {
                 ui,
                 t(
                     "Nech QUANT spuštěný. Příjemce má 30 minut na zahájení stahování.",
-                    "Keep QUANT running. The recipient has 30 minutes to start downloading.",
+                    "Mantenha o QUANT aberto. O destinatário tem 30 minutos para começar o download.",
                 ),
             );
         } else if let Some(u) = &mut p.upload {
@@ -276,11 +276,11 @@ impl App {
             ui.colored_label(
                 green(),
                 if u.sending {
-                    t("Odesílám", "Sending")
+                    t("Odesílám", "Enviando")
                 } else if u.ready {
-                    t("Čekám na stažení", "Waiting for download")
+                    t("Čekám na stažení", "Aguardando download")
                 } else {
-                    t("Připojuji se k ppng.io…", "Connecting to ppng.io…")
+                    t("Připojuji se k ppng.io…", "Conectando ao ppng.io…")
                 },
             );
             if u.ready && !u.sending {
@@ -291,9 +291,9 @@ impl App {
                     ui,
                     r,
                     if u.copied {
-                        t("Zkopírováno", "Copied")
+                        t("Zkopírováno", "Copiado")
                     } else {
-                        t("Kopírovat odkaz", "Copy link")
+                        t("Kopírovat odkaz", "Copiar link")
                     },
                     true,
                     true,
@@ -311,7 +311,7 @@ impl App {
                 );
             }
             let r = row(ui, h);
-            if choice(ui, r, t("Ukončit sdílení", "Stop sharing"), false).clicked() {
+            if choice(ui, r, t("Ukončit sdílení", "Parar de compartilhar"), false).clicked() {
                 p.upload = None;
                 p.status = "stopped".into();
             }
@@ -319,7 +319,7 @@ impl App {
                 ui,
                 t(
                     "Nech QUANT spuštěný. Automatický náhled v chatu může odkaz spotřebovat. Pošli ho bez náhledu.",
-                    "Keep QUANT running. Disable chat link previews so they don't use up the link.",
+                    "Mantenha o QUANT aberto. Desative prévias de link no chat para não gastar o link.",
                 ),
             );
         }

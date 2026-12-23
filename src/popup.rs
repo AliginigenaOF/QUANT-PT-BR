@@ -76,7 +76,7 @@ fn heading(ui: &mut Ui, title: &str, small: bool) -> (Rect, bool) {
         x,
         Button::new(RichText::new("×").size(18.)).frame(false),
     );
-    tooltip(&exit, tr(english(ui), "Zavřít (Esc)", "Close (Esc)"));
+    tooltip(&exit, tr(english(ui), "Zavřít (Esc)", "Fechar (Esc)"));
     (r.with_max_x(x.left() - 10.), exit.clicked())
 }
 
@@ -163,9 +163,9 @@ pub fn combo(
     let title = if !label.is_empty() {
         label
     } else if id == "issue" {
-        tr(en, "Nástroj", "Tool")
+        tr(en, "Nástroj", "Ferramenta")
     } else {
-        tr(en, "Vyber možnost", "Select an option")
+        tr(en, "Vyber možnost", "Selecione uma opção")
     };
     let width = if small {
         if grid { 412. } else { 354. }
@@ -212,9 +212,9 @@ pub fn combo(
                     .margin(Margin::symmetric(10, 4))
                     .vertical_align(Align::Center)
                     .hint_text(if grid {
-                        tr(en, "Hledat formát…", "Find a format…")
+                        tr(en, "Hledat formát…", "Buscar formato…")
                     } else {
-                        tr(en, "Hledat…", "Search…")
+                        tr(en, "Hledat…", "Buscar…")
                     }),
             );
             if opening {
@@ -292,7 +292,7 @@ pub fn combo(
         let mut result = None;
         list.show(ui, |ui| {
             if shown.is_empty() {
-                ui.colored_label(MUTED, tr(en, "Nic nenalezeno", "No matches"));
+                ui.colored_label(MUTED, tr(en, "Nic nenalezeno", "Sem resultados"));
             }
             for (row, items) in shown.chunks(cols).enumerate() {
                 let r = ui.allocate_space(vec2(ui.available_width(), h)).1;
@@ -506,7 +506,7 @@ pub fn color_button(ui: &mut Ui, key: impl std::hash::Hash, rgb: &mut [u8; 3]) -
         StrokeKind::Inside,
     );
     let res = res.on_hover_cursor(CursorIcon::PointingHand);
-    let title = tr(en, "Vybrat barvu", "Choose colour");
+    let title = tr(en, "Vybrat barvu", "Escolher cor");
     tooltip(&res, title);
     res.widget_info(|| WidgetInfo::labeled(WidgetType::Button, ui.is_enabled(), title));
     if res.clicked() {
@@ -530,7 +530,7 @@ pub fn color_button(ui: &mut Ui, key: impl std::hash::Hash, rgb: &mut [u8; 3]) -
             .on_hover_cursor(CursorIcon::PointingHand);
         tooltip(
             &restore,
-            tr(en, "Vrátit původní barvu", "Restore original colour"),
+            tr(en, "Vrátit původní barvu", "Restaurar cor original"),
         );
         if restore.clicked() {
             c = Colour::new(*rgb);
@@ -656,9 +656,9 @@ pub fn color_button(ui: &mut Ui, key: impl std::hash::Hash, rgb: &mut [u8; 3]) -
             if layout::action_cell(
                 &mut cols[0],
                 if copied {
-                    tr(en, "Zkopírováno", "Copied")
+                    tr(en, "Zkopírováno", "Copiado")
                 } else {
-                    tr(en, "Kopírovat RGB", "Copy RGB")
+                    tr(en, "Kopírovat RGB", "Copiar RGB")
                 },
                 false,
             ) {
@@ -672,10 +672,10 @@ pub fn color_button(ui: &mut Ui, key: impl std::hash::Hash, rgb: &mut [u8; 3]) -
                 c.copied = Some(Instant::now());
                 cols[0].ctx().request_repaint_after(Duration::from_secs(1));
             }
-            cancel = layout::action_cell(&mut cols[1], tr(en, "Zrušit", "Cancel"), false);
+            cancel = layout::action_cell(&mut cols[1], tr(en, "Zrušit", "Cancelar"), false);
             applied = cols[2]
                 .add_enabled_ui(valid.is_some(), |ui| {
-                    layout::primary(ui, tr(en, "Použít", "Apply"))
+                    layout::primary(ui, tr(en, "Použít", "Aplicar"))
                 })
                 .inner;
         });

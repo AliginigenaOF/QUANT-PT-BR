@@ -470,7 +470,7 @@ impl Panel {
     pub fn expire(&mut self, en: bool) {
         if self.share.as_ref().is_some_and(|s| !s.state.open()) {
             self.stop();
-            self.message = tr(en, "Přenos skončil.", "Session ended.").into();
+            self.message = tr(en, "Přenos skončil.", "Sessão encerrada.").into();
         }
     }
     pub fn banner(&mut self, ui: &mut Ui, en: bool) -> bool {
@@ -482,7 +482,7 @@ impl Panel {
         let r = line(ui, ui.available_width(), 31.);
         let title = format!(
             "{} · {}:{:02}",
-            tr(en, "Přenos souborů", "File transfer"),
+            tr(en, "Přenos souborů", "Transferência de arquivos"),
             secs / 60,
             secs % 60
         );
@@ -490,7 +490,7 @@ impl Panel {
         if choice(
             ui,
             r.with_min_x(r.right() - 74.),
-            tr(en, "Ukončit", "Stop"),
+            tr(en, "Ukončit", "Parar"),
             false,
         )
         .clicked()
@@ -527,7 +527,7 @@ impl Panel {
         let a = s.state.activity.lock().unwrap();
         format!(
             "{}  ↓ {}  ↑ {}{}",
-            tr(en, "Přenos", "Transfer"),
+            tr(en, "Přenos", "Transferir"),
             a.received,
             a.sent,
             if a.pending > 0 { "  …" } else { "" }
@@ -540,23 +540,23 @@ impl Panel {
             edge,
             t(
                 "Zóna při tažení k okraji monitoru",
-                "Drop zone at screen edges",
+                "Área de soltar nas bordas",
             ),
         );
         if let Some(s) = &self.share {
             ui.colored_label(green(), self.activity(en));
             if suite::button(
                 ui,
-                t("Otevřít přijaté soubory", "Open received files"),
+                t("Otevřít přijaté soubory", "Abrir recebidos"),
                 false,
             ) {
                 let _ = system::explore(&s.state.folder, false);
             }
             let incoming = s.state.text.lock().unwrap().1.clone();
             if !incoming.is_empty() {
-                ui.label(t("Z telefonu", "From phone"));
+                ui.label(t("Z telefonu", "Do celular"));
                 ui.add(Label::new(&incoming).wrap().selectable(true));
-                if suite::button(ui, t("Kopírovat text", "Copy text"), false) {
+                if suite::button(ui, t("Kopírovat text", "Copiar texto"), false) {
                     ui.ctx().copy_text(incoming);
                 }
             }
@@ -564,20 +564,20 @@ impl Panel {
         self.add_ui(ui, en, 34.);
         ui.add(
             TextEdit::singleline(&mut self.draft)
-                .hint_text(t("Text nebo odkaz", "Text or link"))
+                .hint_text(t("Text nebo odkaz", "Texto ou link"))
                 .char_limit(16000)
                 .desired_width(f32::INFINITY),
         );
         if suite::button(
             ui,
-            t("Sdílet text s telefonem", "Share text with phone"),
+            t("Sdílet text s telefonem", "Enviar texto ao celular"),
             false,
         ) {
             self.portal_text(&self.draft.clone());
         }
         if !self.published.is_empty() {
             ui.add(Label::new(&self.published).truncate());
-            if ui.button(t("Odebrat text", "Remove text")).clicked() {
+            if ui.button(t("Odebrat text", "Remover texto")).clicked() {
                 self.portal_text("");
             }
         }
@@ -600,7 +600,7 @@ impl Panel {
         if choice(
             ui,
             area,
-            tr(en, "+ Přidat soubory z PC", "+ Add files from PC"),
+            tr(en, "+ Přidat soubory z PC", "+ Arquivos do PC"),
             false,
         )
         .clicked()
@@ -636,7 +636,7 @@ impl Panel {
             row.with_max_x(row.right() - 103.),
             &format!(
                 "{} · {}",
-                tr(en, "Pro telefon", "For phone"),
+                tr(en, "Pro telefon", "Para o celular"),
                 self.files.len()
             ),
             green(),
@@ -645,7 +645,7 @@ impl Panel {
         let clear = choice(
             ui,
             row.with_min_x(row.right() - 100.),
-            tr(en, "Odebrat vše", "Remove all"),
+            tr(en, "Odebrat vše", "Remover tudo"),
             false,
         )
         .clicked();
@@ -798,29 +798,29 @@ impl App {
                 row(0.),
                 &format!(
                     "{}  ·  {:02}:{:02}",
-                    t("Sdílení", "Sharing"),
+                    t("Sdílení", "Compartilhando"),
                     secs / 60,
                     secs % 60
                 ),
                 green(),
                 true,
             );
-            if choice(ui, row(1.), t("Kopírovat odkaz", "Copy link"), false).clicked() {
+            if choice(ui, row(1.), t("Kopírovat odkaz", "Copiar link"), false).clicked() {
                 ui.ctx().copy_text(share.url.clone());
-                p.message = t("Odkaz zkopírován", "Link copied").into();
+                p.message = t("Odkaz zkopírován", "Link copiado").into();
             }
-            if choice(ui, row(2.), t("Přijaté soubory", "Received files"), false).clicked()
+            if choice(ui, row(2.), t("Přijaté soubory", "Arquivos recebidos"), false).clicked()
                 && let Err(e) = system::explore(&state.folder, false)
             {
                 self.notice = e;
             }
-            let stop = button(ui, row(3.), t("Ukončit", "Stop sharing"), true, false).clicked();
+            let stop = button(ui, row(3.), t("Ukončit", "Parar de compartilhar"), true, false).clicked();
             let a = state.activity.lock().unwrap();
             let stats = format!(
                 "{} {}   ·   {} {}",
-                t("Přijato", "Received"),
+                t("Přijato", "Recebido"),
                 a.received,
-                t("Odesláno", "Sent"),
+                t("Odesláno", "Enviado"),
                 a.sent
             );
             ui.colored_label(TEXT, stats);
@@ -832,7 +832,7 @@ impl App {
                     &format!(
                         "{}  {}",
                         if a.failed {
-                            t("Chyba", "Failed")
+                            t("Chyba", "Falhou")
                         } else {
                             "✓"
                         },
@@ -853,14 +853,14 @@ impl App {
                 &mut p.background,
                 t(
                     "Přenášet i při přepnutí nebo minimalizaci",
-                    "Keep sharing when switching tools or minimizing",
+                    "Continuar ao trocar de ferramenta ou minimizar",
                 ),
             );
             controls::hint(
                 ui,
                 t(
                     "Načti QR na telefonu. Výběr se aktualizuje sám. Odebrání zablokuje nová stažení.",
-                    "Scan the QR on your phone. The list updates automatically. Removing a file blocks new downloads.",
+                    "Escaneie o QR no celular. A lista se atualiza sozinha. Remover um arquivo bloqueia novos downloads.",
                 ),
             );
             p.list_ui(ui, en, h);
@@ -868,7 +868,7 @@ impl App {
             if choice(
                 ui,
                 r,
-                t("Obnovit čas na 15 minut", "Reset timer to 15 minutes"),
+                t("Obnovit čas na 15 minut", "Reiniciar os 15 minutos"),
                 false,
             )
             .clicked()
@@ -883,7 +883,7 @@ impl App {
             }
             let top = line(ui, width, h);
             let refresh = top.with_min_x(top.right() - if small { 77. } else { 95. });
-            if choice(ui, refresh, t("Obnovit", "Refresh"), false).clicked() {
+            if choice(ui, refresh, t("Obnovit", "Atualizar"), false).clicked() {
                 p.scan(&self.p.mobile.ip);
                 p.message.clear();
             }
@@ -891,7 +891,7 @@ impl App {
                 label(
                     ui,
                     top.with_max_x(refresh.left() - 6.),
-                    t("Chybí místní síť", "No local network"),
+                    t("Chybí místní síť", "Sem rede local"),
                     RED,
                     true,
                 );
@@ -915,7 +915,7 @@ impl App {
                     ui,
                     t(
                         "Pro příjem z telefonu stačí spustit sdílení.",
-                        "To receive from your phone, just start sharing.",
+                        "Para receber do celular, basta iniciar o compartilhamento.",
                     ),
                 );
             }
@@ -925,7 +925,7 @@ impl App {
                     button(
                         ui,
                         r,
-                        t("Spustit sdílení · 15 min", "Start sharing · 15 min"),
+                        t("Spustit sdílení · 15 min", "Compartilhar · 15 min"),
                         true,
                         true,
                     )
@@ -943,7 +943,7 @@ impl App {
                     Err(e) => {
                         self.notice = format!(
                             "{}  {e}",
-                            t("Sdílení nelze spustit.", "Could not start sharing.")
+                            t("Sdílení nelze spustit.", "Não foi possível compartilhar.")
                         )
                     }
                 }
@@ -952,7 +952,7 @@ impl App {
                 ui,
                 t(
                     "Telefon i PC připoj ke stejné důvěryhodné síti. Přenos je nešifrovaný. Kdo má odkaz, může posílat soubory a stahovat výběr.",
-                    "Use the same trusted network. Transfers are unencrypted. Anyone with the link can upload and download selected files.",
+                    "Use a mesma rede confiável. As transferências não são criptografadas. Quem tiver o link pode enviar e baixar os arquivos selecionados.",
                 ),
             );
             p.list_ui(ui, en, h);
@@ -961,7 +961,7 @@ impl App {
                 if choice(
                     ui,
                     r,
-                    t("Otevřít přijaté soubory", "Open received files"),
+                    t("Otevřít přijaté soubory", "Abrir recebidos"),
                     false,
                 )
                 .clicked()

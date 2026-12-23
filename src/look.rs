@@ -69,7 +69,7 @@ impl App {
         let count = ACCENTS.len() + 2;
         let (_, area) = row(
             ui,
-            t("Barva", "Accent colour"),
+            t("Barva", "Cor de destaque"),
             "",
             step * count as f32,
             true,
@@ -119,7 +119,7 @@ impl App {
         );
         picker.spacing_mut().interact_size = cell.size();
         let edit = picker.color_edit_button_srgb(&mut custom);
-        controls::tooltip(&edit, t("Vlastní barva", "Custom colour"));
+        controls::tooltip(&edit, t("Vlastní barva", "Cor personalizada"));
         if edit.changed() {
             look.accent = Some(custom);
         }
@@ -128,27 +128,27 @@ impl App {
         dropdown(
             ui,
             "motion",
-            t("Animace", "Animations"),
+            t("Animace", "Animações"),
             &mut motion,
             &[
-                ("0".into(), t("Vypnuté", "Off").into()),
-                ("60".into(), t("Rychlé", "Fast").into()),
+                ("0".into(), t("Vypnuté", "Desligado").into()),
+                ("60".into(), t("Rychlé", "Rápidas").into()),
                 ("100".into(), t("Normální", "Normal").into()),
-                ("180".into(), t("Plynulé", "Relaxed").into()),
+                ("180".into(), t("Plynulé", "Suaves").into()),
             ],
         );
         look.motion = motion.parse().unwrap_or(100);
         dropdown(
             ui,
             "start-page",
-            t("Po otevření ukázat", "Open on"),
+            t("Po otevření ukázat", "Abrir em"),
             &mut look.start,
             &[
-                ("tools".into(), t("Nástroje", "Tools").into()),
-                ("favorites".into(), t("Oblíbené", "Favorites").into()),
-                ("library".into(), t("Knihovna", "Library").into()),
-                ("clipping".into(), t("Klipování", "Clipping").into()),
-                ("capture".into(), t("Nahrávání", "Recording").into()),
+                ("tools".into(), t("Nástroje", "Ferramentas").into()),
+                ("favorites".into(), t("Oblíbené", "Favoritos").into()),
+                ("library".into(), t("Knihovna", "Biblioteca").into()),
+                ("clipping".into(), t("Klipování", "Clipes").into()),
+                ("capture".into(), t("Nahrávání", "Gravação").into()),
             ],
         );
         let orders = [Order::Default, Order::Favorites, Order::Used, Order::Name];
@@ -160,13 +160,13 @@ impl App {
         dropdown(
             ui,
             "tool-order",
-            t("Pořadí nástrojů", "Tool order"),
+            t("Pořadí nástrojů", "Ordem das ferramentas"),
             &mut order,
             &[
-                ("0".into(), t("Výchozí", "Default").into()),
-                ("1".into(), t("Oblíbené první", "Favorites first").into()),
-                ("2".into(), t("Nejpoužívanější", "Most used").into()),
-                ("3".into(), t("Podle abecedy", "Alphabetical").into()),
+                ("0".into(), t("Výchozí", "Padrão").into()),
+                ("1".into(), t("Oblíbené první", "Favoritos primeiro").into()),
+                ("2".into(), t("Nejpoužívanější", "Mais usadas").into()),
+                ("3".into(), t("Podle abecedy", "Alfabética").into()),
             ],
         );
         look.order = orders[order.parse::<usize>().unwrap_or(0).min(3)];
@@ -174,19 +174,19 @@ impl App {
         dropdown(
             ui,
             "badge-corner",
-            t("Roh pro stav záznamu", "Capture badge corner"),
+            t("Roh pro stav záznamu", "Canto do indicador de captura"),
             &mut corner,
             &[
-                ("0".into(), t("Vpravo nahoře", "Top right").into()),
-                ("1".into(), t("Vlevo nahoře", "Top left").into()),
-                ("2".into(), t("Vpravo dole", "Bottom right").into()),
-                ("3".into(), t("Vlevo dole", "Bottom left").into()),
+                ("0".into(), t("Vpravo nahoře", "Superior direito").into()),
+                ("1".into(), t("Vlevo nahoře", "Superior esquerdo").into()),
+                ("2".into(), t("Vpravo dole", "Inferior direito").into()),
+                ("3".into(), t("Vlevo dole", "Inferior esquerdo").into()),
             ],
         );
         look.corner = corner.parse().unwrap_or(0);
         number(
             ui,
-            t("Krytí stavu (%)", "Badge opacity (%)"),
+            t("Krytí stavu (%)", "Opacidade do indicador (%)"),
             &mut look.opacity,
             20,
             100,
@@ -196,14 +196,14 @@ impl App {
                 ui,
                 t(
                     "Nástroj skryješ pravým tlačítkem v nabídce. Hledání ho najde i potom.",
-                    "Right-click a tool in the menu to hide it. Search still finds it.",
+                    "Botão direito numa ferramenta do menu para ocultá-la. A busca ainda a encontra.",
                 ),
             );
         } else {
             let mut show = false;
             let label = format!(
                 "{} ({})",
-                t("Skryté nástroje", "Hidden tools"),
+                t("Skryté nástroje", "Ferramentas ocultas"),
                 look.hidden.len()
             );
             if setting(
@@ -212,7 +212,7 @@ impl App {
                 &label,
                 t(
                     "Zapnutím je vrátíš do nabídky.",
-                    "Switch on to bring them back.",
+                    "Ative para trazê-las de volta.",
                 ),
                 false,
             ) {
@@ -220,7 +220,7 @@ impl App {
             }
         }
         ui.add_space(8.);
-        if layout::action_cell(ui, t("Výchozí vzhled", "Reset look"), false) {
+        if layout::action_cell(ui, t("Výchozí vzhled", "Redefinir aparência"), false) {
             *look = Settings {
                 hidden: std::mem::take(&mut look.hidden),
                 uses: std::mem::take(&mut look.uses),

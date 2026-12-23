@@ -55,15 +55,15 @@ fn report_link_is_scoped_and_encoded() {
 /// Encoder and profile codes with readable names. Numbers stay as they are.
 fn choice_name(en: bool, code: &str) -> &str {
     match code {
-        "auto" => tr(en, "Automaticky", "Automatic"),
+        "auto" => tr(en, "Automaticky", "Automático"),
         "nvenc" => "NVIDIA H.264",
         "hevc" => "NVIDIA HEVC",
         "amf" => "AMD",
         "qsv" => "Intel",
-        "cpu" => tr(en, "Procesor", "Processor"),
-        "fast" => tr(en, "Nejmenší zátěž", "Lowest load"),
-        "balanced" => tr(en, "Vyvážený", "Balanced"),
-        "quality" => tr(en, "Nejlepší kvalita", "Best quality"),
+        "cpu" => tr(en, "Procesor", "Processador"),
+        "fast" => tr(en, "Nejmenší zátěž", "Menor carga"),
+        "balanced" => tr(en, "Vyvážený", "Equilibrado"),
+        "quality" => tr(en, "Nejlepší kvalita", "Melhor qualidade"),
         _ => code,
     }
 }
@@ -98,121 +98,121 @@ pub(super) fn message(en: bool, code: &str) -> String {
         "clean-unavailable" => tr(
             en,
             "Verze bez vodoznaku není dostupná. Zkus Nejlepší dostupné.",
-            "No watermark-free version is available. Try Best available.",
+            "Não há versão sem marca d'água. Tente Melhor disponível.",
         ),
         "cursor" => tr(
             en,
             "Pozici kurzoru nelze přečíst nebo změnit.",
-            "Can't read or move the cursor.",
+            "Não foi possível ler ou mover o cursor.",
         ),
         "blocked" => tr(
             en,
             "Windows kliknutí zablokoval.",
-            "Windows blocked the click.",
+            "O Windows bloqueou o clique.",
         ),
         "screen" => tr(
             en,
             "Bod je mimo dostupnou obrazovku.",
-            "Point outside the available screen.",
+            "Ponto fora da tela disponível.",
         ),
         "self" => tr(
             en,
             "Bod míří na QUANT. Přesuň okno stranou.",
-            "Point over QUANT. Move the window aside.",
+            "O ponto está sobre o QUANT. Afaste a janela.",
         ),
         "active" => tr(
             en,
             "Autoclicker už běží.",
-            "Auto clicker is already running.",
+            "O auto clicker já está em execução.",
         ),
         "invalid" => tr(
             en,
             "Zkontroluj interval a počet bodů.",
-            "Check the interval and point count.",
+            "Verifique o intervalo e o número de pontos.",
         ),
         "folder" => tr(
             en,
             "Složku nelze otevřít. Zkontroluj cestu v nastavení.",
-            "Can't open folder. Check the output path in Settings.",
+            "Não foi possível abrir a pasta. Confira o caminho de saída em Configurações.",
         ),
         "invalidName" => tr(
             en,
             "Zadej platný název souboru.",
-            "Enter a valid file name.",
+            "Digite um nome de arquivo válido.",
         ),
         "exists" => tr(
             en,
             "Tento název už existuje.",
-            "This name is already taken.",
+            "Este nome já está em uso.",
         ),
         "renameFailed" => tr(
             en,
             "Přejmenování selhalo. Zavři soubor a zkus to znovu.",
-            "Couldn't rename. Close the file and try again.",
+            "Não foi possível renomear. Feche o arquivo e tente de novo.",
         ),
         "clipboard" => tr(
             en,
             "Schránka je obsazená. Zkus to znovu.",
-            "Clipboard busy. Try again.",
+            "Área de transferência ocupada. Tente de novo.",
         ),
         "missing" | "Soubor se změnil nebo už není v knihovně. Obnov seznam." => tr(
             en,
             "Soubor se změnil. Obnov knihovnu.",
-            "File changed or missing. Refresh the library.",
+            "Arquivo alterado ou ausente. Atualize a biblioteca.",
         ),
         "Soubor se nepodařilo přesunout do koše." => tr(
             en,
             "Přesun do koše selhal. Zkus soubor zavřít.",
-            "Can't recycle file. Close it and try again.",
+            "Não foi possível excluir o arquivo. Feche-o e tente de novo.",
         ),
         "writeFailed" => tr(
             en,
             "Zápis selhal. Zkontroluj místo na disku.",
-            "Can't save. Check free disk space.",
+            "Não foi possível salvar. Verifique o espaço em disco.",
         ),
         "excludeFailed" => tr(
             en,
             "Windows nedokázal skrýt QUANT v záznamu. Vyber konkrétní okno nebo vypni vynechání QUANT.",
-            "Windows could not exclude QUANT. Select a window or disable QUANT exclusion.",
+            "O Windows não conseguiu excluir o QUANT da captura. Selecione uma janela ou desative essa exclusão.",
         ),
         "desktopDenied" => tr(
             en,
             "Plocha je zamčená nebo nedostupná. Po odemčení se snímání obnoví.",
-            "Desktop unavailable. Capture will retry after unlock.",
+            "Área de trabalho indisponível. A captura tentará de novo após o desbloqueio.",
         ),
         "captureDenied" | "Encoder 0x80070005" => tr(
             en,
             "Windows odmítl přístup (0x80070005). Zkontroluj zdroj a oprávnění snímání.",
-            "Windows denied access (0x80070005). Check capture source and permissions.",
+            "O Windows negou o acesso (0x80070005). Verifique a fonte de captura e as permissões.",
         ),
         "timeout" | "displayStalled" => tr(
             en,
             "Obraz není dostupný. Zkontroluj zdroj.",
-            "Display unavailable. Check your capture source.",
+            "Tela indisponível. Verifique a fonte de captura.",
         ),
-        "windowGone" => tr(en, "Vyber okno znovu.", "Select the window again."),
+        "windowGone" => tr(en, "Vyber okno znovu.", "Selecione a janela de novo."),
         "warming" => tr(
             en,
             "Klip se připravuje. Zkus to za chvíli.",
-            "Getting ready. Try again in a moment.",
+            "Preparando. Tente de novo em instantes.",
         ),
         "replayOff" => tr(
             en,
             "Klipy jsou pozastavené. Obnov je v Nástroje → Klipování.",
-            "Clips paused. Resume them in Tools → Clipping.",
+            "Clipes pausados. Retome em Ferramentas → Clipes.",
         ),
         "asleep" => tr(
             en,
             "Klipy čekají na hru nebo celou obrazovku.",
-            "Clips are waiting for a game or fullscreen.",
+            "Os clipes aguardam um jogo ou tela cheia.",
         ),
         "running" => tr(
             en,
             "Počkej na uložení klipu nebo ukonči nahrávání.",
-            "Wait for the clip to save or stop recording.",
+            "Espere o clipe salvar ou pare a gravação.",
         ),
-        "saving" => tr(en, "Ukládám předchozí klip.", "Saving the previous clip."),
-        "stopping" => tr(en, "Dokončuji záznam.", "Finishing capture."),
+        "saving" => tr(en, "Ukládám předchozí klip.", "Salvando o clipe anterior."),
+        "stopping" => tr(en, "Dokončuji záznam.", "Finalizando a captura."),
         _ => return code.to_owned(),
     }
     .into()
@@ -228,7 +228,7 @@ impl App {
             self.notice = tr(
                 self.p.en,
                 "Znovu vyber okno před spuštěním.",
-                "Select the window again before starting.",
+                "Selecione a janela de novo antes de iniciar.",
             )
             .into();
             return;
@@ -265,7 +265,7 @@ impl App {
                 self.notice = tr(
                     self.p.en,
                     "Některá zkratka je obsazená. Změň ji v Nastavení → Zkratky.",
-                    "Shortcut in use. Change it in Settings → Keybinds.",
+                    "Atalho em uso. Altere em Configurações → Atalhos.",
                 )
                 .into();
             }
@@ -314,7 +314,7 @@ impl App {
         let width = if self.p.compact { 150. } else { 210. };
         let (_, area) = row(ui, label, "", width, false);
         let key = match self.record.draft.keys[index].as_str() {
-            "" => tr(self.p.en, "Nastavit", "Bind").to_owned(),
+            "" => tr(self.p.en, "Nastavit", "Definir").to_owned(),
             key => key.to_owned(),
         };
         if place(ui, area, Button::new(key).truncate()).clicked() {
@@ -345,10 +345,10 @@ impl App {
                 "settings-tabs",
                 &mut selected,
                 &[
-                    tr(en, "Obecné", "General"),
-                    tr(en, "Zkratky", "Keybinds"),
-                    tr(en, "Aktivita", "Activity"),
-                    tr(en, "Vzhled", "Look"),
+                    tr(en, "Obecné", "Geral"),
+                    tr(en, "Zkratky", "Atalhos"),
+                    tr(en, "Aktivita", "Atividade"),
+                    tr(en, "Vzhled", "Aparência"),
                 ],
             ) {
                 self.cancel_bind();
@@ -362,7 +362,7 @@ impl App {
             let labels = [
                 "Start",
                 "Video",
-                tr(en, "Zvuk", "Audio"),
+                tr(en, "Zvuk", "Áudio"),
                 tr(en, "Paměť", "Buffer"),
             ];
             self.record.tab = self.record.tab.min(if clips { 3 } else { 2 });
@@ -384,7 +384,7 @@ impl App {
         let (r, area) = row(
             ui,
             if settings {
-                tr(en, "Složka výsledků", "Output folder")
+                tr(en, "Složka výsledků", "Pasta de saída")
             } else {
                 ""
             },
@@ -434,12 +434,12 @@ impl App {
         if link.clicked() {
             self.open_output()
         }
-        if place(ui, area, Button::new(tr(en, "Změnit", "Change"))).clicked() {
+        if place(ui, area, Button::new(tr(en, "Změnit", "Alterar"))).clicked() {
             if self.a.hub.view().recording || self.busy {
                 self.notice = tr(
                     en,
                     "Nejprve zastav záznam a aktivní úlohy.",
-                    "Stop recording and active tasks first.",
+                    "Pare a gravação e as tarefas ativas primeiro.",
                 )
                 .into()
             } else if let Some(p) = rfd::FileDialog::new()
@@ -563,7 +563,7 @@ impl App {
                 RED,
                 t(
                     "Zkratky nejsou aktivní. Zkontroluj je v Nastavení → Zkratky.",
-                    "Hotkeys inactive. Check Settings → Keybinds.",
+                    "Atalhos inativos. Veja Configurações → Atalhos.",
                 ),
             );
         }
@@ -572,14 +572,14 @@ impl App {
                 RED,
                 t(
                     "Zvol zdroj na kartě Video a potvrď nastavení.",
-                    "Select your source under Video and apply settings.",
+                    "Selecione a fonte em Vídeo e aplique.",
                 ),
             );
         }
         if self.record.tab == 0 {
             let cfg = &self.p.record;
             let source = if cfg.window != 0 {
-                t("Okno", "Window").to_string()
+                t("Okno", "Janela").to_string()
             } else {
                 format!("Monitor {}", cfg.monitor + 1)
             };
@@ -590,14 +590,14 @@ impl App {
                 if cfg.mic { t("Mikrofon", "Mic") } else { "" }
             );
             let status = if v.recovering {
-                t("Obnovuji…", "Recovering…").into()
+                t("Obnovuji…", "Recuperando…").into()
             } else if v.recording {
                 format!("REC · {:02}:{:02}", v.elapsed / 60, v.elapsed % 60)
             } else {
                 format!(
                     "{source} · {}",
                     if desc.is_empty() {
-                        t("Bez zvuku", "Muted")
+                        t("Bez zvuku", "Mudo")
                     } else {
                         &desc
                     }
@@ -635,29 +635,29 @@ impl App {
             if self.page == "clipping" {
                 let seconds = self.p.record.seconds;
                 let state = if v.sleeping && self.p.record.games_only {
-                    t("Čeká na hru", "Waiting for a game")
+                    t("Čeká na hru", "Aguardando um jogo")
                 } else if v.sleeping {
-                    t("Čeká na celou obrazovku", "Waiting for fullscreen")
+                    t("Čeká na celou obrazovku", "Aguardando tela cheia")
                 } else if v.stopping {
-                    t("Zastavuji…", "Stopping…")
+                    t("Zastavuji…", "Parando…")
                 } else if !v.replay {
                     if self.p.resume[1] {
-                        t("Pauza do dalšího spuštění", "Paused until next launch")
+                        t("Pauza do dalšího spuštění", "Pausado até a próxima abertura")
                     } else {
-                        t("Vypnuto", "Off")
+                        t("Vypnuto", "Desligado")
                     }
                 } else if v.recovering {
-                    t("Obnovuji obraz…", "Reconnecting…")
+                    t("Obnovuji obraz…", "Reconectando…")
                 } else if !v.ready {
-                    t("Připravuji…", "Getting ready…")
+                    t("Připravuji…", "Preparando…")
                 } else {
-                    t("Připraveno", "Ready")
+                    t("Připraveno", "Pronto")
                 };
                 let mut replay = v.replay;
                 if setting(
                     ui,
                     &mut replay,
-                    t("Klipy", "Clips"),
+                    t("Klipy", "Clipes"),
                     &format!("{state} · {seconds} s"),
                     true,
                 ) && active
@@ -666,11 +666,11 @@ impl App {
                 }
                 ui.add_space(if self.p.compact { 7. } else { 10. });
                 let label = if v.saving > 0 {
-                    t("Ukládám…", "Saving…").to_owned()
+                    t("Ukládám…", "Salvando…").to_owned()
                 } else if !v.replay {
-                    t("Zapnout klipy", "Enable clips").to_owned()
+                    t("Zapnout klipy", "Ativar clipes").to_owned()
                 } else {
-                    format!("{} {seconds} s", t("Uložit posledních", "Save last"))
+                    format!("{} {seconds} s", t("Uložit posledních", "Salvar últimos"))
                 };
                 let key = &self.p.record.keys[if v.replay { 2 } else { 1 }];
                 if self.action_button(
@@ -686,9 +686,9 @@ impl App {
                 if self.action_button(
                     ui,
                     if v.recording {
-                        t("Zastavit záznam", "Stop recording")
+                        t("Zastavit záznam", "Parar gravação")
                     } else {
-                        t("Spustit záznam", "Start recording")
+                        t("Spustit záznam", "Iniciar gravação")
                     },
                     &self.p.record.keys[0],
                     true,
@@ -706,7 +706,7 @@ impl App {
                 (cfg.height, cfg.fps, cfg.bitrate)
             };
             let resolution = if height == 0 {
-                t("Původní", "Native").to_owned()
+                t("Původní", "Nativa").to_owned()
             } else {
                 format!("{height}p")
             };
@@ -742,7 +742,7 @@ impl App {
                     if cols[0]
                         .add_sized(
                             [cols[0].available_width(), 35.],
-                            Button::new(t("Knihovna", "Library")),
+                            Button::new(t("Knihovna", "Biblioteca")),
                         )
                         .clicked()
                     {
@@ -751,7 +751,7 @@ impl App {
                     if cols[1]
                         .add_sized(
                             [cols[1].available_width(), 35.],
-                            Button::new(t("Zkratky", "Keybinds")),
+                            Button::new(t("Zkratky", "Atalhos")),
                         )
                         .clicked()
                     {
@@ -771,7 +771,7 @@ impl App {
                     .unwrap_or(4);
                 let (_, area) = row(
                     ui,
-                    t("Posledních", "Last"),
+                    t("Posledních", "Últimos"),
                     "",
                     if self.p.compact { 178. } else { 300. },
                     true,
@@ -815,7 +815,7 @@ impl App {
                 let mut height = heights.iter().position(|v| *v == c.clip_height).unwrap_or(5);
                 let (_, area) = row(
                     ui,
-                    t("Rozlišení", "Resolution"),
+                    t("Rozlišení", "Resolução"),
                     "",
                     if self.p.compact { 214. } else { 300. },
                     true,
@@ -828,33 +828,33 @@ impl App {
                     &mut sub,
                     "heights",
                     &mut height,
-                    &[t("Plné", "Full"), "1080p", "720p", "480p", "360p"],
+                    &[t("Plné", "Completa"), "1080p", "720p", "480p", "360p"],
                 ) {
                     c.clip_height = heights[height];
                 }
-                self.key_row(ui, t("Uložit klip", "Save clip"), 2);
+                self.key_row(ui, t("Uložit klip", "Salvar clipe"), 2);
                 let c = &mut self.record.draft;
                 switch(
                     ui,
                     &mut c.games_only,
-                    t("Jen při hraní", "Only while gaming"),
+                    t("Jen při hraní", "Só durante jogos"),
                 );
                 switch(
                     ui,
                     &mut c.fullscreen_only,
-                    t("Jen na celé obrazovce", "Fullscreen only"),
+                    t("Jen na celé obrazovce", "Só em tela cheia"),
                 );
                 if !c.games_only && !c.fullscreen_only {
                     let mut idle = c.idle_fps.to_string();
                     dropdown(
                         ui,
                         "idle-fps",
-                        t("FPS mimo hru", "FPS outside games"),
+                        t("FPS mimo hru", "FPS fora de jogos"),
                         &mut idle,
                         &[
-                            ("0".into(), t("Stejné", "Same").into()),
-                            ("30".into(), t("30 · šetří GPU", "30 · saves GPU").into()),
-                            ("15".into(), t("15 · nejméně GPU", "15 · least GPU").into()),
+                            ("0".into(), t("Stejné", "Igual").into()),
+                            ("30".into(), t("30 · šetří GPU", "30 · poupa GPU").into()),
+                            ("15".into(), t("15 · nejméně GPU", "15 · mínimo de GPU").into()),
                         ],
                     );
                     c.idle_fps = idle.parse().unwrap_or(0);
@@ -862,14 +862,14 @@ impl App {
                 switch(
                     ui,
                     &mut c.name_app,
-                    t("Název hry v názvu souboru", "Game name in file names"),
+                    t("Název hry v názvu souboru", "Nome do jogo nos arquivos"),
                 );
                 if c.games_only {
                     hint(
                         ui,
                         t(
                             "Klipuje, jen když běží hra (Steam, Riot, Epic, Roblox a hry z herního panelu Windows). Jinak nic nezatěžuje.",
-                            "Clips only while a game runs (Steam, Riot, Epic, Roblox and games known to the Windows Game Bar). Otherwise it uses nothing.",
+                            "Clipes só com um jogo aberto (Steam, Riot, Epic, Roblox e jogos reconhecidos pela Game Bar). Fora isso, não consome nada.",
                         ),
                     );
                 } else if c.fullscreen_only {
@@ -877,7 +877,7 @@ impl App {
                         ui,
                         t(
                             "Při přepnutí na plochu se historie smaže.",
-                            "Leaving fullscreen clears clip history.",
+                            "Sair da tela cheia apaga o histórico de clipes.",
                         ),
                     );
                 } else {
@@ -885,15 +885,15 @@ impl App {
                         ui,
                         t(
                             "Klip uložíš zkratkou nebo z nabídky u hodin.",
-                            "Use your shortcut or the tray menu to save a clip.",
+                            "Use o atalho ou o menu da bandeja para salvar um clipe.",
                         ),
                     );
                 }
                 if ui
                     .button(if self.record.clip_advanced {
-                        t("Skrýt pokročilé", "Hide advanced")
+                        t("Skrýt pokročilé", "Ocultar avançado")
                     } else {
-                        t("Pokročilé nastavení", "Advanced settings")
+                        t("Pokročilé nastavení", "Configurações avançadas")
                     })
                     .clicked()
                 {
@@ -902,26 +902,26 @@ impl App {
                 if !self.record.clip_advanced {
                     return;
                 }
-                switch(ui, &mut c.eco_replay, t("Úsporné klipy", "Eco replay"));
+                switch(ui, &mut c.eco_replay, t("Úsporné klipy", "Replay econômico"));
                 hint(
                     ui,
                     t(
                         "Úsporný režim používá až 15 FPS a 5 Mb/s. Klipy kóduje grafická karta přímo v aplikaci.",
-                        "Eco uses up to 15 FPS and 5 Mb/s. The graphics card encodes clips inside the app.",
+                        "O modo econômico usa até 15 FPS e 5 Mb/s. A placa de vídeo codifica os clipes dentro do app.",
                     ),
                 );
-                number(ui, t("Vlastní FPS", "Custom FPS"), &mut c.clip_fps, 10, 240);
+                number(ui, t("Vlastní FPS", "FPS personalizado"), &mut c.clip_fps, 10, 240);
                 number(ui, "Mb/s", &mut c.clip_bitrate, 1, 150);
                 number(
                     ui,
-                    t("Délka klipu (s)", "Clip length (s)"),
+                    t("Délka klipu (s)", "Duração do clipe (s)"),
                     &mut c.seconds,
                     5,
                     600,
                 );
                 number(
                     ui,
-                    t("Limit paměti (MB)", "Memory limit (MB)"),
+                    t("Limit paměti (MB)", "Limite de memória (MB)"),
                     &mut c.memory,
                     64,
                     4096,
@@ -939,7 +939,7 @@ impl App {
                 if ui
                     .button(format!(
                         "{} · {estimate} MB",
-                        t("Doporučený limit", "Recommended limit")
+                        t("Doporučený limit", "Limite recomendado")
                     ))
                     .clicked()
                 {
@@ -965,7 +965,7 @@ impl App {
                     if sources.is_empty() {
                         sources.push((id.clone(), format!("Monitor {}", c.monitor + 1)))
                     }
-                    dropdown(ui, "source", t("Zdroj", "Source"), &mut id, &sources);
+                    dropdown(ui, "source", t("Zdroj", "Fonte"), &mut id, &sources);
                     if let Some(m) = id.strip_prefix('m') {
                         c.monitor = m.parse().unwrap_or_default();
                         c.window = 0
@@ -988,10 +988,10 @@ impl App {
                         (60, if clips { 24 } else { 32 }, "quality", 0),
                     ];
                     let names = vec![
-                        t("Úsporné", "Light"),
-                        t("Hraní", "Gaming"),
-                        t("Vyvážené", "Balanced"),
-                        t("Detaily", "Detailed"),
+                        t("Úsporné", "Leve"),
+                        t("Hraní", "Jogos"),
+                        t("Vyvážené", "Equilibrado"),
+                        t("Detaily", "Detalhado"),
                     ];
                     let mut p = profiles
                         .iter()
@@ -1017,28 +1017,28 @@ impl App {
                         &format!(
                             "{}{} FPS · {} Mb/s · {} {} MB/min",
                             if clips {
-                                t("Klipy · ", "Clips · ")
+                                t("Klipy · ", "Clipes · ")
                             } else {
-                                t("Záznam · ", "Recording · ")
+                                t("Záznam · ", "Gravação · ")
                             },
                             *fps,
                             *bitrate,
-                            t("asi", "about"),
+                            t("asi", "aprox."),
                             (*bitrate as f32 * 7.5).round()
                         ),
                     );
                     if !clips && p == 1 {
-                        hint(ui, t("Hraní omezuje výšku na 1080p a šetří GPU při 60 FPS.", "Gaming caps output at 1080p to reduce GPU load at 60 FPS."));
+                        hint(ui, t("Hraní omezuje výšku na 1080p a šetří GPU při 60 FPS.", "O modo Jogos limita a saída a 1080p para reduzir a carga da GPU a 60 FPS."));
                     }
                     if !clips {
                         let mut text = height.to_string();
                         dropdown(
                             ui,
                             "record-height",
-                            t("Rozlišení", "Resolution"),
+                            t("Rozlišení", "Resolução"),
                             &mut text,
                             &[
-                                ("0".into(), t("Původní", "Native").into()),
+                                ("0".into(), t("Původní", "Nativa").into()),
                                 ("2160".into(), "4K (2160p)".into()),
                                 ("1440".into(), "1440p".into()),
                                 ("1080".into(), "1080p".into()),
@@ -1051,21 +1051,21 @@ impl App {
                                 ui,
                                 t(
                                     "Zvětšení obrazu zatěžuje GPU. Při hraní zvol původní nebo nižší rozlišení.",
-                                    "Upscaling increases GPU load. For gaming, use native resolution or lower.",
+                                    "Ampliar a resolução aumenta a carga da GPU. Para jogos, use a nativa ou menor.",
                                 ),
                             );
                         }
                     }
                     if self.page == "capture" {
                         let mut limit = c.limit_minutes.to_string();
-                        let mut limits = vec![("0".into(), t("Bez limitu", "No limit").into())];
+                        let mut limits = vec![("0".into(), t("Bez limitu", "Sem limite").into())];
                         for n in [1, 5, 10, 15, 30, 60, 90, 120, 180, 240, 360, 720] {
                             limits.push((n.to_string(), format!("{n} min")))
                         }
                         dropdown(
                             ui,
                             "limit",
-                            t("Zastavit záznam po", "Stop recording after"),
+                            t("Zastavit záznam po", "Parar gravação após"),
                             &mut limit,
                             &limits,
                         );
@@ -1077,7 +1077,7 @@ impl App {
                             &mut c.exclude_quant,
                             t(
                                 "Vynechat QUANT ze záznamů a klipů",
-                                "Exclude QUANT from recordings and clips",
+                                "Ocultar o QUANT de gravações e clipes",
                             ),
                         );
                         if c.exclude_quant {
@@ -1085,32 +1085,32 @@ impl App {
                                 ui,
                                 t(
                                     "Hlavní okno může zůstat otevřené. Během snímání ho Windows skryje i v dalších aplikacích pro záznam plochy.",
-                                    "You can keep the main window open. Windows also hides it from other desktop capture apps while capture is active.",
+                                    "A janela principal pode ficar aberta. O Windows também a oculta de outros apps de captura enquanto a captura está ativa.",
                                 ),
                             );
                         }
                     }
-                    switch(ui, &mut c.cursor, t("Zachytit kurzor", "Capture cursor"));
+                    switch(ui, &mut c.cursor, t("Zachytit kurzor", "Capturar cursor"));
                     if !clips && preset != "quality" {
                         hint(
                             ui,
                             t(
                                 "Barvy 4:2:0 šetří GPU. Pro 4:4:4 vyber Detaily.",
-                                "4:2:0 colour reduces GPU load. Select Detailed for 4:4:4.",
+                                "Cor 4:2:0 reduz a carga da GPU. Selecione Detalhado para 4:4:4.",
                             ),
                         );
                     } else if !clips {
                         switch(
                             ui,
                             &mut c.full_color,
-                            t("Barvy jako na monitoru (4:4:4)", "Screen-exact colour (4:4:4)"),
+                            t("Barvy jako na monitoru (4:4:4)", "Cor fiel à tela (4:4:4)"),
                         );
                         if c.full_color {
                             hint(
                                 ui,
                                 t(
                                     "Ostřejší barevný text za cenu vyšší zátěže GPU. Vyžaduje NVIDIA GTX 16 nebo novější a přehrávač s podporou HEVC 4:4:4.",
-                                    "Sharper coloured text at higher GPU load. Requires NVIDIA GTX 16 or newer and a player with HEVC 4:4:4 support.",
+                                    "Texto colorido mais nítido com mais carga de GPU. Requer NVIDIA GTX 16 ou superior e player com suporte a HEVC 4:4:4.",
                                 ),
                             );
                         }
@@ -1119,27 +1119,27 @@ impl App {
                         switch(
                             ui,
                             &mut c.hide,
-                            t("Při spuštění skrýt do lišty", "Minimize to tray on start"),
+                            t("Při spuštění skrýt do lišty", "Iniciar minimizado na bandeja"),
                         );
                         switch(
                             ui,
                             &mut c.constant_fps,
-                            t("Pevné FPS pro střih", "Fixed FPS for editing"),
+                            t("Pevné FPS pro střih", "FPS fixo para edição"),
                         );
                         hint(
                             ui,
                             t(
                                 "Když jsou pevné FPS vypnuté, QUANT šetří GPU vynecháním stejných snímků. Délka videa i zvuk zůstanou stejné.",
-                                "Leave off to skip unchanged frames and reduce GPU load. Video duration and audio stay the same.",
+                                "Desligado, pula quadros repetidos e alivia a GPU. Duração do vídeo e áudio não mudam.",
                             ),
                         );
                     }
                     ui.add_space(6.);
                     if ui
                         .button(if self.record.advanced {
-                            t("Skrýt pokročilé", "Hide advanced")
+                            t("Skrýt pokročilé", "Ocultar avançado")
                         } else {
-                            t("Pokročilé nastavení", "Advanced settings")
+                            t("Pokročilé nastavení", "Configurações avançadas")
                         })
                         .clicked()
                     {
@@ -1150,7 +1150,7 @@ impl App {
                         pick(
                             ui,
                             en,
-                            t("Výška (0 = původní)", "Height (0 = native)"),
+                            t("Výška (0 = původní)", "Altura (0 = nativa)"),
                             &mut text,
                             "0 480 720 900 1080 1440 2160",
                         );
@@ -1160,14 +1160,14 @@ impl App {
                         pick(
                             ui,
                             en,
-                            t("Enkodér", "Encoder"),
+                            t("Enkodér", "Codificador"),
                             &mut c.encoder,
                             "auto nvenc hevc amf qsv cpu",
                         );
-                        pick(ui,en, t("Profil", "Preset"), preset, "balanced fast quality");
+                        pick(ui,en, t("Profil", "Predefinição"), preset, "balanced fast quality");
                         number(
                             ui,
-                            t("Vlastní limit (min)", "Custom limit (min)"),
+                            t("Vlastní limit (min)", "Limite personalizado (min)"),
                             &mut c.limit_minutes,
                             0,
                             720,
@@ -1178,7 +1178,7 @@ impl App {
                 if v.recording {
                     ui.small(t(
                         "Pro změnu videa zastav nahrávání.",
-                        "Stop recording to change video.",
+                        "Pare a gravação para mudar o vídeo.",
                     ));
                 }
             }
@@ -1196,16 +1196,16 @@ impl App {
                         ui,
                         enabled,
                         if mic {
-                            t("Mikrofon", "Microphone")
+                            t("Mikrofon", "Microfone")
                         } else {
-                            t("Zvuk počítače", "System audio")
+                            t("Zvuk počítače", "Áudio do sistema")
                         },
                     );
 
                     if *enabled {
                         let mut choices = vec![(
                             String::new(),
-                            t("Výchozí zařízení", "Default device").to_owned(),
+                            t("Výchozí zařízení", "Dispositivo padrão").to_owned(),
                         )];
                         if let Some(s) = &self.record.sources {
                             for (id, name, input) in &s.audio {
@@ -1219,9 +1219,9 @@ impl App {
                                 ui,
                                 if mic { "mic" } else { "out" },
                                 if mic {
-                                    t("Vstup", "Input")
+                                    t("Vstup", "Entrada")
                                 } else {
-                                    t("Výstup", "Output")
+                                    t("Výstup", "Saída")
                                 },
                                 device,
                                 &choices,
@@ -1230,9 +1230,9 @@ impl App {
                         number(
                             ui,
                             if mic {
-                                t("Hlasitost mikrofonu (%)", "Mic volume (%)")
+                                t("Hlasitost mikrofonu (%)", "Volume do mic (%)")
                             } else {
-                                t("Hlasitost PC (%)", "PC volume (%)")
+                                t("Hlasitost PC (%)", "Volume do PC (%)")
                             },
                             volume,
                             0,
@@ -1240,11 +1240,11 @@ impl App {
                         );
                     }
                 }
-                switch(ui, &mut c.sounds, t("Zvukové signály", "Sound cues"));
+                switch(ui, &mut c.sounds, t("Zvukové signály", "Avisos sonoros"));
                 if c.sounds {
                     number(
                         ui,
-                        t("Hlasitost signálů (%)", "Cue volume (%)"),
+                        t("Hlasitost signálů (%)", "Volume dos avisos (%)"),
                         &mut c.cue_volume,
                         10,
                         100,
@@ -1254,7 +1254,7 @@ impl App {
                 pick(
                     ui,
                     en,
-                    t("Kvalita zvuku (kb/s)", "Quality (kb/s)"),
+                    t("Kvalita zvuku (kb/s)", "Qualidade (kb/s)"),
                     &mut rate,
                     "96 128 160 192",
                 );
@@ -1263,11 +1263,11 @@ impl App {
             _ => {
                 let mut listen = None;
                 for (i, label) in [
-                    t("Záznam", "Recording"),
-                    t("Klipování", "Clipping"),
-                    t("Uložit klip", "Save clip"),
-                    t("Otevřít QUANT", "Open QUANT"),
-                    t("Snímek obrazovky", "Screenshot"),
+                    t("Záznam", "Gravação"),
+                    t("Klipování", "Clipes"),
+                    t("Uložit klip", "Salvar clipe"),
+                    t("Otevřít QUANT", "Abrir QUANT"),
+                    t("Snímek obrazovky", "Captura de tela"),
                 ]
                 .iter()
                 .enumerate()
@@ -1295,7 +1295,7 @@ impl App {
                         Button::new(if self.record.listen == Some(i) {
                             "…"
                         } else {
-                            t("Nastavit", "Bind")
+                            t("Nastavit", "Definir")
                         }),
                     )
                     .clicked()
@@ -1332,7 +1332,7 @@ impl App {
                     ui,
                     t(
                         "Stiskni klávesu nebo tlačítko myši. Složitější kombinaci můžeš napsat, třeba Ctrl+E+Mouse4.",
-                        "Press a key or mouse button. You can type combinations like Ctrl+E+Mouse4.",
+                        "Pressione uma tecla ou botão do mouse. Combinações como Ctrl+E+Mouse4 podem ser digitadas.",
                     ),
                 );
                 if self.record.listen.is_some() {
@@ -1372,8 +1372,8 @@ impl App {
                 if setting(
                     ui,
                     &mut menu,
-                    t("Otevřít klávesou", "Open with a key"),
-                    t("Zobrazí QUANT odkudkoli.", "Open QUANT from anywhere."),
+                    t("Otevřít klávesou", "Abrir com uma tecla"),
+                    t("Zobrazí QUANT odkudkoli.", "Abre o QUANT de qualquer lugar."),
                     true,
                 ) {
                     c.keys[3] = if menu {
@@ -1382,7 +1382,7 @@ impl App {
                         String::new()
                     };
                 }
-                if ui.button(t("Výchozí zkratky", "Reset shortcuts")).clicked() {
+                if ui.button(t("Výchozí zkratky", "Redefinir atalhos")).clicked() {
                     self.cancel_bind();
                     let defaults = capture::Options::default().keys;
                     self.record.draft.keys[..3].clone_from_slice(&defaults[..3]);
@@ -1399,7 +1399,7 @@ impl App {
         if self.record.needs_keys || self.record.needs_source || self.record.draft != self.p.record
         {
             ui.columns(2, |cols| {
-                if primary(&mut cols[0], tr(en, "Použít nastavení", "Apply settings")) {
+                if primary(&mut cols[0], tr(en, "Použít nastavení", "Aplicar")) {
                     self.cancel_bind();
                     match capture::capture_setup(self.a.clone(), self.record.draft.clone()) {
                         Ok(()) => {
@@ -1420,7 +1420,7 @@ impl App {
                 if cols[1]
                     .add_enabled(
                         !self.record.needs_source,
-                        Button::new(tr(en, "Vrátit změny", "Revert")).min_size(vec2(
+                        Button::new(tr(en, "Vrátit změny", "Reverter")).min_size(vec2(
                             cols[1].available_width(),
                             if controls::compact(&cols[1]) {
                                 31.
@@ -1447,18 +1447,18 @@ impl App {
         for rec in [true, false] {
             let on = if rec { v.recording } else { v.replay };
             let label = if rec {
-                t("Nahrávání", "Recording")
+                t("Nahrávání", "Gravação")
             } else {
-                t("Klipování", "Clipping")
+                t("Klipování", "Clipes")
             };
             let value = if !on {
-                t("Vypnuto", "Off").into()
+                t("Vypnuto", "Desligado").into()
             } else if rec {
                 overlay::elapsed(v.elapsed)
             } else if v.sleeping {
-                t("Čeká", "Waiting").into()
+                t("Čeká", "Aguardando").into()
             } else if !v.ready {
-                t("Start", "Starting").into()
+                t("Start", "Iniciando").into()
             } else {
                 format!("{} s", self.p.record.seconds)
             };
@@ -1484,10 +1484,10 @@ impl App {
                     if rec {
                         "Stop"
                     } else {
-                        t("Pozastavit", "Pause")
+                        t("Pozastavit", "Pausar")
                     }
                 } else {
-                    t("Otevřít", "Open")
+                    t("Otevřít", "Abrir")
                 },
                 false,
             )
@@ -1504,26 +1504,26 @@ impl App {
         setting(
             ui,
             &mut self.p.show_record,
-            t("Čas nahrávání na obrazovce", "On-screen recording timer"),
+            t("Čas nahrávání na obrazovce", "Cronômetro de gravação na tela"),
             t(
                 "Vpravo nahoře i při hraní.",
-                "Top right, even while playing.",
+                "Canto superior direito, inclusive em jogo.",
             ),
             true,
         );
         setting(
             ui,
             &mut self.p.show_clips,
-            t("Stav klipů na obrazovce", "On-screen clip status"),
+            t("Stav klipů na obrazovce", "Status dos clipes na tela"),
             t(
                 "Když neběží souvislý záznam.",
-                "When no recording is running.",
+                "Quando não há gravação.",
             ),
             true,
         );
         let limit = self.p.record.limit_minutes;
         let msg = if limit == 0 {
-            t("Bez limitu", "No time limit").to_owned()
+            t("Bez limitu", "Sem limite de tempo").to_owned()
         } else {
             format!("{limit} min")
         };
@@ -1531,7 +1531,7 @@ impl App {
         if controls::choice(
             ui,
             r,
-            &format!("{} · {msg}", t("Limit záznamu", "Recording limit")),
+            &format!("{} · {msg}", t("Limit záznamu", "Limite de gravação")),
             false,
         )
         .clicked()
@@ -1545,11 +1545,11 @@ impl App {
         if setting(
             ui,
             &mut self.auto,
-            tr(en, "Spustit po startu Windows", "Start with Windows"),
+            tr(en, "Spustit po startu Windows", "Iniciar com o Windows"),
             tr(
                 en,
                 "Spustí QUANT na pozadí a připraví zkratky.",
-                "Run in the tray and enable shortcuts.",
+                "Roda na bandeja e ativa os atalhos.",
             ),
             true,
         ) && self.a.hwnd != 0
@@ -1570,12 +1570,12 @@ impl App {
         let small = self.p.compact;
         let (_, r) = row(
             ui,
-            t("Velikost okna", "Window size"),
+            t("Velikost okna", "Tamanho da janela"),
             "",
             if small { 116. } else { 166. },
             true,
         );
-        for (i, s) in [t("Malé", "Small"), t("Velké", "Large")].iter().enumerate() {
+        for (i, s) in [t("Malé", "Pequena"), t("Velké", "Grande")].iter().enumerate() {
             let w = (r.width() - 6.) / 2.;
             let rect =
                 Rect::from_min_size(r.min + vec2(i as f32 * (w + 6.), 0.), vec2(w, r.height()));
@@ -1586,7 +1586,7 @@ impl App {
         }
         let (_, r) = row(
             ui,
-            t("Jazyk", "Language"),
+            t("Jazyk", "Idioma"),
             "",
             if small { 110. } else { 120. },
             true,
@@ -1596,11 +1596,11 @@ impl App {
             ui,
             r,
             "language",
-            t("Jazyk", "Language"),
+            t("Jazyk", "Idioma"),
             &mut lang,
             &[
                 ("cs".into(), "Čeština".into()),
-                ("en".into(), "English".into()),
+                ("en".into(), "Português".into()),
             ],
         );
         if (lang == "en") != en {
@@ -1612,37 +1612,37 @@ impl App {
         setting(
             ui,
             &mut self.p.resume[1],
-            t("Klipy po spuštění", "Auto-start clips"),
+            t("Klipy po spuštění", "Ativar clipes ao abrir"),
             t(
                 "Po spuštění stačí stisknout zkratku pro uložení.",
-                "Start buffering clips when QUANT opens.",
+                "Começa o buffer quando o QUANT abre.",
             ),
             true,
         );
         setting(
             ui,
             &mut self.p.resume[0],
-            t("Obnovit nahrávání", "Resume recording"),
+            t("Obnovit nahrávání", "Retomar gravação"),
             t(
                 "Pokud běželo, začne nový soubor se stejným zvukem.",
-                "Start a new file with the same audio settings.",
+                "Inicia um novo arquivo com o mesmo áudio.",
             ),
             true,
         );
         setting(
             ui,
             &mut self.p.reveal_result,
-            t("Po dokončení ukázat soubor", "Show file when finished"),
+            t("Po dokončení ukázat soubor", "Mostrar arquivo ao terminar"),
             t(
                 "Otevře složku s výsledkem.",
-                "Open the output folder with the file selected.",
+                "Abre a pasta de saída com o arquivo selecionado.",
             ),
             true,
         );
         if setting(
             ui,
             &mut self.p.pinned,
-            t("Vždy navrchu", "Always on top"),
+            t("Vždy navrchu", "Sempre visível"),
             "",
             true,
         ) {
@@ -1656,20 +1656,20 @@ impl App {
         setting(
             ui,
             &mut self.p.greeting,
-            t("Pozdrav při přihlášení", "Welcome at sign-in"),
+            t("Pozdrav při přihlášení", "Boas-vindas ao entrar"),
             t(
                 "Po startu Windows otevře okno s pozdravem. Zavřeš ho křížkem nebo Pokračovat.",
-                "Opens a welcome window when Windows starts. Close it or press Continue.",
+                "Abre uma janela de boas-vindas quando o Windows inicia. Feche ou clique em Continuar.",
             ),
             true,
         );
         setting(
             ui,
             &mut self.p.check_updates,
-            t("Kontrolovat aktualizace", "Check for updates"),
+            t("Kontrolovat aktualizace", "Buscar atualizações"),
             t(
                 "Při otevření a poté jednou denně.",
-                "On open and once a day.",
+                "Ao abrir e uma vez por dia.",
             ),
             true,
         );
@@ -1685,7 +1685,7 @@ impl App {
         }
         ui.add_space(8.);
         let r = ui.allocate_space(vec2(ui.available_width(), 34.)).1;
-        if controls::choice(ui, r, t("Spustit průvodce", "Replay welcome tour"), false).clicked() {
+        if controls::choice(ui, r, t("Spustit průvodce", "Rever tour inicial"), false).clicked() {
             self.guide.start();
         }
         ui.add_space(10.);
@@ -1696,7 +1696,7 @@ impl App {
                     .color(MUTED),
             );
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                if ui.button(t("Ukončit", "Quit")).clicked() {
+                if ui.button(t("Ukončit", "Sair")).clicked() {
                     self.a.quit.store(true, SeqCst);
                     ui.ctx().send_viewport_cmd(ViewportCommand::Close);
                 }
@@ -1722,12 +1722,12 @@ impl App {
         let t = |a, b| tr(en, a, b);
         let mut tab = usize::from(self.record.private_note);
         tabs(ui, "report-kind", &mut tab, &[
-            t("Hlášení", "Report"),
-            t("Soukromá poznámka", "Private note"),
+            t("Hlášení", "Reportar"),
+            t("Soukromá poznámka", "Nota privada"),
         ]);
         self.record.private_note = tab == 1;
         if self.record.private_note {
-            hint(ui, t("Pouze na tomto PC. Do hlášení se nepřidá.", "Only on this PC. Never included in reports."));
+            hint(ui, t("Pouze na tomto PC. Do hlášení se nepřidá.", "Só neste PC. Nunca vai nos relatórios."));
             ui.add(
                 TextEdit::multiline(&mut self.record.note)
                     .id_salt(("private-note", id))
@@ -1736,10 +1736,10 @@ impl App {
                     .desired_width(f32::INFINITY),
             );
             ui.columns(2, |cols| {
-                if action_cell(&mut cols[0], t("Uložit", "Save"), true) && !self.record.note.trim().is_empty() {
+                if action_cell(&mut cols[0], t("Uložit", "Salvar"), true) && !self.record.note.trim().is_empty() {
                     self.p.notes.insert(id.into(), self.record.note.clone());
                 }
-                if action_cell(&mut cols[1], t("Smazat", "Delete"), false) {
+                if action_cell(&mut cols[1], t("Smazat", "Excluir"), false) {
                     self.p.notes.remove(id);
                     self.record.note.clear();
                 }
@@ -1749,29 +1749,29 @@ impl App {
 
         hint(ui, t(
             "Veřejné hlášení. Nepiš osobní údaje. Na GitHubu se přihlas a potvrď odeslání.",
-            "Public report. Leave out personal data. Sign in to GitHub and confirm submission there.",
+            "Relatório público. Não inclua dados pessoais. Entre no GitHub e confirme o envio lá.",
         ));
         let draft = self.record.reports.entry(id.into()).or_default();
         ui.add(
             TextEdit::multiline(draft)
                 .id_salt(("public-report", id))
-                .hint_text(t("Co nefunguje? Jak chybu zopakovat?", "What went wrong? How can we reproduce it?"))
+                .hint_text(t("Co nefunguje? Jak chybu zopakovat?", "O que deu errado? Como reproduzir?"))
                 .margin(Margin::symmetric(10, 8))
                 .desired_rows(if self.p.compact { 3 } else { 6 })
                 .desired_width(f32::INFINITY),
         );
         let link = issue_url(id, &list[self.selected].1, draft);
         if link.is_none() && !draft.trim().is_empty() {
-            hint(ui, t("Zkrať popis. Podrobnosti můžeš doplnit na GitHubu.", "Shorten the report. Add details on GitHub."));
+            hint(ui, t("Zkrať popis. Podrobnosti můžeš doplnit na GitHubu.", "Encurte o relatório. Acrescente detalhes no GitHub."));
         }
-        let btn = Button::new(t("Pokračovat na GitHub", "Continue to GitHub"))
+        let btn = Button::new(t("Pokračovat na GitHub", "Continuar no GitHub"))
             .min_size(vec2(ui.available_width(), if self.p.compact { 32. } else { 40. }));
         if ui.add_enabled(link.is_some(), btn).clicked() && let Some(url) = link {
             ui.ctx().open_url(OpenUrl::new_tab(url));
         }
         ui.horizontal_wrapped(|ui| {
-            ui.hyperlink_to(t("Přehled hlášení", "Browse issues"), REPORTS);
-            if ui.link(t("Vymazat koncept", "Clear draft")).clicked() {
+            ui.hyperlink_to(t("Přehled hlášení", "Ver problemas"), REPORTS);
+            if ui.link(t("Vymazat koncept", "Limpar rascunho")).clicked() {
                 draft.clear();
             }
         });
@@ -1784,19 +1784,19 @@ impl App {
         let s = &mut self.click_session;
         let count = p.points.len();
         let target = if count == 0 {
-            t("U kurzoru", "At cursor").to_owned()
+            t("U kurzoru", "No cursor").to_owned()
         } else {
-            format!("{} · {count}/100", t("Body", "Points"))
+            format!("{} · {count}/100", t("Body", "Pontos"))
         };
         let status = if s.picking {
-            format!("{} · {count}/100", t("Vybírám body", "Picking points"))
+            format!("{} · {count}/100", t("Vybírám body", "Marcando pontos"))
         } else if s.running {
             if s.countdown > 0 {
-                format!("{} {} s", t("Start za", "Starting in"), s.countdown)
+                format!("{} {} s", t("Start za", "Começa em"), s.countdown)
             } else {
                 format!(
                     "{} · {} / {}",
-                    t("Běží", "Running"),
+                    t("Běží", "Em execução"),
                     s.done,
                     if p.total() == 0 {
                         "∞".into()
@@ -1811,29 +1811,29 @@ impl App {
         let detail = if s.picking {
             t(
                 "F7 přidá bod   ·   F6 nebo Esc dokončí výběr",
-                "F7 adds a point   ·   F6 or Esc finishes",
+                "F7 adiciona um ponto   ·   F6 ou Esc conclui",
             )
             .into()
         } else if s.running {
             t(
                 "F6 nebo Esc okamžitě zastaví klikání",
-                "F6 or Esc stops clicking",
+                "F6 ou Esc para os cliques",
             )
             .into()
         } else {
             let cycles = if p.cycles == 0 {
-                t("bez limitu", "continuous").to_owned()
+                t("bez limitu", "contínuo").to_owned()
             } else {
                 format!("{}×", p.cycles)
             };
             let delay = if count == 0 {
                 format!("{} ms", p.interval)
             } else {
-                t("vlastní prodlevy", "per-point delays").to_owned()
+                t("vlastní prodlevy", "atraso por ponto").to_owned()
             };
             format!(
                 "{delay}   ·   {cycles}   ·   {} {} s",
-                t("start za", "start in"),
+                t("start za", "começa em"),
                 p.countdown
             )
         };
@@ -1870,9 +1870,9 @@ impl App {
             if primary(
                 ui,
                 if s.picking {
-                    t("Dokončit výběr", "Finish picking")
+                    t("Dokončit výběr", "Concluir marcação")
                 } else {
-                    t("Zastavit", "Stop")
+                    t("Zastavit", "Parar")
                 },
             ) {
                 clicker::click_stop();
@@ -1900,15 +1900,15 @@ impl App {
                         action_cell(
                             ui,
                             if count == 0 {
-                                t("Vybrat body", "Pick points")
+                                t("Vybrat body", "Marcar pontos")
                             } else {
-                                t("Přidat body", "Add points")
+                                t("Přidat body", "Adicionar pontos")
                             },
                             false,
                         )
                     })
                     .inner;
-                let run = primary(&mut cols[1], t("Spustit", "Start"));
+                let run = primary(&mut cols[1], t("Spustit", "Iniciar"));
                 if pick || run {
                     match clicker::click_start(self.a.clone(), p.clone(), pick, en) {
                         Ok(()) => {
@@ -1929,7 +1929,7 @@ impl App {
             ui,
             "click-page",
             &mut s.tab,
-            &[t("Body", "Points"), t("Nastavení", "Settings")],
+            &[t("Body", "Pontos"), t("Nastavení", "Configurações")],
         );
         ui.add_space(if small { 6. } else { 12. });
         if s.tab == 1 {
@@ -1939,19 +1939,19 @@ impl App {
                 if small {
                     ""
                 } else {
-                    t("Tlačítko myši", "Mouse button")
+                    t("Tlačítko myši", "Botão do mouse")
                 },
                 &mut p.button,
                 &[
-                    ("left".into(), t("Levé", "Left").into()),
-                    ("middle".into(), t("Prostřední", "Middle").into()),
-                    ("right".into(), t("Pravé", "Right").into()),
+                    ("left".into(), t("Levé", "Esquerdo").into()),
+                    ("middle".into(), t("Prostřední", "Meio").into()),
+                    ("right".into(), t("Pravé", "Direito").into()),
                 ],
             );
-            switch(ui, &mut p.double, t("Dvojklik", "Double click"));
+            switch(ui, &mut p.double, t("Dvojklik", "Clique duplo"));
             number(
                 ui,
-                t("Prodleva (ms)", "Delay (ms)"),
+                t("Prodleva (ms)", "Atraso (ms)"),
                 &mut p.interval,
                 30,
                 60000,
@@ -1959,26 +1959,26 @@ impl App {
             if count > 0
                 && action_cell(
                     ui,
-                    t("Nastavit prodlevu všem bodům", "Apply delay to all points"),
+                    t("Nastavit prodlevu všem bodům", "Aplicar atraso a todos"),
                     false,
                 )
             {
                 for pt in &mut p.points {
                     pt.delay = p.interval;
                 }
-                s.status = t("Prodleva nastavena", "Delay applied").into();
+                s.status = t("Prodleva nastavena", "Atraso aplicado").into();
                 s.tab = 0;
             }
             number(
                 ui,
-                t("Cyklů (0 = stále)", "Cycles (0 = ∞)"),
+                t("Cyklů (0 = stále)", "Ciclos (0 = ∞)"),
                 &mut p.cycles,
                 0,
                 10000,
             );
             number(
                 ui,
-                t("Odpočet (s)", "Countdown (s)"),
+                t("Odpočet (s)", "Contagem (s)"),
                 &mut p.countdown,
                 1,
                 15,
@@ -1986,7 +1986,7 @@ impl App {
             if small {
                 hint(
                     ui,
-                    t("Spuštění najdeš na kartě Body.", "Open Points to start."),
+                    t("Spuštění najdeš na kartě Body.", "Abra Pontos para começar."),
                 );
             }
             return;
@@ -1997,22 +1997,22 @@ impl App {
         if count == 0 {
             ui.label(t(
                 "Bez bodů kliká na aktuální pozici kurzoru.",
-                "With no points, clicks follow the cursor.",
+                "Sem pontos, os cliques seguem o cursor.",
             ));
-            ui.colored_label(MUTED,t("Klikni na Vybrat body. Najeď na místo a stiskni F7 pro každý bod. Výběr dokončíš klávesou F6.","Choose Pick points. Move the cursor and press F7 at each target. Press F6 to finish."));
+            ui.colored_label(MUTED,t("Klikni na Vybrat body. Najeď na místo a stiskni F7 pro každý bod. Výběr dokončíš klávesou F6.","Escolha Marcar pontos. Leve o cursor a cada alvo e pressione F7. F6 conclui."));
             return;
         }
         ui.horizontal(|ui| {
-            if !s.confirm_clear && ui.button(t("Vrátit poslední", "Undo last")).clicked() {
+            if !s.confirm_clear && ui.button(t("Vrátit poslední", "Desfazer último")).clicked() {
                 p.points.pop();
                 s.status.clear();
                 s.confirm_clear = false;
             }
             if ui
                 .button(if s.confirm_clear {
-                    t("Potvrdit smazání", "Confirm clear")
+                    t("Potvrdit smazání", "Confirmar limpeza")
                 } else {
-                    t("Smazat vše", "Clear all")
+                    t("Smazat vše", "Limpar tudo")
                 })
                 .clicked()
             {
@@ -2022,7 +2022,7 @@ impl App {
                 }
                 s.confirm_clear = !s.confirm_clear;
             }
-            if s.confirm_clear && ui.button(t("Zrušit", "Cancel")).clicked() {
+            if s.confirm_clear && ui.button(t("Zrušit", "Cancelar")).clicked() {
                 s.confirm_clear = false;
             }
         });
@@ -2035,9 +2035,9 @@ impl App {
             let b = if small { 27. } else { 36. };
             let mut end = r.right();
             for (label, help, delta, enabled) in [
-                ("×", t("Odebrat", "Remove"), 0, true),
-                ("↓", t("Posunout dolů", "Move down"), 1, i + 1 < n),
-                ("↑", t("Posunout nahoru", "Move up"), -1, i > 0),
+                ("×", t("Odebrat", "Remover"), 0, true),
+                ("↓", t("Posunout dolů", "Descer"), 1, i + 1 < n),
+                ("↑", t("Posunout nahoru", "Subir"), -1, i > 0),
             ] {
                 let rect = r.with_min_x(end - b).with_max_x(end);
                 if enabled
@@ -2059,7 +2059,7 @@ impl App {
                     .range(30..=60000)
                     .suffix(" ms"),
             )
-            .on_hover_text(t("Prodleva po bodu", "Delay after point"));
+            .on_hover_text(t("Prodleva po bodu", "Atraso após o ponto"));
             let label = format!("#{}    {}, {}", i + 1, pt.x, pt.y);
             let line = controls::single_line(
                 ui,

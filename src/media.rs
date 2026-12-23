@@ -331,7 +331,7 @@ impl App {
             Ok(()) => self.success(tr(
                 self.p.en,
                 "Zkopírováno · vlož přes Ctrl+V",
-                "File copied · paste with Ctrl+V",
+                "Arquivo copiado · cole com Ctrl+V",
             )),
             Err(msg) => self.notice = record::message(self.p.en, &msg),
         }
@@ -343,9 +343,9 @@ impl App {
         let (msg, color) = if working {
             (
                 if self.files.pending {
-                    tr(en, "Přesouvám do koše…", "Moving to Recycle Bin…")
+                    tr(en, "Přesouvám do koše…", "Movendo para a Lixeira…")
                 } else {
-                    tr(en, "Zpracovávám…", "Working…")
+                    tr(en, "Zpracovávám…", "Trabalhando…")
                 },
                 TEXT,
             )
@@ -420,7 +420,7 @@ impl App {
             if ui
                 .put(
                     Rect::from_center_size(r.right_center() - vec2(42., 0.), vec2(74., 25.)),
-                    Button::new(tr(en, "Zrušit", "Cancel")),
+                    Button::new(tr(en, "Zrušit", "Cancelar")),
                 )
                 .clicked()
             {
@@ -432,7 +432,7 @@ impl App {
                 &self.icons,
                 Rect::from_center_size(r.right_center() - vec2(18., 0.), Vec2::splat(26.)),
                 "hide",
-                tr(en, "Zavřít", "Dismiss"),
+                tr(en, "Zavřít", "Dispensar"),
                 TEXT,
             )
         {
@@ -478,9 +478,9 @@ impl App {
                         head.left_center() + vec2(if small { 34. } else { 42. }, 0.),
                         Align2::LEFT_CENTER,
                         if trash {
-                            tr(en, "Přesunout do koše?", "Move to Recycle Bin?")
+                            tr(en, "Přesunout do koše?", "Mover para a Lixeira?")
                         } else {
-                            tr(en, "Přejmenovat soubor", "Rename file")
+                            tr(en, "Přejmenovat soubor", "Renomear arquivo")
                         },
                         controls::font(if small { 18. } else { 23. }, true),
                         TEXT,
@@ -527,7 +527,7 @@ impl App {
                             tr(
                                 en,
                                 "Soubor můžeš obnovit z koše.",
-                                "You can restore this file from the Recycle Bin.",
+                                "Você pode restaurar este arquivo pela Lixeira.",
                             ),
                         );
                     }
@@ -548,13 +548,13 @@ impl App {
                             .on_hover_cursor(CursorIcon::PointingHand)
                             .clicked()
                         };
-                        cancel = button(&mut cols[0], tr(en, "Zrušit", "Cancel"), LINE, TEXT);
+                        cancel = button(&mut cols[0], tr(en, "Zrušit", "Cancelar"), LINE, TEXT);
                         accept |= button(
                             &mut cols[1],
                             if trash {
-                                tr(en, "Do koše", "Move to bin")
+                                tr(en, "Do koše", "Excluir")
                             } else {
-                                tr(en, "Uložit", "Save")
+                                tr(en, "Uložit", "Salvar")
                             },
                             if trash { RED } else { TEXT },
                             BG,
@@ -585,7 +585,7 @@ impl App {
                 match engine::rename_entry(&self.p.folder, &e, name, &dir().join("thumbs")) {
                     Ok(_) => {
                         self.library_load();
-                        self.success(tr(en, "Soubor přejmenován", "File renamed"))
+                        self.success(tr(en, "Soubor přejmenován", "Arquivo renomeado"))
                     }
                     Err(e) => self.notice = record::message(en, &e),
                 }
@@ -616,20 +616,20 @@ impl App {
         let t = |cs, en_| tr(en, cs, en_);
         let w = (r.width() - 102.) * 0.5;
         let kinds = [
-            ("", t("Vše", "All")),
-            ("clip", t("Klipy", "Clips")),
-            ("recording", t("Záznamy", "Recordings")),
-            ("voice", t("Hlas", "Voice")),
-            ("video", t("Videa", "Videos")),
-            ("image", t("Obrázky", "Images")),
-            ("audio", t("Zvuk", "Audio")),
+            ("", t("Vše", "Tudo")),
+            ("clip", t("Klipy", "Clipes")),
+            ("recording", t("Záznamy", "Gravações")),
+            ("voice", t("Hlas", "Voz")),
+            ("video", t("Videa", "Vídeos")),
+            ("image", t("Obrázky", "Imagens")),
+            ("audio", t("Zvuk", "Áudio")),
         ]
         .map(|(k, n)| (k.to_owned(), n.to_owned()));
         let sorts = [
-            ("", t("Nejnovější", "Newest")),
-            ("old", t("Nejstarší", "Oldest")),
-            ("name", t("Název", "Name")),
-            ("size", t("Velikost", "Size")),
+            ("", t("Nejnovější", "Mais recentes")),
+            ("old", t("Nejstarší", "Mais antigos")),
+            ("name", t("Název", "Nome")),
+            ("size", t("Velikost", "Tamanho")),
         ]
         .map(|(k, n)| (k.to_owned(), n.to_owned()));
         let r1 = r.with_max_x(r.left() + w);
@@ -643,9 +643,9 @@ impl App {
             &sorts,
         );
         for (i, key, hint) in [
-            (0, "folder", t("Otevřít složku", "Open folder")),
-            (1, "refresh", t("Obnovit", "Refresh")),
-            (2, "glass", t("Hledat", "Search")),
+            (0, "folder", t("Otevřít složku", "Abrir pasta")),
+            (1, "refresh", t("Obnovit", "Atualizar")),
+            (2, "glass", t("Hledat", "Buscar")),
         ] {
             let area = Rect::from_center_size(
                 r.right_center() - vec2(15. + i as f32 * 32., 0.),
@@ -684,7 +684,7 @@ impl App {
                 TextEdit::singleline(&mut self.files.query)
                     .id(Id::new("library-search"))
                     .desired_width(f32::INFINITY)
-                    .hint_text(t("Název souboru", "Search by filename")),
+                    .hint_text(t("Název souboru", "Buscar pelo nome")),
             );
         }
         let q = self.files.query.trim().to_lowercase();
@@ -708,10 +708,10 @@ impl App {
                 if self.lib.is_empty() {
                     t(
                         "Zde uvidíš uložené klipy a další média.",
-                        "Saved clips and media will appear here.",
+                        "Clipes e mídias salvos aparecem aqui.",
                     )
                 } else {
-                    t("Žádné výsledky.", "No matching files.")
+                    t("Žádné výsledky.", "Nenhum arquivo encontrado.")
                 },
             );
         }
@@ -783,12 +783,12 @@ impl App {
                 }
                 // Kind label in the top left corner, coloured like the rest of QUANT.
                 let (kind, dot) = match e.kind {
-                    "clip" => (t("Klip", "Clip"), green()),
-                    "recording" => (t("Záznam", "Recording"), Color32::from_rgb(255, 92, 108)),
-                    "voice" => (t("Hlas", "Voice"), Color32::from_rgb(196, 140, 255)),
-                    "video" => (t("Video", "Video"), Color32::from_rgb(125, 194, 255)),
-                    "audio" => (t("Zvuk", "Audio"), Color32::from_rgb(255, 196, 90)),
-                    _ => (t("Obrázek", "Image"), Color32::from_rgb(110, 220, 210)),
+                    "clip" => (t("Klip", "Clipe"), green()),
+                    "recording" => (t("Záznam", "Gravação"), Color32::from_rgb(255, 92, 108)),
+                    "voice" => (t("Hlas", "Voz"), Color32::from_rgb(196, 140, 255)),
+                    "video" => (t("Video", "Vídeo"), Color32::from_rgb(125, 194, 255)),
+                    "audio" => (t("Zvuk", "Áudio"), Color32::from_rgb(255, 196, 90)),
+                    _ => (t("Obrázek", "Imagem"), Color32::from_rgb(110, 220, 210)),
                 };
                 let label = ui.painter().layout_no_wrap(
                     kind.to_owned(),
@@ -846,23 +846,23 @@ impl App {
                     action = Some((i, "preview"))
                 }
                 for (bounds, icon, hint, fg) in [
-                    (rename, "rename", tr(en, "Přejmenovat", "Rename"), TEXT),
+                    (rename, "rename", tr(en, "Přejmenovat", "Renomear"), TEXT),
                     (
                         share,
                         "share",
-                        tr(en, "Sdílet · kopírovat soubor", "Share · copy file"),
+                        tr(en, "Sdílet · kopírovat soubor", "Compartilhar · copiar arquivo"),
                         TEXT,
                     ),
                     (
                         folder,
                         "folder",
-                        tr(en, "Zobrazit ve složce", "Show in folder"),
+                        tr(en, "Zobrazit ve složce", "Mostrar na pasta"),
                         TEXT,
                     ),
                     (
                         bin,
                         "trash",
-                        tr(en, "Přesunout do koše", "Move to recycle bin"),
+                        tr(en, "Přesunout do koše", "Mover para a Lixeira"),
                         RED,
                     ),
                 ] {
@@ -900,7 +900,7 @@ impl App {
                     Err(msg) => {
                         self.notice = format!(
                             "{} · {msg}",
-                            tr(en, "Soubor se nepodařilo otevřít", "Can't open file")
+                            tr(en, "Soubor se nepodařilo otevřít", "Não foi possível abrir")
                         )
                     }
                 },
@@ -969,21 +969,21 @@ impl App {
                 "back",
                 left,
                 y,
-                tr(en, "Zpět do knihovny", "Back to library"),
+                tr(en, "Zpět do knihovny", "Voltar à biblioteca"),
             );
             copy = icon(
                 ui,
                 "share",
                 right - d - 3.,
                 y,
-                tr(en, "Sdílet · kopírovat soubor", "Share · copy file"),
+                tr(en, "Sdílet · kopírovat soubor", "Compartilhar · copiar arquivo"),
             );
             close |= icon_button(
                 ui,
                 &self.icons,
                 rect(right, y),
                 "hide",
-                tr(en, "Zavřít", "Close"),
+                tr(en, "Zavřít", "Fechar"),
                 RED,
             );
             let name = v.path.file_name().unwrap_or_default().to_string_lossy();
@@ -1037,9 +1037,9 @@ impl App {
             right,
             y,
             if full {
-                tr(en, "Zpět do okna · Esc", "Exit fullscreen · Esc")
+                tr(en, "Zpět do okna · Esc", "Sair da tela cheia · Esc")
             } else {
-                tr(en, "Celá obrazovka · F11", "Fullscreen · F11")
+                tr(en, "Celá obrazovka · F11", "Tela cheia · F11")
             },
         );
         if let Some(tex) = &v.image {
@@ -1062,7 +1062,7 @@ impl App {
                 ui.painter().text(
                     pos2(left - d / 2. + 6., y),
                     Align2::LEFT_CENTER,
-                    tr(en, "Náhled", "Preview"),
+                    tr(en, "Náhled", "Prévia"),
                     controls::font(13., false),
                     MUTED,
                 );
@@ -1108,9 +1108,9 @@ impl App {
                 left,
                 y,
                 if playing {
-                    tr(en, "Pozastavit", "Pause")
+                    tr(en, "Pozastavit", "Pausar")
                 } else {
-                    tr(en, "Přehrát", "Play")
+                    tr(en, "Přehrát", "Reproduzir")
                 },
             ) || (!ui.ctx().wants_keyboard_input()
                 && ui.input(|i| i.key_pressed(Key::Space)));
@@ -1120,9 +1120,9 @@ impl App {
                 right - d - 3.,
                 y,
                 if muted {
-                    tr(en, "Zapnout zvuk", "Unmute")
+                    tr(en, "Zapnout zvuk", "Ativar som")
                 } else {
-                    tr(en, "Ztlumit", "Mute")
+                    tr(en, "Ztlumit", "Silenciar")
                 },
             );
             // Order from the right: mute, volume, trim, then the time and seek bar.
@@ -1131,7 +1131,7 @@ impl App {
             let level_right = right - d - 3. - d / 2. - 4.;
             let level_left = level_right - level_w;
             let cut_x = level_left - 8. - d / 2.;
-            if show_cut && icon(ui, "cut", cut_x, y, tr(en, "Střih", "Trim")) {
+            if show_cut && icon(ui, "cut", cut_x, y, tr(en, "Střih", "Aparar")) {
                 v.trim = !v.trim
             }
             let w = if duration >= 3600. { 65. } else { 46. };
@@ -1275,14 +1275,14 @@ impl App {
                         .layout(Layout::left_to_right(Align::Center)),
                     |ui| {
                         ui.spacing_mut().item_spacing.x = 7.;
-                        ui.colored_label(MUTED, tr(en, "Od", "From"));
+                        ui.colored_label(MUTED, tr(en, "Od", "De"));
                         ui.add(
                             DragValue::new(&mut v.start)
                                 .range(0.0..=duration)
                                 .speed(0.1)
                                 .suffix(" s"),
                         );
-                        ui.colored_label(MUTED, tr(en, "Do", "To"));
+                        ui.colored_label(MUTED, tr(en, "Do", "Até"));
                         ui.add(
                             DragValue::new(&mut v.end)
                                 .range(0.0..=duration)
@@ -1292,7 +1292,7 @@ impl App {
                         cut = ui
                             .add_enabled(
                                 !self.busy && v.end > v.start,
-                                Button::new(tr(en, "Uložit výřez", "Save trim")),
+                                Button::new(tr(en, "Uložit výřez", "Salvar corte")),
                             )
                             .clicked();
                     },

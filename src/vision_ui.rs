@@ -134,18 +134,18 @@ impl Panel {
                 self.result = data.result;
                 self.failed = false;
                 let label = if self.source.is_empty() {
-                    t("Bez textu", "No text detected")
+                    t("Bez textu", "Nenhum texto detectado")
                 } else if data.shortened {
-                    t("Posledních 1 200 znaků", "Last 1,200 characters")
+                    t("Posledních 1 200 znaků", "Últimos 1.200 caracteres")
                 } else if translate {
-                    t("Překlad", "Translation")
+                    t("Překlad", "Tradução")
                 } else if data.copied {
-                    t("Zkopírováno", "Copied")
+                    t("Zkopírováno", "Copiado")
                 } else {
-                    t("Schránka je obsazená", "Clipboard busy")
+                    t("Schránka je obsazená", "Área de transferência ocupada")
                 };
                 self.message = if live {
-                    format!("{}  ·  #{}  ·  {label}", t("Živě", "Live"), data.count)
+                    format!("{}  ·  #{}  ·  {label}", t("Živě", "Ao vivo"), data.count)
                 } else {
                     label.into()
                 };
@@ -165,9 +165,9 @@ impl Panel {
                 "translate-mode",
                 &mut mode,
                 &[
-                    t("Obrazovka", "Screen"),
-                    t("Odpověď", "Reply"),
-                    t("Snímek", "Image"),
+                    t("Obrazovka", "Tela"),
+                    t("Odpověď", "Responder"),
+                    t("Snímek", "Imagem"),
                 ],
             ) {
                 if mode == 1 {
@@ -189,9 +189,9 @@ impl Panel {
         if self.live() {
             let r = row(ui);
             let stop = r.with_min_x(r.right() - 72.);
-            if controls::choice(ui, stop, t("Zastavit", "Stop"), false).clicked() {
+            if controls::choice(ui, stop, t("Zastavit", "Parar"), false).clicked() {
                 self.job = None;
-                self.message = t("Zastaveno", "Stopped").into();
+                self.message = t("Zastaveno", "Parado").into();
                 return;
             }
             let info = controls::single_line(
@@ -222,7 +222,7 @@ impl Panel {
                 &mut self.agreed,
                 t(
                     "Povolit překlad textu přes Google",
-                    "Allow Google to translate text",
+                    "Permitir que o Google traduza o texto",
                 ),
             )
             .changed()
@@ -236,7 +236,7 @@ impl Panel {
                     MUTED,
                     t(
                         "Snímek zůstane na PC. Při živém překladu se odesílá jen změněný text.",
-                        "Images stay on your PC. Live sends text changes automatically.",
+                        "Imagens ficam no PC. O modo ao vivo envia mudanças de texto automaticamente.",
                     ),
                 );
             }
@@ -265,7 +265,7 @@ impl Panel {
                     controls::choice(
                         ui,
                         r,
-                        t("Vyber nebo přetáhni snímek", "Choose or drop a screenshot"),
+                        t("Vyber nebo přetáhni snímek", "Escolha ou solte uma captura"),
                         false,
                     )
                     .clicked()
@@ -279,7 +279,7 @@ impl Panel {
                         r,
                         t(
                             "Vložit snímek ze schránky",
-                            "Paste screenshot from clipboard",
+                            "Colar captura da área de transferência",
                         ),
                         false,
                     )
@@ -291,7 +291,7 @@ impl Panel {
                         } else {
                             self.message = t(
                                 "Ve schránce není použitelný obrázek.",
-                                "No usable image in the clipboard.",
+                                "Não há imagem utilizável na área de transferência.",
                             )
                             .into();
                             self.failed = true;
@@ -329,12 +329,12 @@ impl Panel {
                     &mut self.delay,
                     t(
                         "Odpočet 3 s pro přepnutí okna",
-                        "3 second delay to switch windows",
+                        "3 s de atraso para trocar de janela",
                     ),
                 );
                 if let Some(due) = self.due {
                     ctx.request_repaint_after(Duration::from_millis(60));
-                    if ui.button(t("Zrušit", "Cancel")).clicked() {
+                    if ui.button(t("Zrušit", "Cancelar")).clicked() {
                         self.due = None
                     } else if Instant::now() >= due {
                         self.due = None;
@@ -356,7 +356,7 @@ impl Panel {
                     }
                 } else {
                     let r = row(ui);
-                    if controls::button(ui, r, t("Vyfotit obrazovku", "Capture screen"), true, true)
+                    if controls::button(ui, r, t("Vyfotit obrazovku", "Capturar tela"), true, true)
                         .clicked()
                     {
                         self.due = Some(
@@ -369,7 +369,7 @@ impl Panel {
                     MUTED,
                     t(
                         "Tažením označ text. Živý překlad poběží i po minimalizaci.",
-                        "Drag over text in the preview. Live follows the area even when minimized.",
+                        "Arraste sobre o texto na prévia. O modo ao vivo segue a área mesmo minimizado.",
                     ),
                 );
             }
@@ -404,7 +404,7 @@ impl Panel {
                 let part = |i: f32, n: f32| {
                     Rect::from_min_size(r.min + vec2(third * i, 0.), vec2(third * n - 5., 32.))
                 };
-                if controls::choice(ui, part(0., 1.), t("Nový", "New"), false).clicked() {
+                if controls::choice(ui, part(0., 1.), t("Nový", "Novo"), false).clicked() {
                     self.job = None;
                     self.clear();
                     if file_mode {
@@ -418,7 +418,7 @@ impl Panel {
                 let (single, live) = ui
                     .add_enabled_ui(allowed, |ui| {
                         let live = !file_mode
-                            && controls::choice(ui, part(1., 1.), t("Živě", "Live"), false)
+                            && controls::choice(ui, part(1., 1.), t("Živě", "Ao vivo"), false)
                                 .clicked();
                         let single = controls::button(
                             ui,
@@ -430,7 +430,7 @@ impl Panel {
                             if self.job.is_some() {
                                 "…"
                             } else if translate {
-                                t("Přeložit", "Translate")
+                                t("Přeložit", "Traduzir")
                             } else {
                                 "OCR"
                             },
@@ -461,7 +461,7 @@ impl Panel {
                         &mut visible,
                         t(
                             "Zobrazovat titulky nad hrou",
-                            "Show subtitles over the game",
+                            "Legendas sobre o jogo",
                         ),
                     )
                     .changed()
@@ -470,7 +470,7 @@ impl Panel {
                     }
                 } else if !translate
                     && ui
-                        .button(t("Uložit výřez PNG", "Save crop as PNG"))
+                        .button(t("Uložit výřez PNG", "Salvar recorte em PNG"))
                         .clicked()
                 {
                     let folder = folder.join("Images");
@@ -482,7 +482,7 @@ impl Panel {
                         .map_err(err)
                         .and_then(|_| still.crop().save(&target).map_err(err))
                     {
-                        Ok(_) => t("Uloženo do knihovny", "Saved to library").into(),
+                        Ok(_) => t("Uloženo do knihovny", "Salvo na biblioteca").into(),
                         Err(e) => e,
                     };
                 }
@@ -491,7 +491,7 @@ impl Panel {
                         MUTED,
                         t(
                             "Kolečkem přibliž, pravým tlačítkem posuň náhled. Tažením za rohy uprav výběr.",
-                            "Scroll to zoom, right-drag to pan. Drag the corners to resize.",
+                            "Role para zoom, botão direito arrasta. Puxe os cantos para redimensionar.",
                         ),
                     );
                 }
@@ -509,13 +509,13 @@ impl Panel {
         };
         if !output.is_empty() {
             let r = row(ui);
-            if controls::choice(ui, r, t("Kopírovat výsledek", "Copy result"), false).clicked() {
+            if controls::choice(ui, r, t("Kopírovat výsledek", "Copiar resultado"), false).clicked() {
                 ctx.copy_text(output.clone())
             }
             ui.add(Label::new(output).wrap().selectable(true));
         }
         if translate && !self.source.is_empty() {
-            ui.collapsing(t("Původní text", "Original text"), |ui| {
+            ui.collapsing(t("Původní text", "Texto original"), |ui| {
                 ui.add(Label::new(&self.source).wrap().selectable(true));
             });
         }

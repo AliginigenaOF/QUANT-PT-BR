@@ -862,7 +862,7 @@ impl Map {
             p.text(
                 r.center(),
                 Align2::CENTER_CENTER,
-                tr(en, "Žádná data. Zkus seznam.", "No data. Try List."),
+                tr(en, "Žádná data. Zkus seznam.", "Sem dados. Tente a Lista."),
                 controls::font(13., false),
                 MUTED,
             );
@@ -975,7 +975,7 @@ impl Panel {
                     self.notice = tr(
                         en,
                         "Přesun se nezdařil. Obnov mapu.",
-                        "Could not recycle. Refresh the map.",
+                        "Não foi possível enviar à Lixeira. Atualize o mapa.",
                     )
                     .into()
                 }
@@ -993,7 +993,7 @@ impl Panel {
                 self.scan_error = Some(tr(
                     en,
                     "Složka není přístupná.",
-                    "Cannot access this folder.",
+                    "Sem acesso a esta pasta.",
                 ))
             }
         }
@@ -1004,17 +1004,17 @@ impl Panel {
             ui.ctx().request_repaint_after(Duration::from_secs(1));
             format!(
                 "{} · {}",
-                tr(en, "Probíhá sken disku", "Scanning disk"),
+                tr(en, "Probíhá sken disku", "Analisando disco"),
                 scan.count.load(SeqCst)
             )
         } else if let Some(tree) = &self.tree {
             format!(
                 "{} · {}",
-                tr(en, "Zpět na mapu disku", "Resume disk map"),
+                tr(en, "Zpět na mapu disku", "Retomar mapa do disco"),
                 human(tree.nodes[0].size)
             )
         } else if self.scan_error.is_some() {
-            tr(en, "Sken disku se nezdařil", "Disk scan failed").into()
+            tr(en, "Sken disku se nezdařil", "A análise do disco falhou").into()
         } else {
             return false;
         };
@@ -1072,11 +1072,11 @@ impl Panel {
             GetDiskFreeSpaceExW, GetDriveTypeW, GetLogicalDrives,
         };
         let t = |a, b| tr(en, a, b);
-        if self.tree.is_some() && button(ui, t("Zpět na mapu", "Return to scan"), true) {
+        if self.tree.is_some() && button(ui, t("Zpět na mapu", "Voltar à análise"), true) {
             self.choose = false;
             return;
         }
-        if button(ui, t("Vybrat složku", "Choose folder"), self.tree.is_none()) {
+        if button(ui, t("Vybrat složku", "Escolher pasta"), self.tree.is_none()) {
             if let Some(root) = rfd::FileDialog::new().pick_folder() {
                 self.start(root, ui.ctx());
             }
@@ -1135,13 +1135,13 @@ impl Panel {
             ui,
             t(
                 "Vyber disk nebo složku. Skenování soubory nemění.",
-                "Pick a drive or folder. Scanning does not change files.",
+                "Escolha uma unidade ou pasta. A análise não altera arquivos.",
             ),
         );
         if self.tree.is_some()
             && button(
                 ui,
-                t("Zahodit sken z paměti", "Discard scan from memory"),
+                t("Zahodit sken z paměti", "Descartar análise da memória"),
                 false,
             )
         {
@@ -1165,7 +1165,7 @@ impl Panel {
         }
         if self.recycling() {
             ui.spinner();
-            ui.label(t("Přesouvám do koše…", "Moving to Recycle Bin…"));
+            ui.label(t("Přesouvám do koše…", "Movendo para a Lixeira…"));
             ui.ctx().request_repaint_after(Duration::from_millis(150));
             return;
         }
@@ -1180,9 +1180,9 @@ impl Panel {
                 ui.horizontal(|ui| {
                     ui.spinner();
                     ui.strong(if info.sorting {
-                        t("Sestavuji mapu", "Building map")
+                        t("Sestavuji mapu", "Montando o mapa")
                     } else {
-                        t("Procházím disk", "Scanning disk")
+                        t("Procházím disk", "Analisando disco")
                     });
                     ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                         ui.label(format!("{}:{:02}", elapsed / 60, elapsed % 60));
@@ -1196,9 +1196,9 @@ impl Panel {
                     .show(ui, |ui| {
                         ui.set_width(ui.available_width());
                         ui.columns(2, |cols| {
-                            cols[0].small(t("Položky", "Entries"));
+                            cols[0].small(t("Položky", "Itens"));
                             cols[0].label(RichText::new(count.to_string()).size(19.).strong());
-                            cols[1].small(t("Velikost", "Size"));
+                            cols[1].small(t("Velikost", "Tamanho"));
                             cols[1].label(
                                 RichText::new(human(info.bytes))
                                     .size(19.)
@@ -1219,9 +1219,9 @@ impl Panel {
                         ui.small(format!(
                             "{} {}   ·   {} {}",
                             count / elapsed.max(1) as usize,
-                            t("položek/s", "entries/s"),
+                            t("položek/s", "itens/s"),
                             info.skipped,
-                            t("přeskočeno", "skipped")
+                            t("přeskočeno", "ignorados")
                         ));
                     });
                 drop(info);
@@ -1230,10 +1230,10 @@ impl Panel {
                     ui,
                     t(
                         "Klidně přepni nástroj. Ke skenu se vrátíš z přehledu nástrojů.",
-                        "You can switch tools. Return to this scan from Tools.",
+                        "Você pode trocar de ferramenta. Volte a esta análise em Ferramentas.",
                     ),
                 );
-                if button(ui, t("Zastavit", "Cancel"), false) {
+                if button(ui, t("Zastavit", "Cancelar"), false) {
                     self.scan = None;
                 }
                 ui.ctx().request_repaint_after(Duration::from_millis(150));
@@ -1244,7 +1244,7 @@ impl Panel {
             ui,
             "storage",
             &mut self.tab,
-            &[t("Mapa", "Map"), t("Seznam", "List"), t("Aplikace", "Apps")],
+            &[t("Mapa", "Mapa"), t("Seznam", "Lista"), t("Aplikace", "Apps")],
         ) {
             self.reset();
             if real && self.tab == 2 {
@@ -1292,7 +1292,7 @@ impl Panel {
         if controls::choice(
             ui,
             row.with_min_x(row.right() - 73.),
-            t("Obnovit", "Refresh"),
+            t("Obnovit", "Atualizar"),
             false,
         )
         .clicked()
@@ -1339,7 +1339,7 @@ impl Panel {
                 ui,
                 t(
                     "Kliknutím otevři složku. Pravé tlačítko otevře detail a koš. Kolečkem přibliž, tažením posuň.",
-                    "Click to open a folder. Right-click for details and Recycle Bin. Scroll to zoom, drag to pan.",
+                    "Clique para abrir a pasta. Botão direito para detalhes e Lixeira. Role para zoom, arraste para mover.",
                 ),
             );
         } else {
@@ -1348,7 +1348,7 @@ impl Panel {
                 &mut self.big,
                 t(
                     "Největší soubory v celém skenu",
-                    "Largest files in the scan",
+                    "Maiores arquivos da análise",
                 ),
             );
             search(ui, &mut self.query, en);
@@ -1387,15 +1387,15 @@ impl Panel {
                     }
                 });
             if ids.is_empty() {
-                ui.label(t("Žádné položky", "No entries"));
+                ui.label(t("Žádné položky", "Nenhum item"));
             }
         }
         ui.label(
             RichText::new(format!(
                 "{} · {} {}",
-                t("Logická velikost", "Logical size"),
+                t("Logická velikost", "Tamanho lógico"),
                 tree.nodes.len() - 1 - tree.removed,
-                t("položek", "entries")
+                t("položek", "itens")
             ))
             .color(MUTED)
             .size(12.),
@@ -1405,14 +1405,14 @@ impl Panel {
                 format!(
                     "{} {} · {} {}",
                     tree.inaccessible,
-                    t("nepřístupných", "unreadable"),
+                    t("nepřístupných", "ilegíveis"),
                     tree.links,
                     t("odkazů", "links")
                 ),
                 |ui| {
                     ui.label(t(
                         "Odkazy a přesměrování se nesledují. Prvních 50 nedostupných cest:",
-                        "Links and junctions are skipped. First 50 unreadable paths:",
+                        "Links e junções são ignorados. Primeiros 50 caminhos ilegíveis:",
                     ));
                     for path in &tree.examples {
                         ui.add(Label::new(path.to_string_lossy()).wrap());
@@ -1428,7 +1428,7 @@ impl Panel {
         let tree = self.tree.as_ref().unwrap();
         let n = &tree.nodes[id];
         let path = tree.path(id);
-        if line(ui, t("← Zpět", "← Back"), &human(n.size)) {
+        if line(ui, t("← Zpět", "← Voltar"), &human(n.size)) {
             self.selected = None;
             self.recycle = None;
             return;
@@ -1444,20 +1444,20 @@ impl Panel {
                 if n.dir() {
                     t(
                         "Přesunout celou složku včetně obsahu do koše?",
-                        "Move the entire folder and its contents to the Recycle Bin?",
+                        "Mover a pasta inteira e seu conteúdo para a Lixeira?",
                     )
                 } else {
                     t(
                         "Přesunout soubor do koše?",
-                        "Move this file to the Recycle Bin?",
+                        "Mover este arquivo para a Lixeira?",
                     )
                 },
             );
             ui.columns(2, |cols| {
-                if button(&mut cols[0], t("Zrušit", "Cancel"), false) {
+                if button(&mut cols[0], t("Zrušit", "Cancelar"), false) {
                     self.recycle = None;
                 }
-                if button(&mut cols[1], t("Do koše", "Recycle"), false) {
+                if button(&mut cols[1], t("Do koše", "Excluir"), false) {
                     self.recycle = None;
                     let (tx, rx) = mpsc::channel();
                     self.recycling = Some((selected, rx));
@@ -1472,27 +1472,27 @@ impl Panel {
             });
             return;
         }
-        if id != 0 && button(ui, t("Přesunout do koše", "Move to Recycle Bin"), false) {
+        if id != 0 && button(ui, t("Přesunout do koše", "Mover para a Lixeira"), false) {
             if let Some(stamp) = recycle_stamp(&path) {
                 self.recycle = Some((id, stamp));
                 self.notice.clear();
             } else {
                 self.notice = t(
                     "Chráněná nebo nedostupná cesta.",
-                    "Protected or unavailable path.",
+                    "Caminho protegido ou indisponível.",
                 )
                 .into();
             }
             return;
         }
-        if n.dir() && button(ui, t("Prozkoumat složku", "Explore folder"), true) {
+        if n.dir() && button(ui, t("Prozkoumat složku", "Explorar pasta"), true) {
             self.enter(id);
             return;
         }
         if let Some(i) = matching(&self.apps, &path) {
             if button(
                 ui,
-                &format!("{} · {}", t("Odinstalovat", "Uninstall"), self.apps[i].name),
+                &format!("{} · {}", t("Odinstalovat", "Desinstalar"), self.apps[i].name),
                 false,
             ) {
                 self.program = Some(self.apps[i].clone());
@@ -1507,7 +1507,7 @@ impl Panel {
             if below > 0
                 && button(
                     ui,
-                    &format!("{} ({below})", t("Aplikace zde", "Apps here")),
+                    &format!("{} ({below})", t("Aplikace zde", "Apps daqui")),
                     false,
                 )
             {
@@ -1521,19 +1521,19 @@ impl Panel {
         if controls::choice(
             ui,
             row.with_max_x(row.center().x - 3.),
-            t("Průzkumník", "Show in folder"),
+            t("Průzkumník", "Mostrar na pasta"),
             false,
         )
         .clicked()
         {
             if system::explore(&path, true).is_err() {
-                self.notice = t("Cesta není dostupná.", "Path unavailable.").into()
+                self.notice = t("Cesta není dostupná.", "Caminho indisponível.").into()
             }
         }
         if controls::choice(
             ui,
             row.with_min_x(row.center().x + 3.),
-            t("Kopírovat cestu", "Copy path"),
+            t("Kopírovat cestu", "Copiar caminho"),
             false,
         )
         .clicked()
@@ -1543,7 +1543,7 @@ impl Panel {
         if !n.dir()
             && button(
                 ui,
-                t("Zobrazit nadřazenou složku", "View parent folder"),
+                t("Zobrazit nadřazenou složku", "Ver pasta superior"),
                 false,
             )
         {
@@ -1552,7 +1552,7 @@ impl Panel {
     }
     fn app_list(&mut self, ui: &mut Ui, en: bool) {
         let t = |a, b| tr(en, a, b);
-        if self.pending.is_some() && button(ui, t("Zkontrolovat zbytky", "Review leftovers"), true)
+        if self.pending.is_some() && button(ui, t("Zkontrolovat zbytky", "Revisar restos"), true)
         {
             self.review = true;
             self.apps = installed();
@@ -1582,7 +1582,7 @@ impl Panel {
             ui,
             row.with_max_x(row.left() + 110.),
             if self.sort {
-                t("Velikost ↓", "Size ↓")
+                t("Velikost ↓", "Tamanho ↓")
             } else {
                 "A – Z"
             },
@@ -1595,7 +1595,7 @@ impl Panel {
         if controls::choice(
             ui,
             row.with_min_x(row.right() - 90.),
-            t("Obnovit", "Refresh"),
+            t("Obnovit", "Atualizar"),
             false,
         )
         .clicked()
@@ -1630,12 +1630,12 @@ impl Panel {
             ui,
             t(
                 "Klasické aplikace • Odhady velikosti z Windows",
-                "Desktop apps • Estimated sizes from Windows",
+                "Apps de desktop • Tamanhos estimados pelo Windows",
             ),
         );
         if button(
             ui,
-            t("Všechny aplikace ve Windows", "All apps in Windows"),
+            t("Všechny aplikace ve Windows", "Todos os apps do Windows"),
             false,
         ) && settings().is_err()
         {
@@ -1645,12 +1645,12 @@ impl Panel {
     fn program_ui(&mut self, ui: &mut Ui, en: bool) {
         let t = |a, b| tr(en, a, b);
         let p = self.program.clone().unwrap();
-        let back = t("← Zpět", "← Back");
+        let back = t("← Zpět", "← Voltar");
         if line(
             ui,
             back,
             if self.confirm {
-                t("Potvrzení", "Confirm")
+                t("Potvrzení", "Confirmar")
             } else {
                 ""
             },
@@ -1671,22 +1671,22 @@ impl Panel {
         let direct = p.msi.is_some() || p.uninstaller().is_some();
         if self.confirm {
             if direct {
-                ui.label(t("Spustit odinstalační program? Může odebrat i místní data. Nejdřív si ulož práci.","Start the uninstaller? It may remove local data. Save your work first."));
+                ui.label(t("Spustit odinstalační program? Může odebrat i místní data. Nejdřív si ulož práci.","Iniciar o desinstalador? Ele pode remover dados locais. Salve seu trabalho antes."));
                 if let Some(exe) = p.uninstaller() {
                     ui.add(Label::new(exe.to_string_lossy()).wrap());
                 }
             } else {
-                ui.label(t("Ve Windows vyhledej název výše a zvol Odinstalovat. Pak se vrať ke kontrole zbytků.","Find this app in Windows and select Uninstall. Return here to check leftovers."));
-                if button(ui, t("Kopírovat název", "Copy name"), false) {
+                ui.label(t("Ve Windows vyhledej název výše a zvol Odinstalovat. Pak se vrať ke kontrole zbytků.","Encontre o app no Windows e selecione Desinstalar. Volte aqui para verificar restos."));
+                if button(ui, t("Kopírovat název", "Copiar nome"), false) {
                     ui.ctx().copy_text(p.name.clone());
                 }
             }
             if button(
                 ui,
                 if direct {
-                    t("Spustit odinstalaci", "Start uninstall")
+                    t("Spustit odinstalaci", "Iniciar desinstalação")
                 } else {
-                    t("Otevřít nastavení Windows", "Open Windows settings")
+                    t("Otevřít nastavení Windows", "Abrir Configurações do Windows")
                 },
                 true,
             ) {
@@ -1700,7 +1700,7 @@ impl Panel {
                 }) {
                     self.notice = t(
                         "Seznam se změnil. Obnov aplikace.",
-                        "App list changed. Refresh first.",
+                        "A lista de apps mudou. Atualize primeiro.",
                     )
                     .into();
                     return;
@@ -1714,21 +1714,21 @@ impl Panel {
                 } else {
                     self.notice = t(
                         "Spuštění selhalo. Zkus Nastavení Windows.",
-                        "Launch failed. Try Windows Settings.",
+                        "Falha ao abrir. Tente as Configurações do Windows.",
                     )
                     .into();
                 }
             }
             return;
         }
-        if button(ui, t("Odinstalovat…", "Uninstall…"), true) {
+        if button(ui, t("Odinstalovat…", "Desinstalar…"), true) {
             self.confirm = true;
             return;
         }
         if let Some(folder) = p.folder {
             ui.add(Label::new(folder.to_string_lossy()).wrap().selectable(true));
             if folder.is_dir()
-                && button(ui, t("Změřit složku na mapě", "Scan folder on map"), false)
+                && button(ui, t("Změřit složku na mapě", "Analisar pasta no mapa"), false)
             {
                 self.tab = 0;
                 self.start(folder, ui.ctx());
@@ -1741,7 +1741,7 @@ impl Panel {
             self.reset();
             return;
         };
-        if button(ui, t("← Zpět", "← Back"), false) {
+        if button(ui, t("← Zpět", "← Voltar"), false) {
             if self.trash.take().is_none() {
                 self.review = false;
             }
@@ -1751,16 +1751,16 @@ impl Panel {
         ui.add(Label::new(RichText::new(&p.name).strong()).wrap());
         if let Some(path) = self.trash.clone() {
             ui.add(Label::new(path.to_string_lossy()).wrap());
-            ui.colored_label(RED,t("Celá složka včetně nastavení a případných uložených her půjde do koše. Zkontroluj její obsah.","The whole folder, including settings and possible game saves, will go to the Recycle Bin. Review its contents."));
-            if button(ui, t("Prohlédnout složku", "Inspect folder"), false) {
+            ui.colored_label(RED,t("Celá složka včetně nastavení a případných uložených her půjde do koše. Zkontroluj její obsah.","A pasta inteira, com configurações e possíveis saves de jogos, irá para a Lixeira. Revise o conteúdo."));
+            if button(ui, t("Prohlédnout složku", "Inspecionar pasta"), false) {
                 let _ = system::explore(&path, false);
             }
-            if button(ui, t("Přesunout do koše", "Move to Recycle Bin"), false) {
+            if button(ui, t("Přesunout do koše", "Mover para a Lixeira"), false) {
                 self.apps = installed();
                 if !leftovers(&p, &self.apps).contains(&path) || system::trash(&path).is_err() {
                     self.notice = t(
                         "Složku se nepodařilo přesunout.",
-                        "Could not recycle folder.",
+                        "Não foi possível excluir a pasta.",
                     )
                     .into();
                 } else {
@@ -1772,7 +1772,7 @@ impl Panel {
             }
             return;
         }
-        if button(ui, t("Zkontrolovat znovu", "Check again"), true) {
+        if button(ui, t("Zkontrolovat znovu", "Verificar de novo"), true) {
             self.apps = installed();
         }
         if self
@@ -1782,29 +1782,29 @@ impl Panel {
         {
             ui.label(t(
                 "Aplikace je stále registrovaná. Dokonči odinstalaci a zkontroluj znovu.",
-                "App is still registered. Finish uninstalling, then check again.",
+                "O app ainda está registrado. Termine a desinstalação e verifique de novo.",
             ));
         } else {
             let matches = leftovers(&p, &self.apps);
             if matches.is_empty() {
                 ui.label(t(
                     "Ve známých umístěních nejsou složky se stejným názvem.",
-                    "No matching folders in known locations.",
+                    "Nenhuma pasta correspondente nos locais conhecidos.",
                 ));
             } else {
                 ui.label(t(
                     "Možné zbytky. Před odebráním zkontroluj obsah.",
-                    "Possible leftovers. Inspect before removing.",
+                    "Possíveis restos. Inspecione antes de remover.",
                 ));
                 for path in matches {
                     ui.add(Label::new(path.to_string_lossy()).wrap());
-                    if button(ui, t("Zkontrolovat složku…", "Review folder…"), false) {
+                    if button(ui, t("Zkontrolovat složku…", "Revisar pasta…"), false) {
                         self.trash = Some(path);
                     }
                 }
             }
         }
-        if button(ui, t("Ukončit kontrolu", "End review"), false) {
+        if button(ui, t("Ukončit kontrolu", "Encerrar revisão"), false) {
             self.pending = None;
             self.reset();
             self.selected = None;
@@ -1818,7 +1818,7 @@ fn search(ui: &mut Ui, q: &mut String, en: bool) {
         ui,
         r,
         TextEdit::singleline(q)
-            .hint_text(tr(en, "Hledat…", "Search…"))
+            .hint_text(tr(en, "Hledat…", "Buscar…"))
             .desired_width(r.width() - 20.)
             .margin(Margin::symmetric(10, 6)),
     );

@@ -314,17 +314,17 @@ fn run(live: Arc<Mutex<Live>>, app: AppHandle) {
                 .captured
                 .is_some_and(|at| at.elapsed() < Duration::from_secs(3))
             {
-                tr(en, "Pulse  ·  Snímek uložen", "Pulse  ·  Snapshot saved").to_owned()
+                tr(en, "Pulse  ·  Snímek uložen", "Pulse  ·  Registro salvo").to_owned()
             } else if v.recording {
                 format!("REC   {}", overlay::elapsed(v.elapsed))
             } else if let Some(n) = l.transfer.as_ref().and_then(phone::Progress::percent) {
-                format!("{}  ·  {n}%", tr(en, "Přenos", "Transfer"))
+                format!("{}  ·  {n}%", tr(en, "Přenos", "Transferir"))
             } else if let Some(n) = engine::download_percent() {
-                format!("{}  ·  {n}%", tr(en, "Stahování", "Download"))
+                format!("{}  ·  {n}%", tr(en, "Stahování", "Baixar"))
             } else if !l.activity.is_empty() {
                 l.activity.clone()
             } else if v.saving > 0 {
-                tr(flags & 16 != 0, "Ukládám klip", "Saving clip").to_owned()
+                tr(flags & 16 != 0, "Ukládám klip", "Salvando clipe").to_owned()
             } else if v.replay {
                 format!("QUANT    ·    {} s", v.buffered)
             } else if !l.track.is_empty() {
@@ -466,14 +466,14 @@ pub fn preview(ui: &mut Ui, kind: i32, en: bool, title: &str, stats: &str, count
         p.text(
             pos2(x, r.center().y - 14.),
             Align2::LEFT_CENTER,
-            tr(en, "Přenos u okraje", "Edge transfer"),
+            tr(en, "Přenos u okraje", "Transferência pela borda"),
             controls::font(16., true),
             TEXT,
         );
         p.text(
             pos2(x, r.center().y + 11.),
             Align2::LEFT_CENTER,
-            tr(en, "Soubory, text a odkazy", "Files, text and links"),
+            tr(en, "Soubory, text a odkazy", "Arquivos, texto e links"),
             controls::font(13., false),
             MUTED,
         );
@@ -549,7 +549,7 @@ impl Panel {
         toggle(
             ui,
             &mut c.pulse,
-            t("Měřit výkon na pozadí", "Monitor in background"),
+            t("Měřit výkon na pozadí", "Monitorar em segundo plano"),
         );
         if !c.pulse {
             heading(
@@ -557,7 +557,7 @@ impl Panel {
                 "Pulse",
                 t(
                     "Každou sekundu změří CPU, GPU, RAM a disk. Alt + Shift + F10 zachytí posledních 30 sekund do paměti.",
-                    "Samples CPU, GPU, RAM and disk every second. Alt + Shift + F10 captures the last 30 seconds in memory.",
+                    "Mede CPU, GPU, RAM e disco a cada segundo. Alt + Shift + F10 guarda os últimos 30 segundos na memória.",
                 ),
             );
             return;
@@ -568,7 +568,7 @@ impl Panel {
                 layout::RED,
                 t(
                     "Zkratka je obsazená. Použij tlačítko.",
-                    "Shortcut unavailable. Use the button.",
+                    "Atalho indisponível. Use o botão.",
                 ),
             );
         }
@@ -576,11 +576,11 @@ impl Panel {
         if button(
             ui,
             if frozen {
-                t("Zpět na živá data", "Back to live data")
+                t("Zpět na živá data", "Voltar ao vivo")
             } else {
                 t(
                     "Zachytit 30 s  ·  Alt + Shift + F10",
-                    "Snapshot 30 s  ·  Alt + Shift + F10",
+                    "Registro de 30 s  ·  Alt + Shift + F10",
                 )
             },
             frozen,
@@ -596,7 +596,7 @@ impl Panel {
         drop(l);
         let Some(last) = data.last() else {
             ui.spinner();
-            ui.label(t("Čekám na první vzorek…", "Waiting for first sample…"));
+            ui.label(t("Čekám na první vzorek…", "Aguardando a primeira amostra…"));
             return;
         };
         let colors = [
@@ -605,7 +605,7 @@ impl Panel {
             Color32::from_rgb(255, 199, 112),
             Color32::from_rgb(243, 138, 169),
         ];
-        let labels = ["CPU", "GPU", "RAM", t("Disk", "Disk")];
+        let labels = ["CPU", "GPU", "RAM", t("Disk", "Disco")];
         let (r, response) = ui.allocate_exact_size(
             vec2(
                 ui.available_width(),
@@ -683,9 +683,9 @@ impl Panel {
             data.len() - 1 - i,
             data.len(),
             if frozen {
-                t("Snímek", "Snapshot")
+                t("Snímek", "Registro")
             } else {
-                t("Živě", "Live")
+                t("Živě", "Ao vivo")
             }
         ));
         if sample.vram >= 0. {
@@ -699,7 +699,7 @@ impl Panel {
             ui.label(s);
         }
         ui.separator();
-        ui.strong(t("Nejvyšší zátěž v záznamu", "Peak load in this window"));
+        ui.strong(t("Nejvyšší zátěž v záznamu", "Pico de carga nesta janela"));
         for j in [0, 1, 2, 3] {
             let peak = data
                 .iter()
@@ -722,7 +722,7 @@ impl Panel {
                 continue;
             }
             let extra = if n >= 90. {
-                t(" · vysoké", " · high")
+                t(" · vysoké", " · alto")
             } else {
                 ""
             };
@@ -739,26 +739,26 @@ impl Panel {
                 ui,
                 t(
                     "VRAM je téměř plná. Zkus snížit kvalitu textur.",
-                    "VRAM is nearly full. Try lowering texture quality.",
+                    "VRAM quase cheia. Tente reduzir a qualidade das texturas.",
                 ),
             );
         }
         let tips = [
             t(
                 "CPU je delší dobu vytížené. Zkontroluj procesy na pozadí.",
-                "Sustained CPU load. Check background processes.",
+                "Carga de CPU contínua. Verifique processos em segundo plano.",
             ),
             t(
                 "GPU je delší dobu vytížené. Zkus omezit FPS nebo snížit rozlišení.",
-                "Sustained GPU load. Try an FPS cap or a lower resolution.",
+                "Carga de GPU contínua. Tente limitar o FPS ou reduzir a resolução.",
             ),
             t(
                 "Dochází RAM. Zavři aplikace, které právě nepotřebuješ.",
-                "Memory pressure. Close unused apps.",
+                "Pouca memória livre. Feche apps sem uso.",
             ),
             t(
                 "Disk je vytížený. Zkontroluj kopírování nebo instalace.",
-                "High disk activity. Check file copies or installations.",
+                "Alta atividade de disco. Verifique cópias ou instalações.",
             ),
         ];
         for (j, tip) in tips.iter().enumerate() {
@@ -773,7 +773,7 @@ impl Panel {
             ui,
             t(
                 "Najeď na graf pro detail. U špiček vidíš nejaktivnější proces ve vzorku. I/O zahrnuje i síť. Jde o možné souvislosti, FPS se neměří.",
-                "Hover for details. Peaks show the busiest process at that sample. I/O includes network activity. These are possible clues. FPS is not measured.",
+                "Passe o mouse para ver detalhes. Os picos mostram o processo mais ativo na amostra. E/S inclui rede. São apenas pistas. O FPS não é medido.",
             ),
         );
     }
@@ -796,7 +796,7 @@ impl Panel {
                 layout::RED,
                 t(
                     "Windows nepovolil plovoucí okno nebo přetažení.",
-                    "Windows could not enable the floating drop target.",
+                    "O Windows não conseguiu ativar a área flutuante de arraste.",
                 ),
             );
         }
@@ -804,21 +804,21 @@ impl Panel {
         toggle(
             ui,
             &mut c.island,
-            t("Zobrazit Island nad okny", "Show Island above windows"),
+            t("Zobrazit Island nad okny", "Mostrar Island sobre as janelas"),
         );
         toggle(
             ui,
             &mut c.fullscreen,
             t(
                 "Ukazovat i přes celou obrazovku",
-                "Show over fullscreen apps",
+                "Mostrar sobre apps em tela cheia",
             ),
         );
         controls::hint(
             ui,
             t(
                 "Najeď nahoru doprostřed pro hudbu, výkon a Pocket. Přetáhni soubory na vybranou akci. Teplota je dostupná s podporovaným ovladačem NVIDIA.",
-                "Hover at the top center for music, performance and Pocket. Drop files onto an action. Temperature requires a supported NVIDIA driver.",
+                "Passe o mouse no topo central para música, desempenho e Pocket. Solte arquivos sobre uma ação. A temperatura exige driver NVIDIA compatível.",
             ),
         );
         if c.island {
@@ -952,13 +952,13 @@ impl App {
         if self.suite.files.is_empty() || !controls::compact(ui) {
             preview(ui, 2, en, "", "", self.suite.files.len());
         }
-        toggle(ui, &mut c.floating, t("Plovoucí kapsa", "Floating Pocket"));
+        toggle(ui, &mut c.floating, t("Plovoucí kapsa", "Pocket flutuante"));
         toggle(
             ui,
             &mut c.shake,
             t(
                 "Při tažení zatřes kurzorem pro otevření",
-                "Shake while dragging to open",
+                "Sacudir ao arrastar para abrir",
             ),
         );
         toggle(
@@ -966,7 +966,7 @@ impl App {
             &mut c.remember,
             t(
                 "Uchovat cesty i po restartu",
-                "Remember paths after restart",
+                "Lembrar caminhos após reiniciar",
             ),
         );
         let mut files = ui.input(|i| {
@@ -978,7 +978,7 @@ impl App {
         });
         if button(
             ui,
-            t("+ Přidat nebo přetáhnout soubory", "+ Add or drop files"),
+            t("+ Přidat nebo přetáhnout soubory", "+ Adicionar ou soltar arquivos"),
             true,
         ) {
             files.extend(rfd::FileDialog::new().pick_files().unwrap_or_default())
@@ -994,7 +994,7 @@ impl App {
         if !s.outputs.is_empty()
             && button(
                 ui,
-                t("Ukázat výsledek v Průzkumníku", "Show result in Explorer"),
+                t("Ukázat výsledek v Průzkumníku", "Mostrar no Explorador"),
                 false,
             )
             && let Err(e) = system::explore(&s.outputs[0], true)
@@ -1006,7 +1006,7 @@ impl App {
                 ui,
                 t(
                     "Pocket drží odkazy na soubory. Přidej je z různých složek a přetáhni najednou z plovoucí kapsy. Odebrání nemaže originály.",
-                    "Pocket holds file references. Collect from multiple folders, then drag from the floating Pocket. Removal keeps originals.",
+                    "O Pocket guarda referências a arquivos. Junte de várias pastas e arraste do Pocket flutuante. Remover não apaga os originais.",
                 ),
             );
             return;
@@ -1020,7 +1020,7 @@ impl App {
             Align2::CENTER_CENTER,
             format!(
                 "{}  ·  {}",
-                t("Přetáhni vše ven", "Drag all out"),
+                t("Přetáhni vše ven", "Arrastar todos"),
                 s.files.len()
             ),
             controls::font(14., true),
@@ -1041,7 +1041,7 @@ impl App {
             if button(&mut cols[1], "ZIP", false) {
                 job = Some("zip".into());
             }
-            if button(&mut cols[2], t("Vyprázdnit", "Clear"), false) {
+            if button(&mut cols[2], t("Vyprázdnit", "Limpar"), false) {
                 s.files.clear();
             }
         });
@@ -1060,7 +1060,7 @@ impl App {
                 &mut s.format,
                 &["png", "jpg", "webp"].map(|v| (v.to_owned(), v.to_uppercase())),
             );
-            if button(&mut cols[1], t("Převést obrázky", "Convert images"), false) {
+            if button(&mut cols[1], t("Převést obrázky", "Converter imagens"), false) {
                 job = Some(s.format.clone());
             }
         });

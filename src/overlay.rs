@@ -196,7 +196,7 @@ pub fn watch(app: AppHandle, settings: Arc<Mutex<Badge>>) {
             let label = if rec && v.recording {
                 format!("REC   {}", elapsed(v.elapsed))
             } else if clips && v.replay {
-                format!("{}   {} s", layout::tr(en, "KLIPY", "CLIPS"), v.buffered)
+                format!("{}   {} s", layout::tr(en, "KLIPY", "CLIPES"), v.buffered)
             } else {
                 String::new()
             };

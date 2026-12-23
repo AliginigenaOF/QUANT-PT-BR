@@ -92,9 +92,9 @@ fn transform(id: &str, s: &str, m: &str, n: f64, en: bool) -> Option<String> {
         "count" => format!(
             "{} {} · {} {} · {} {}",
             s.chars().count(),
-            tr(en, "znaků", "characters"),
+            tr(en, "znaků", "caracteres"),
             s.split_whitespace().count(),
-            tr(en, "slov", "words"),
+            tr(en, "slov", "palavras"),
             if s.is_empty() {
                 0
             } else {
@@ -213,9 +213,9 @@ fn transform(id: &str, s: &str, m: &str, n: f64, en: bool) -> Option<String> {
             let y = x * n / 100.;
             format!(
                 "{n} % → {y}\n{} → {}\n{} → {}",
-                tr(en, "Po slevě", "Discounted"),
+                tr(en, "Po slevě", "Com desconto"),
                 x - y,
-                tr(en, "Po zvýšení", "Increased"),
+                tr(en, "Po zvýšení", "Com acréscimo"),
                 x + y
             )
         }
@@ -257,7 +257,7 @@ fn output_text(ui: &mut Ui, s: &str) {
 }
 fn result(ui: &mut Ui, en: bool, s: &str) {
     output_text(ui, s);
-    if !s.is_empty() && action_cell(ui, tr(en, "Kopírovat", "Copy"), false) {
+    if !s.is_empty() && action_cell(ui, tr(en, "Kopírovat", "Copiar"), false) {
         copy_value(ui, ui.id().with("copied"), s.to_owned())
     }
 }
@@ -294,15 +294,15 @@ fn quick(ui: &mut Ui, id: &str, f: &mut Form, en: bool) {
             .split_whitespace()
             .map(|key| {
                 let label = match key {
-                    "Pretty" => tr(en, "Odsadit", "Format"),
-                    "Minify" => tr(en, "Zhustit", "Minify"),
-                    "Unique" => tr(en, "Bez duplicit", "Unique"),
-                    "Trim" => tr(en, "Oříznout", "Trim"),
-                    "Sort" => tr(en, "Seřadit", "Sort"),
-                    "Encode" => tr(en, "Zakódovat", "Encode"),
-                    "Decode" => tr(en, "Dekódovat", "Decode"),
-                    "ABC123!" => tr(en, "Se symboly", "With symbols"),
-                    "ABC123" => tr(en, "Bez symbolů", "No symbols"),
+                    "Pretty" => tr(en, "Odsadit", "Formatar"),
+                    "Minify" => tr(en, "Zhustit", "Minificar"),
+                    "Unique" => tr(en, "Bez duplicit", "Sem duplicatas"),
+                    "Trim" => tr(en, "Oříznout", "Aparar"),
+                    "Sort" => tr(en, "Seřadit", "Ordenar"),
+                    "Encode" => tr(en, "Zakódovat", "Codificar"),
+                    "Decode" => tr(en, "Dekódovat", "Decodificar"),
+                    "ABC123!" => tr(en, "Se symboly", "Com símbolos"),
+                    "ABC123" => tr(en, "Bez symbolů", "Sem símbolos"),
                     _ => key,
                 };
                 (key.to_owned(), label.to_owned())
@@ -320,18 +320,18 @@ fn quick(ui: &mut Ui, id: &str, f: &mut Form, en: bool) {
             "draw" => tr(
                 en,
                 "Každou možnost dej na nový řádek",
-                "Enter one choice per line",
+                "Uma opção por linha",
             ),
-            "json" => tr(en, "Vlož JSON…", "Paste JSON…"),
+            "json" => tr(en, "Vlož JSON…", "Cole o JSON…"),
             "color" => "#88CCFF / rgb(136, 204, 255)",
-            "percent" => tr(en, "Výchozí hodnota", "Base value"),
+            "percent" => tr(en, "Výchozí hodnota", "Valor base"),
             "epoch" => tr(
                 en,
                 "Unixový čas nebo ISO 8601",
-                "Unix timestamp or ISO 8601",
+                "Timestamp Unix ou ISO 8601",
             ),
-            "units" => tr(en, "Velikost dat", "Data size"),
-            _ => tr(en, "Sem vlož text…", "Paste text here…"),
+            "units" => tr(en, "Velikost dat", "Tamanho de dados"),
+            _ => tr(en, "Sem vlož text…", "Cole o texto aqui…"),
         };
         let single = matches!(id, "color" | "percent" | "epoch" | "units");
         if !small {
@@ -339,7 +339,7 @@ fn quick(ui: &mut Ui, id: &str, f: &mut Form, en: bool) {
                 RichText::new(if single {
                     hint
                 } else {
-                    tr(en, "Vstup", "Input")
+                    tr(en, "Vstup", "Entrada")
                 })
                 .font(controls::font(14., true)),
             );
@@ -381,7 +381,7 @@ fn quick(ui: &mut Ui, id: &str, f: &mut Form, en: bool) {
         if id == "percent" {
             let (_, r) = controls::row(
                 ui,
-                tr(en, "Procenta", "Percentage"),
+                tr(en, "Procenta", "Porcentagem"),
                 "",
                 controls::width(ui),
                 true,
@@ -400,9 +400,9 @@ fn quick(ui: &mut Ui, id: &str, f: &mut Form, en: bool) {
             controls::number(
                 ui,
                 if pass {
-                    tr(en, "Délka", "Length")
+                    tr(en, "Délka", "Comprimento")
                 } else {
-                    tr(en, "Počet", "Count")
+                    tr(en, "Počet", "Quantidade")
                 },
                 &mut n,
                 if pass { 8 } else { 1 },
@@ -426,9 +426,9 @@ fn quick(ui: &mut Ui, id: &str, f: &mut Form, en: bool) {
                 primary(
                     ui,
                     if id == "draw" {
-                        tr(en, "Vylosovat", "Draw")
+                        tr(en, "Vylosovat", "Sortear")
                     } else {
-                        tr(en, "Vygenerovat", "Generate")
+                        tr(en, "Vygenerovat", "Gerar")
                     },
                 )
             })
@@ -449,13 +449,13 @@ fn quick(ui: &mut Ui, id: &str, f: &mut Form, en: bool) {
                     "json" => tr(
                         en,
                         "Neplatný JSON. Zkontroluj uvozovky a čárky.",
-                        "Invalid JSON. Check quotes and commas.",
+                        "JSON inválido. Verifique aspas e vírgulas.",
                     ),
-                    "color" => tr(en, "Zadej HEX nebo RGB.", "Enter HEX or RGB."),
+                    "color" => tr(en, "Zadej HEX nebo RGB.", "Digite HEX ou RGB."),
                     "units" | "percent" => {
-                        tr(en, "Zkontroluj číselnou hodnotu.", "Check the number.")
+                        tr(en, "Zkontroluj číselnou hodnotu.", "Verifique o número.")
                     }
-                    _ => tr(en, "Zkontroluj vstup.", "Check the input."),
+                    _ => tr(en, "Zkontroluj vstup.", "Verifique a entrada."),
                 },
             );
         }
@@ -464,7 +464,7 @@ fn quick(ui: &mut Ui, id: &str, f: &mut Form, en: bool) {
         return;
     }
     if !small && !f.output.is_empty() {
-        ui.label(RichText::new(tr(en, "Výsledek", "Result")).font(controls::font(14., true)));
+        ui.label(RichText::new(tr(en, "Výsledek", "Resultado")).font(controls::font(14., true)));
     }
     output_text(ui, &f.output);
     let copied = f
@@ -476,9 +476,9 @@ fn quick(ui: &mut Ui, id: &str, f: &mut Form, en: bool) {
                 action_cell(
                     ui,
                     if copied {
-                        tr(en, "Zkopírováno", "Copied")
+                        tr(en, "Zkopírováno", "Copiado")
                     } else {
-                        tr(en, "Kopírovat", "Copy")
+                        tr(en, "Kopírovat", "Copiar")
                     },
                     !generate,
                 )
@@ -491,7 +491,7 @@ fn quick(ui: &mut Ui, id: &str, f: &mut Form, en: bool) {
         }
         if cols[1]
             .add_enabled_ui(!f.input.is_empty() || !f.output.is_empty(), |ui| {
-                action_cell(ui, tr(en, "Vymazat", "Clear"), false)
+                action_cell(ui, tr(en, "Vymazat", "Limpar"), false)
             })
             .inner
         {
@@ -518,7 +518,7 @@ fn clock(ui: &mut Ui, c: &mut Clock, count: bool, en: bool) {
                 }
             });
             let before = c.mins;
-            controls::number(ui, tr(en, "Minuty", "Minutes"), &mut c.mins, 1, 1440);
+            controls::number(ui, tr(en, "Minuty", "Minutos"), &mut c.mins, 1, 1440);
             if before != c.mins {
                 c.elapsed = Duration::ZERO;
             }
@@ -601,9 +601,9 @@ fn clock(ui: &mut Ui, c: &mut Clock, count: bool, en: bool) {
     }
     ui.columns(if count { 2 } else { 3 }, |cols| {
         let text = if c.since.is_some() {
-            tr(en, "Pauza", "Pause")
+            tr(en, "Pauza", "Pausar")
         } else if !elapsed.is_zero() && !d.is_zero() {
-            tr(en, "Pokračovat", "Resume")
+            tr(en, "Pokračovat", "Retomar")
         } else {
             "Start"
         };
@@ -620,7 +620,7 @@ fn clock(ui: &mut Ui, c: &mut Clock, count: bool, en: bool) {
         if !count
             && cols[1]
                 .add_enabled_ui(!elapsed.is_zero(), |u| {
-                    action_cell(u, tr(en, "Kolo", "Lap"), false)
+                    action_cell(u, tr(en, "Kolo", "Volta"), false)
                 })
                 .inner
         {
@@ -639,7 +639,7 @@ fn clock(ui: &mut Ui, c: &mut Clock, count: bool, en: bool) {
         ui.painter().text(
             r.left_center() + vec2(12., 0.),
             Align2::LEFT_CENTER,
-            format!("{}  {:02}", tr(en, "Kolo", "Lap"), i + 1),
+            format!("{}  {:02}", tr(en, "Kolo", "Volta"), i + 1),
             controls::font(13., true),
             MUTED,
         );
@@ -660,7 +660,7 @@ fn copy_feedback(ui: &mut Ui, en: bool) {
             ui.ctx().request_repaint_after(wait);
             ui.colored_label(
                 green(),
-                format!("{}  ·  {}", tr(en, "Zkopírováno", "Copied"), text),
+                format!("{}  ·  {}", tr(en, "Zkopírováno", "Copiado"), text),
             );
         }
     }
@@ -679,10 +679,10 @@ fn studio(ui: &mut Ui, id: &str, f: &mut Form, en: bool) {
             col.label(
                 RichText::new(match (id, i) {
                     ("contrast", 0) => "Text",
-                    ("contrast", _) => tr(en, "Pozadí", "Background"),
-                    ("shades", _) => tr(en, "Základní barva", "Base colour"),
-                    (_, 0) => tr(en, "Začátek", "Start colour"),
-                    _ => tr(en, "Konec", "End colour"),
+                    ("contrast", _) => tr(en, "Pozadí", "Fundo"),
+                    ("shades", _) => tr(en, "Základní barva", "Cor base"),
+                    (_, 0) => tr(en, "Začátek", "Cor inicial"),
+                    _ => tr(en, "Konec", "Cor final"),
                 })
                 .color(MUTED),
             );
@@ -722,9 +722,9 @@ fn studio(ui: &mut Ui, id: &str, f: &mut Form, en: bool) {
         } else if ratio >= 4.5 {
             "AA"
         } else if ratio >= 3. {
-            tr(en, "AA · velký text", "AA · large text")
+            tr(en, "AA · velký text", "AA · texto grande")
         } else {
-            tr(en, "Nízký kontrast", "Low contrast")
+            tr(en, "Nízký kontrast", "Contraste baixo")
         };
         ui.painter().text(
             r.center() + vec2(0., if small { 42. } else { 73. }),
@@ -756,7 +756,7 @@ fn studio(ui: &mut Ui, id: &str, f: &mut Form, en: bool) {
             }
         });
     } else {
-        controls::number(ui, tr(en, "Úhel (°)", "Angle (°)"), &mut f.angle, 0, 360);
+        controls::number(ui, tr(en, "Úhel (°)", "Ângulo (°)"), &mut f.angle, 0, 360);
         let r = ui
             .allocate_space(vec2(ui.available_width(), if small { 58. } else { 164. }))
             .1;
@@ -954,7 +954,7 @@ fn frame_ui(ui: &mut Ui, preview: &mut FramePreview, path: &Path, option: &mut S
         ui.painter().text(
             r.center(),
             Align2::CENTER_CENTER,
-            tr(en, "Náhled není dostupný", "Preview unavailable"),
+            tr(en, "Náhled není dostupný", "Prévia indisponível"),
             controls::font(13., false),
             MUTED,
         );
@@ -1063,7 +1063,7 @@ fn inspect(ui: &mut Ui, ph: &mut Photo, en: bool) {
     let inc = controls::choice(ui, plus, "+", false).clicked();
     let dec = controls::choice(ui, minus, "−", false).clicked();
     let reset = controls::choice(ui, mid, &format!("{:.0}%", zoom.scale * 100.), false)
-        .on_hover_text(tr(en, "Celý obrázek", "Fit image"))
+        .on_hover_text(tr(en, "Celý obrázek", "Ajustar imagem"))
         .clicked();
     if minus.left() - x.right() - width > 148. {
         ui.painter().text(
@@ -1262,7 +1262,7 @@ fn show_photo(ui: &mut Ui, id: &str, ph: &mut Photo, en: bool) {
                 Sense::click(),
             )
             .on_hover_cursor(CursorIcon::PointingHand);
-        controls::tooltip(&copy, tr(en, "Kopírovat RGB", "Copy RGB"));
+        controls::tooltip(&copy, tr(en, "Kopírovat RGB", "Copiar RGB"));
         if copy.clicked() {
             ui.ctx().copy_text(rgb)
         }
@@ -1299,7 +1299,7 @@ fn show_photo(ui: &mut Ui, id: &str, ph: &mut Photo, en: bool) {
             tr(
                 en,
                 "Kopírovat rozměry a poměr",
-                "Copy size and aspect ratio",
+                "Copiar tamanho e proporção",
             ),
             true,
         ) {
@@ -1491,7 +1491,7 @@ impl App {
                     let expand = change
                         .translate(vec2(-change.width() - 6., 0.))
                         .with_min_x(change.left() - if en { 84. } else { 105. });
-                    if controls::choice(ui, expand, tr(en, "Velké okno", "Expand"), false).clicked()
+                    if controls::choice(ui, expand, tr(en, "Velké okno", "Expandir"), false).clicked()
                     {
                         let _ = self.a.emit("mode", ());
                     }
@@ -1533,9 +1533,9 @@ impl App {
                 }
                 ui.painter()
                     .galley(r.left_center() - vec2(0., g.size().y / 2.), g, TEXT);
-                pick = controls::choice(ui, change, tr(en, "Vyměnit", "Replace"), false).clicked();
+                pick = controls::choice(ui, change, tr(en, "Vyměnit", "Substituir"), false).clicked();
                 if controls::place(ui, clear, Button::new("×"))
-                    .on_hover_text(tr(en, "Odebrat", "Remove"))
+                    .on_hover_text(tr(en, "Odebrat", "Remover"))
                     .clicked()
                 {
                     f.files.clear();
@@ -1607,7 +1607,7 @@ impl App {
                     tr(
                         en,
                         "Video, zvuk, obrázky, titulky",
-                        "Video, audio, images, subtitles",
+                        "Vídeo, áudio, imagens, legendas",
                     )
                 } else {
                     "PNG, JPG, WebP, BMP, GIF"
@@ -1622,12 +1622,12 @@ impl App {
                         tr(
                             en,
                             "Vybrat nebo přetáhnout obrázek",
-                            "Select or drop an image",
+                            "Selecione ou solte uma imagem",
                         )
                     } else if multi {
-                        tr(en, "Vybrat nebo přetáhnout soubory", "Select or drop files")
+                        tr(en, "Vybrat nebo přetáhnout soubory", "Selecione ou solte arquivos")
                     } else {
-                        tr(en, "Vybrat nebo přetáhnout soubor", "Select or drop a file")
+                        tr(en, "Vybrat nebo přetáhnout soubor", "Selecione ou solte um arquivo")
                     },
                     desc,
                 ]
@@ -1702,9 +1702,9 @@ impl App {
             let b = r.with_min_x(r.right() - if small { 70. } else { 98. });
             let field = r.with_max_x(b.left() - 8.);
             let hint = if ty == "text" {
-                tr(en, "Text nebo odkaz", "Text or URL")
+                tr(en, "Text nebo odkaz", "Texto ou URL")
             } else {
-                t["placeholder"].as_str().unwrap_or_else(|| tr(en, "Vlož odkaz na video…", "Paste a video link…"))
+                t["placeholder"].as_str().unwrap_or_else(|| tr(en, "Vlož odkaz na video…", "Cole o link do vídeo…"))
             };
             let response = controls::place(
                 ui,
@@ -1722,9 +1722,9 @@ impl App {
                 ui,
                 b,
                 if empty {
-                    tr(en, "Vložit", "Paste")
+                    tr(en, "Vložit", "Colar")
                 } else {
-                    tr(en, "Smazat", "Clear")
+                    tr(en, "Smazat", "Limpar")
                 },
                 false,
             )
@@ -1780,19 +1780,19 @@ impl App {
             } else {
                 "mp4 mkv mov webm avi m4v ts flv ogv gif mp3 wav flac m4a aac opus ogg aiff wma ac3 caf png jpg webp bmp tiff ico avif tga ppm pdf srt vtt ass"
             };
-            combo(ui, tr(en, "Formát", "Format"), option, fmts);
+            combo(ui, tr(en, "Formát", "Formatar"), option, fmts);
             if f.quality.is_empty() {
                 f.quality = "normal".into()
             }
             choose(
                 ui,
                 "quality",
-                tr(en, "Kvalita", "Quality"),
+                tr(en, "Kvalita", "Qualidade"),
                 &mut f.quality,
                 &[
                     ("normal".into(), tr(en, "Běžná", "Normal").into()),
-                    ("small".into(), tr(en, "Malý soubor", "Small file").into()),
-                    ("high".into(), tr(en, "Vysoká", "High").into()),
+                    ("small".into(), tr(en, "Malý soubor", "Arquivo pequeno").into()),
+                    ("high".into(), tr(en, "Vysoká", "Agudo").into()),
                 ],
             );
         } else if let Some(opts) = t["options"].as_object() {
@@ -1832,7 +1832,7 @@ impl App {
                 tr(
                     en,
                     "Zkontroluj odkaz a vybranou službu.",
-                    "Check the link and selected platform.",
+                    "Verifique o link e a plataforma.",
                 ),
             );
         } else if !(id == "frame" && !f.files.is_empty())
@@ -1862,7 +1862,7 @@ impl App {
                 |ui| {
                     primary(
                         ui,
-                        t["action"].as_str().unwrap_or(tr(en, "Převést", "Convert")),
+                        t["action"].as_str().unwrap_or(tr(en, "Převést", "Converter")),
                     )
                 },
             )
@@ -1911,7 +1911,7 @@ impl App {
                         Err(e) if e == "fit-limit" => error = tr(
                             en,
                             "Na tak dlouhé video je limit příliš nízký. Zvyš počet MB.",
-                            "This video needs a higher size limit. Increase the MB value.",
+                            "Este vídeo exige um limite de tamanho maior. Aumente o valor em MB.",
                         ).into(),
                         Err(e) => error = e,
                     }
@@ -1925,7 +1925,7 @@ impl App {
                 tr(
                     en,
                     "Výsledek · kliknutím zobrazíš ve složce",
-                    "Result · click to show in folder",
+                    "Resultado · clique para ver na pasta",
                 ),
             );
         }

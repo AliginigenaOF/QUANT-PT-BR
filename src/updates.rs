@@ -17,10 +17,10 @@ pub struct Panel {
 }
 /// What changed in this version, shown once after the update.
 const NEWS: [(&str, &str); 4] = [
-    ("Klipování zatěžuje video enkodér grafiky NVIDIA asi o třetinu méně. FPS mimo hru ho sníží ještě víc.", "Clipping puts about a third less load on the NVIDIA video encoder. FPS outside games lowers it further."),
-    ("Nový nástroj Snímek obrazovky: oblast, okno, celá obrazovka nebo barva pixelu.", "New Screenshot tool: an area, a window, the whole screen or a pixel colour."),
-    ("Plynulejší animace. V Nastavení → Vzhled změníš jejich rychlost, barvu, pořadí nástrojů i úvodní stránku.", "Smoother animations. Settings → Look changes their speed, the colour, the tool order and the start page."),
-    ("Pravým tlačítkem skryješ nástroje, které nepoužíváš.", "Right-click a tool to hide it."),
+    ("Klipování zatěžuje video enkodér grafiky NVIDIA asi o třetinu méně. FPS mimo hru ho sníží ještě víc.", "Os clipes usam cerca de um terço a menos do codificador de vídeo NVIDIA. Limitar o FPS fora de jogos reduz ainda mais."),
+    ("Nový nástroj Snímek obrazovky: oblast, okno, celá obrazovka nebo barva pixelu.", "Nova ferramenta Captura de tela: área, janela, tela inteira ou cor de um pixel."),
+    ("Plynulejší animace. V Nastavení → Vzhled změníš jejich rychlost, barvu, pořadí nástrojů i úvodní stránku.", "Animações mais suaves. Em Configurações → Aparência, mude velocidade, cor, ordem das ferramentas e página inicial."),
+    ("Pravým tlačítkem skryješ nástroje, které nepoužíváš.", "Clique com o botão direito numa ferramenta para ocultá-la."),
 ];
 fn version(s: &str) -> Option<[u32; 3]> {
     let v = s.strip_prefix('v').unwrap_or(s);
@@ -67,11 +67,11 @@ pub fn clear_staged() {
 impl Panel {
     pub fn status(&self, en: bool) -> &'static str {
         if self.task.is_some() {
-            tr(en, "Kontroluji…", "Checking…")
+            tr(en, "Kontroluji…", "Verificando…")
         } else if version(&self.dismissed) > version(VERSION) {
-            tr(en, "Aktualizace", "Update available")
+            tr(en, "Aktualizace", "Atualização disponível")
         } else {
-            tr(en, "Ověřit verzi", "Check now")
+            tr(en, "Ověřit verzi", "Verificar agora")
         }
     }
     fn download(&mut self, tag: String, ctx: Context) {
@@ -140,10 +140,10 @@ impl Panel {
                     ui.set_width(320_f32.min(screen.x - 70.));
                     ui.horizontal(|ui| {
                         ui.label(RichText::new("✔").color(green()).size(20.));
-                        ui.heading(format!("{} {VERSION}", t("Aktualizováno na", "Updated to")));
+                        ui.heading(format!("{} {VERSION}", t("Aktualizováno na", "Atualizado para")));
                     });
                     ui.add_space(4.);
-                    ui.label(t("QUANT je nainstalovaný a běží. Co je nového:", "QUANT is installed and running. What's new:"));
+                    ui.label(t("QUANT je nainstalovaný a běží. Co je nového:", "O QUANT está instalado e rodando. Novidades:"));
                     ui.add_space(6.);
                     ScrollArea::vertical().max_height(screen.y - 170.).show(ui, |ui| {
                         for (cs, en_) in NEWS {
@@ -154,7 +154,7 @@ impl Panel {
                         }
                     });
                     ui.add_space(10.);
-                    ui.add(Button::new(RichText::new(t("Super", "Great")).color(Color32::BLACK)).fill(green()))
+                    ui.add(Button::new(RichText::new(t("Super", "Ótimo")).color(Color32::BLACK)).fill(green()))
                         .clicked()
                 });
             if modal.inner || modal.should_close() {
@@ -229,26 +229,26 @@ impl Panel {
                 });
                 ui.add_space(6.);
                 if self.transfer.is_some(){
-                    ui.label(t("Stahuji a ověřuji aktualizaci…","Downloading and verifying…"));
+                    ui.label(t("Stahuji a ověřuji aktualizaci…","Baixando e verificando…"));
                     ui.add(ProgressBar::new(self.progress.load(SeqCst) as f32/100.).show_percentage());
                     return;
                 }
                 ui.label(if self.failed{
-                    t("Stažení, ověření nebo spuštění selhalo. Zkus to znovu.","Download, verification or launch failed. Try again.")
+                    t("Stažení, ověření nebo spuštění selhalo. Zkus to znovu.","Falha ao baixar, verificar ou abrir. Tente de novo.")
                 }else if newer && busy{
-                    t("Nejdřív dokonči nahrávání nebo probíhající úlohu.","Finish recording or the active task first.")
+                    t("Nejdřív dokonči nahrávání nebo probíhající úlohu.","Termine a gravação ou a tarefa ativa primeiro.")
                 }else if newer {
                     t(
                         "QUANT stáhne a ověří instalátor, zavře se a nainstaluje novou verzi. Pak se sám znovu otevře a ukáže, co je nového. Neuložená historie klipů se vymaže.",
-                        "QUANT will download and verify the installer, close and install the new version. Then it reopens on its own and shows what's new. Unsaved clip history will be lost.",
+                        "O QUANT vai baixar e verificar o instalador, fechar e instalar a nova versão. Depois reabre sozinho e mostra as novidades. O histórico de clipes não salvo será perdido.",
                     )
                 } else if error {
                     t(
                         "Kontrola selhala. Ověř připojení a přístup k vydáním na GitHubu.",
-                        "Check your connection and access to GitHub Releases.",
+                        "Verifique sua conexão e o acesso ao GitHub Releases.",
                     )
                 } else {
-                    t("Máš aktuální verzi.", "You're up to date.")
+                    t("Máš aktuální verzi.", "Você está atualizado.")
                 });
                 ui.add_space(10.);
                 ui.horizontal_wrapped(|ui| {
@@ -256,7 +256,7 @@ impl Panel {
                         && ui
                             .add(
                                 Button::new(
-                                    RichText::new(t("Aktualizovat", "Update now")).color(Color32::BLACK),
+                                    RichText::new(t("Aktualizovat", "Atualizar agora")).color(Color32::BLACK),
                                 )
                                 .fill(green()),
                             )
@@ -271,7 +271,7 @@ impl Panel {
                         );
                     }
                     close |= ui
-                        .button(if newer { t("Později", "Later") } else { "OK" })
+                        .button(if newer { t("Později", "Depois") } else { "OK" })
                         .clicked();
                 });
             });
@@ -316,7 +316,7 @@ fn update_prompt_is_localized_and_blocks_busy_install() {
             }
             assert!(labels.contains("99.0.0"));
             assert_eq!(
-                labels.contains(if en { "Update now" } else { "Aktualizovat" }),
+                labels.contains(if en { "Atualizar agora" } else { "Aktualizovat" }),
                 !busy
             );
         }

@@ -119,15 +119,15 @@ impl Panel {
         let g = &self.graph;
         let tight = small || r.width() < 470.;
         let label = if g.unavailable {
-            tr(en, "Bez měření", "Unavailable")
+            tr(en, "Bez měření", "Indisponível")
         } else if !live {
-            tr(en, "Celý počítač", "Whole PC")
+            tr(en, "Celý počítač", "PC inteiro")
         } else if self.status == 1 {
-            tr(en, "Limit aktivní", "Limit active")
+            tr(en, "Limit aktivní", "Limite ativo")
         } else if self.status == 2 {
-            tr(en, "Čekám na přenos", "Waiting for data")
+            tr(en, "Čekám na přenos", "Aguardando dados")
         } else {
-            tr(en, "Spouštím…", "Starting…")
+            tr(en, "Spouštím…", "Iniciando…")
         };
         let ink = if live && self.status != 1 {
             MUTED
@@ -172,7 +172,7 @@ impl Panel {
             p.text(
                 pos2(x, r.bottom() - 29.),
                 Align2::LEFT_CENTER,
-                format!("{}  {}", tr(en, "Max.", "Peak"), display(g.peak(), s)),
+                format!("{}  {}", tr(en, "Max.", "Pico"), display(g.peak(), s)),
                 controls::font(if tight { 11. } else { 13. }, false),
                 MUTED,
             );
@@ -192,7 +192,7 @@ impl Panel {
             for (at, align, text) in [
                 (chart.left(), Align2::LEFT_CENTER, "−30 s"),
                 (chart.center().x, Align2::CENTER_CENTER, "−15 s"),
-                (chart.right(), Align2::RIGHT_CENTER, tr(en, "Teď", "Now")),
+                (chart.right(), Align2::RIGHT_CENTER, tr(en, "Teď", "Agora")),
             ] {
                 p.text(
                     pos2(at, r.bottom() - 17.),

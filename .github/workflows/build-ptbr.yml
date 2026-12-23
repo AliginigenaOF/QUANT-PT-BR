@@ -1,0 +1,18 @@
+name: Build PT-BR
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: .\sestavit.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QUANT-ptbr
+          path: QUANT.exe
+          if-no-files-found: error
