@@ -542,14 +542,14 @@ impl App {
             ui.ctx().request_repaint_after(Duration::from_millis(900));
         }
         for (i, (id, cs, eng)) in [
-            ("tools", "Nástroje", "Tools"),
-            ("favorites", "Oblíbené", "Favorites"),
-            ("capture", "Záznam", "Record"),
-            ("library", "Knihovna", "Library"),
-            ("folder", "Výsledky", "Output"),
-            ("settings", "Nastavení", "Settings"),
-            ("report", "Nahlásit", "Report"),
-            ("language", "Čeština", "English"),
+            ("tools", "Nástroje", "Ferramentas"),
+            ("favorites", "Oblíbené", "Favoritos"),
+            ("capture", "Záznam", "Gravar"),
+            ("library", "Knihovna", "Biblioteca"),
+            ("folder", "Výsledky", "Saída"),
+            ("settings", "Nastavení", "Configurações"),
+            ("report", "Nahlásit", "Reportar"),
+            ("language", "Čeština", "Português"),
         ]
         .into_iter()
         .enumerate()

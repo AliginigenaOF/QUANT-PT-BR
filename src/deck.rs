@@ -3,19 +3,19 @@ use layout::{green, tr};
 use suite::button;
 
 const ACTIONS: [(&str, &str, &str, &str); 13] = [
-    ("clip", "Uložit klip", "Save clip", "✂"),
-    ("record", "Nahrávání", "Record", "●"),
-    ("replay", "Klipy", "Clips", "↺"),
-    ("mic", "Mikrofon", "Microphone", "●"),
-    ("prev", "Předchozí", "Previous", "◀◀"),
-    ("play", "Přehrát", "Play", "▶ II"),
-    ("next", "Další", "Next", "▶▶"),
-    ("less", "Tišeji", "Quieter", "−"),
-    ("more", "Hlasitěji", "Louder", "+"),
-    ("app-", "Aplikace −", "App volume −", "−"),
-    ("app+", "Aplikace +", "App volume +", "+"),
-    ("launch", "Spustit program", "Launch app", "↗"),
-    ("pulse", "Snímek Pulse", "Pulse snapshot", "~"),
+    ("clip", "Uložit klip", "Salvar clipe", "✂"),
+    ("record", "Nahrávání", "Gravar", "●"),
+    ("replay", "Klipy", "Clipes", "↺"),
+    ("mic", "Mikrofon", "Microfone", "●"),
+    ("prev", "Předchozí", "Anterior", "◀◀"),
+    ("play", "Přehrát", "Tocar", "▶ II"),
+    ("next", "Další", "Próxima", "▶▶"),
+    ("less", "Tišeji", "Baixar som", "−"),
+    ("more", "Hlasitěji", "Subir som", "+"),
+    ("app-", "Aplikace −", "Volume do app −", "−"),
+    ("app+", "Aplikace +", "Volume do app +", "+"),
+    ("launch", "Spustit program", "Abrir app", "↗"),
+    ("pulse", "Snímek Pulse", "Registro Pulse", "~"),
 ];
 #[derive(Clone, PartialEq, Serialize, Deserialize)]
 struct KeySpec {
