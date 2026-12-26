@@ -174,11 +174,11 @@ impl Reader {
                     break;
                 }
                 let period = Duration::from_millis(if pair.is_some() { 650 } else { 480 });
-                let label = tail(&result.text, 184).0;
+                let label = tail(&result.text, 1200).0;
                 let label = label
                     .lines()
                     .rev()
-                    .take(3)
+                    .take(16)
                     .collect::<Vec<_>>()
                     .into_iter()
                     .rev()

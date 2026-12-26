@@ -60,6 +60,41 @@ unsafe extern "system" fn draw(h: HWND, msg: u32, w: usize, l: isize) -> isize {
         0
     }
 }
+unsafe fn caption_height(h: HWND, text: &[u16], width: i32, max: i32) -> i32 {
+    unsafe {
+        let dc = GetDC(h);
+        let font = CreateFontW(
+            -21,
+            0,
+            0,
+            0,
+            FW_SEMIBOLD as _,
+            0,
+            0,
+            0,
+            DEFAULT_CHARSET as _,
+            0,
+            0,
+            CLEARTYPE_QUALITY as _,
+            0,
+            windows_sys::w!("Segoe UI"),
+        );
+        let old = SelectObject(dc, font);
+        let mut r = RECT::default();
+        r.right = width - 20;
+        DrawTextW(
+            dc,
+            text.as_ptr(),
+            -1,
+            &mut r,
+            DT_CALCRECT | DT_NOPREFIX | DT_CENTER | DT_WORDBREAK,
+        );
+        SelectObject(dc, old);
+        DeleteObject(font);
+        ReleaseDC(h, dc);
+        (r.bottom + 12).clamp(48, max.max(48))
+    }
+}
 pub struct Banner {
     h: HWND,
     last: String,
@@ -140,12 +175,13 @@ impl Banner {
             let w = (monitor.right - monitor.left - 32).clamp(
                 120,
                 match style {
-                    0 => 800,
+                    0 => 1200,
                     _ => 186,
                 },
             );
+            // Captions grow with the text, up to half of the monitor.
             let h = match style {
-                0 => 92,
+                0 => caption_height(self.h, &text, w, (monitor.bottom - monitor.top) / 2),
                 _ => 36,
             };
             let x = if style == 0 {
